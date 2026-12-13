@@ -1,4 +1,5 @@
 ---
+contenuto: variante
 modulo: paesaggio-pianura
 variante: locale-padova
 titolo: Il paesaggio di pianura intorno a Padova

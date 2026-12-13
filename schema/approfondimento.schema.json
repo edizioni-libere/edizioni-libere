@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Metadati di un approfondimento",
+  "type": "object",
+  "required": [
+    "titolo",
+    "ordine",
+    "classe",
+    "autori",
+    "licenza"
+  ],
+  "properties": {
+    "contenuto": {
+      "const": "approfondimento",
+      "description": "Tipo di contenuto (usato dall'area docenti)"
+    },
+    "modulo": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Cartella del modulo a cui appartiene"
+    },
+    "titolo": {
+      "type": "string",
+      "minLength": 3
+    },
+    "descrizione": {
+      "type": "string"
+    },
+    "discipline": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "La prima è quella della cartella; le altre segnalano un modulo interdisciplinare"
+    },
+    "ordine": {
+      "enum": [
+        "primaria",
+        "secondaria-1",
+        "secondaria-2"
+      ]
+    },
+    "classe": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5
+      },
+      "minItems": 1
+    },
+    "lingua": {
+      "type": "string",
+      "pattern": "^[a-z]{2}$"
+    },
+    "autori": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "licenza": {
+      "enum": [
+        "CC-BY-4.0"
+      ],
+      "description": "Tutti i testi sono rilasciati in CC BY 4.0"
+    },
+    "codici": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z]+-[A-Z0-9]+\\.[A-Z0-9]+$"
+      }
+    },
+    "fonti": {
+      "type": "array",
+      "description": "Fonti citate nel testo con [^id], nello stile dei template Cita di Wikipedia",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "tipo",
+          "titolo"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "tipo": {
+            "enum": [
+              "web",
+              "libro",
+              "pubblicazione"
+            ]
+          },
+          "titolo": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://"
+          },
+          "autore": {
+            "type": "string"
+          },
+          "sito": {
+            "type": "string"
+          },
+          "editore": {
+            "type": "string"
+          },
+          "data": {
+            "type": "string"
+          },
+          "accesso": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "lingua": {
+            "type": "string",
+            "pattern": "^[a-z]{2,3}$"
+          },
+          "citta": {
+            "type": "string"
+          },
+          "anno": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          },
+          "pagine": {
+            "type": "string"
+          },
+          "rivista": {
+            "type": "string"
+          },
+          "volume": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          },
+          "numero": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          },
+          "doi": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "immagini": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "file",
+          "alt",
+          "autore",
+          "licenza",
+          "fonte"
+        ],
+        "properties": {
+          "file": {
+            "type": "string",
+            "pattern": "^\\.\\./immagini/[A-Za-z0-9._-]+$"
+          },
+          "alt": {
+            "type": "string",
+            "minLength": 5
+          },
+          "autore": {
+            "type": "string"
+          },
+          "licenza": {
+            "enum": [
+              "propria-CC-BY-4.0",
+              "CC0-1.0",
+              "pubblico-dominio",
+              "CC-BY-4.0",
+              "CC-BY-SA-4.0"
+            ]
+          },
+          "fonte": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "tema": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Temi per la ricerca tra moduli diversi"
+    },
+    "collocazione": {
+      "type": "string",
+      "pattern": "^(fine|dopo:.+)$",
+      "description": "Dove compare nel capitolo: 'fine' oppure 'dopo:<titolo di una sezione ##>'"
+    }
+  },
+  "additionalProperties": false
+}

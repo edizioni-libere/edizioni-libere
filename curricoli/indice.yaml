@@ -13,6 +13,10 @@ discipline:
   - { id: storia,             nome: "Storia",             sigla: STO }
   - { id: scienze,            nome: "Scienze",            sigla: SCI }
   - { id: educazione-civica,  nome: "Educazione civica",  sigla: CIV }
+  - { id: italiano,           nome: "Italiano",           sigla: ITA }
+  - { id: latino,             nome: "Latino",             sigla: LAT }
+  - { id: greco,              nome: "Greco",              sigla: GRE }
+  - { id: filosofia,          nome: "Filosofia",          sigla: FIL }
 
 # Le mappe esistenti sono lette da curricoli/**/*.yaml (escluso questo file).
 # Mappe da preparare (riferimenti da verificare sul testo ufficiale prima di codificarle):

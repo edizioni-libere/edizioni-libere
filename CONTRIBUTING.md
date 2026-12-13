@@ -25,7 +25,9 @@ Le regole complete sono nel [manifesto](MANIFESTO.md). In sintesi:
 8. **Varianti semplificate**: frasi brevi, una idea per paragrafo, parole chiave in grassetto. Stessi obiettivi della base, meno testo.
 9. **Varianti locali**: indica `luogo`. Devono essere un esempio di metodo replicabile altrove.
 10. **Moduli interdisciplinari**: aggiungi le altre discipline in `discipline`, dopo quella della cartella.
-11. **Pensare alle slide**: titoli `##` brevi, elenchi e tabelle dove servono. Le slide si generano da sole e tengono la prima frase di ogni paragrafo: scrivi frasi d'apertura che reggano da sole.
+11. **Testi d'autore**: solo autori morti da più di 70 anni, da edizioni in pubblico dominio (le edizioni critiche sono protette per 20 anni). La traduzione la fai tu, anche partendo da una bozza di traduzione automatica o AI, e la rivedi: indicalo con `assistita_da_ai`. Non copiare traduzioni di altri.
+12. **Esercizi**: una sola risposta corretta nelle domande a scelta multipla; per risposte aperte e problemi scrivi sempre la soluzione per il docente.
+13. **Pensare alle slide**: titoli `##` brevi, elenchi e tabelle dove servono. Le slide si generano da sole e tengono la prima frase di ogni paragrafo: scrivi frasi d'apertura che reggano da sole.
 
 ## Revisione
 

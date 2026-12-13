@@ -18,9 +18,13 @@ parti:
     moduli:
       - modulo: geografia/orientamento-carte
         variante: semplificata
+        esercizi: tutti
   - titolo: Paesaggi e territorio
     moduli:
       - modulo: geografia/paesaggio-pianura
         variante: base
+        approfondimenti:
+          - risorgive
       - modulo: geografia/clima-che-cambia
         variante: semplificata
+soluzioni_nel_libro: true

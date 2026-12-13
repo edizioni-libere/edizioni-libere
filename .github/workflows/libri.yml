@@ -40,6 +40,8 @@ jobs:
           python tools/componi.py catalogo
           mkdir -p sito/libri sito/admin
           cp MANIFESTO.md sito/
+          echo "edizionilibere.eu" > sito/CNAME
+          cp admin/collezioni.js admin/anteprima.css sito/admin/
           cp -r compositore/* sito/
           cp admin/index.html admin/config.yml sito/admin/
           for d in build/*/; do cp -r "$d/_libro" "sito/libri/$(basename "$d")"; done

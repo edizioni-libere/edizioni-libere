@@ -1,4 +1,5 @@
 ---
+contenuto: variante
 modulo: orientamento-carte
 variante: clil-en
 titolo: 'Finding your way: reading maps'

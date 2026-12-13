@@ -1,64 +1,84 @@
-# Messa in linea
+# Messa in linea su edizionilibere.eu
 
-Tutto vive su GitHub (repository + GitHub Pages). Fuori da GitHub c'è solo un piccolo servizio di login per l'area docenti, ospitato gratuitamente come Worker Cloudflare. Non serve un dominio.
+Tutto gira su **GitHub**: il repository contiene i testi, GitHub Actions genera i libri a ogni modifica, GitHub Pages pubblica il sito su **edizionilibere.eu**. Fuori da GitHub ci sono solo il dominio (presso il registrar) e il piccolo servizio di login dell'area docenti (Worker Cloudflare, gratuito).
 
-Nei comandi e nei file sostituisci `edizioni-libere` con il nome reale dell'organizzazione.
+Nei passaggi sostituisci `edizioni-libere` con il nome reale dell'organizzazione GitHub, se diverso.
 
-## 1. GitHub
+## 1. Organizzazione e repository su GitHub
 
-1. Crea un'**organizzazione** gratuita (es. `edizioni-libere`) e, dentro, un repository **pubblico** vuoto `edizioni-libere`.
-2. Carica il progetto:
+1. Crea l'**organizzazione** gratuita `edizioni-libere` e, dentro, un repository **pubblico** vuoto `edizioni-libere`.
+2. Dal tuo computer, nella cartella del progetto:
 
    ```bash
-   cd edizioni-libere
    git remote add origin https://github.com/edizioni-libere/edizioni-libere.git
    git push -u origin main --tags
    ```
 
-3. **Settings → Pages** → *Source*: **GitHub Actions**. Al primo push il sito va in linea su `https://edizioni-libere.github.io/edizioni-libere/`.
-4. **Settings → Rules → New branch ruleset** su `main`:
-   - Require a pull request before merging, 1 approvazione, *Require review from Code Owners*;
-   - Require status checks to pass: `libri`.
-5. **Teams**: crea `curatori` e `revisori-geografia`, aggiungi le persone, poi correggi i nomi in `.github/CODEOWNERS` se diversi.
+3. **Settings → Pages** → *Source*: **GitHub Actions**. Al primo push l'automazione genera e pubblica il sito (prima su `edizioni-libere.github.io/edizioni-libere/`).
+4. **Settings → Rules → New branch ruleset** su `main`: pull request obbligatoria, 1 approvazione, *Require review from Code Owners*, controllo `libri` superato.
+5. **Teams** dell'organizzazione: `curatori`, `revisori-geografia` (e gli altri in `.github/CODEOWNERS`).
 
-## 2. Cloudflare (login dell'area docenti)
+## 2. Dominio edizionilibere.eu
+
+L'ordine conta: prima si verifica il dominio su GitHub, poi si toccano i DNS.
+
+1. **Verifica il dominio** — impostazioni dell'organizzazione → **Pages** → *Add a domain* → `edizionilibere.eu`. GitHub mostra un record **TXT** da aggiungere nei DNS del registrar; aggiungilo e premi *Verify*. Così nessun altro può pubblicare su sottodomini di edizionilibere.eu.
+2. **Collega il dominio al sito** — nel repository, **Settings → Pages → Custom domain**: `edizionilibere.eu`, *Save*. (L'automazione scrive anche il file `CNAME` nel sito.)
+3. **Record DNS** presso il registrar:
+
+   | Tipo | Nome | Valore |
+   |---|---|---|
+   | A | @ | 185.199.108.153 |
+   | A | @ | 185.199.109.153 |
+   | A | @ | 185.199.110.153 |
+   | A | @ | 185.199.111.153 |
+   | AAAA | @ | 2606:50c0:8000::153 |
+   | AAAA | @ | 2606:50c0:8001::153 |
+   | AAAA | @ | 2606:50c0:8002::153 |
+   | AAAA | @ | 2606:50c0:8003::153 |
+   | CNAME | www | edizioni-libere.github.io. |
+
+   Togli eventuali record A, AAAA o CNAME già presenti su `@` e `www` (pagine di parcheggio del registrar).
+4. Quando GitHub segnala che il DNS è corretto (può volerci fino a 24 ore), spunta **Enforce HTTPS**.
+
+## 3. Login dell'area docenti (Cloudflare)
 
 1. Crea un account gratuito su cloudflare.com.
-2. Dal repository `sveltia/sveltia-cms-auth` su GitHub, segui il README per pubblicarlo come **Worker**. Annota l'indirizzo, del tipo `https://sveltia-cms-auth.<account>.workers.dev`.
+2. Dal repository `sveltia/sveltia-cms-auth` su GitHub, segui il README per pubblicarlo come **Worker**. Annota l'indirizzo, tipo `https://sveltia-cms-auth.<account>.workers.dev`.
+3. Impostazioni dell'organizzazione GitHub → **Developer settings → OAuth Apps → New OAuth App**:
+   - *Homepage URL*: `https://edizionilibere.eu/`
+   - *Authorization callback URL*: `<indirizzo del Worker>/callback`
+   - copia il **Client ID** e genera un **Client secret**.
+4. Nel Worker, **Settings → Variables and Secrets**:
 
-## 3. OAuth App su GitHub
+   | Nome | Valore |
+   |---|---|
+   | `GITHUB_CLIENT_ID` | il Client ID |
+   | `GITHUB_CLIENT_SECRET` | il Client secret (tipo *Secret*) |
+   | `ALLOWED_DOMAINS` | `edizionilibere.eu` |
 
-1. Impostazioni dell'organizzazione → **Developer settings → OAuth Apps → New OAuth App**.
-2. *Homepage URL*: `https://edizioni-libere.github.io/edizioni-libere/`
-3. *Authorization callback URL*: `<indirizzo del Worker>/callback`
-4. Copia il **Client ID** e genera un **Client secret**.
+5. In `admin/config.base.yml` imposta `repo` (organizzazione/repository) e `base_url` (indirizzo del Worker), poi:
 
-## 4. Collegare Worker e GitHub
+   ```bash
+   python tools/componi.py cms
+   git commit -am "Configura l'area docenti" && git push
+   ```
 
-Nel Worker, **Settings → Variables and Secrets**:
+L'area docenti è su `https://edizionilibere.eu/admin/`.
 
-| Nome | Valore |
-|---|---|
-| `GITHUB_CLIENT_ID` | il Client ID |
-| `GITHUB_CLIENT_SECRET` | il Client secret (tipo *Secret*) |
-| `ALLOWED_DOMAINS` | `edizioni-libere.github.io` |
+## Che cosa succede a ogni modifica
 
-## 5. Configurare l'area docenti
+1. Un docente salva nell'area docenti → si apre una pull request.
+2. L'automazione la controlla (metadati, fonti, licenze, immagini, testi d'autore) e prova a generare i libri.
+3. Un revisore approva e unisce → l'automazione rigenera tutti i libri e pubblica il sito in pochi minuti.
 
-In `admin/config.base.yml` sostituisci i valori segnati `DA CAMBIARE` (repository, `base_url` del Worker, indirizzi del sito), poi:
-
-```bash
-python tools/componi.py cms
-git commit -am "Configura l'area docenti" && git push
-```
-
-L'area docenti è su `https://edizioni-libere.github.io/edizioni-libere/admin/`.
-
-## Prova in locale (senza GitHub)
+## Prova in locale
 
 ```bash
-npx decap-server            # nella cartella del repository, porta 8081
-python -m http.server 8080  # in un altro terminale
+pip install pyyaml jsonschema cairosvg quarto-cli
+python tools/componi.py libro manifest/*.yaml    # libri in build/<id>/_libro/
+npx decap-server                                 # area docenti in locale, porta 8081
+python -m http.server 8080                       # poi apri http://localhost:8080/admin/
 ```
 
-Per la prova locale `admin/index.html` carica Decap da unpkg; apri `http://localhost:8080/admin/` e scegli l'accesso locale. In locale il flusso con pull request non è attivo: le modifiche vanno direttamente sui file.
+In locale l'area docenti salva direttamente sui file, senza pull request.

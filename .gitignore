@@ -6,3 +6,4 @@ __pycache__/
 # prove locali del CMS
 admin/test-locale.html
 admin/decap-local.js
+admin/_lib/

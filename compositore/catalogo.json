@@ -1,6 +1,6 @@
 {
   "generato": "2026-12-13",
-  "commit": "60602e0",
+  "commit": "35742b3",
   "ordini": [
     {
       "id": "primaria",
@@ -54,6 +54,26 @@
       "id": "educazione-civica",
       "nome": "Educazione civica",
       "sigla": "CIV"
+    },
+    {
+      "id": "italiano",
+      "nome": "Italiano",
+      "sigla": "ITA"
+    },
+    {
+      "id": "latino",
+      "nome": "Latino",
+      "sigla": "LAT"
+    },
+    {
+      "id": "greco",
+      "nome": "Greco",
+      "sigla": "GRE"
+    },
+    {
+      "id": "filosofia",
+      "nome": "Filosofia",
+      "sigla": "FIL"
     }
   ],
   "curricoli": [
@@ -154,6 +174,7 @@
       "prerequisiti": [],
       "varianti": [
         {
+          "contenuto": "variante",
           "modulo": "orientamento-carte",
           "variante": "base",
           "titolo": "Orientarsi e leggere le carte",
@@ -180,6 +201,7 @@
           ]
         },
         {
+          "contenuto": "variante",
           "modulo": "orientamento-carte",
           "variante": "clil-en",
           "titolo": "Finding your way: reading maps",
@@ -207,6 +229,7 @@
           "deriva_da": "geografia/orientamento-carte/base"
         },
         {
+          "contenuto": "variante",
           "modulo": "orientamento-carte",
           "variante": "semplificata",
           "titolo": "Orientarsi e leggere le carte",
@@ -233,6 +256,56 @@
           ],
           "deriva_da": "geografia/orientamento-carte/base"
         }
+      ],
+      "approfondimenti": [],
+      "testi": [
+        {
+          "id": "cesare-gallia",
+          "titolo": "Come gli antichi descrivevano un territorio",
+          "autore_opera": "Gaio Giulio Cesare",
+          "opera": "De bello Gallico",
+          "tema": [
+            "descrivere il territorio",
+            "confini naturali"
+          ],
+          "classe": [
+            1
+          ]
+        }
+      ],
+      "esercizi": [
+        {
+          "id": "latitudine-completa",
+          "titolo": "Le coordinate",
+          "tipo": "completamento",
+          "classe": [
+            1
+          ]
+        },
+        {
+          "id": "scala-dettaglio",
+          "titolo": "Scala grande o piccola?",
+          "tipo": "vero-falso",
+          "classe": [
+            1
+          ]
+        },
+        {
+          "id": "scala-formula",
+          "titolo": "Calcolare una distanza con la formula",
+          "tipo": "problema",
+          "classe": [
+            1
+          ]
+        },
+        {
+          "id": "scala-scelta",
+          "titolo": "Dalla carta alla realtà",
+          "tipo": "scelta-multipla",
+          "classe": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -245,6 +318,7 @@
       ],
       "varianti": [
         {
+          "contenuto": "variante",
           "modulo": "paesaggio-pianura",
           "variante": "approfondimento",
           "titolo": "Il paesaggio di pianura: un problema di scala",
@@ -279,21 +353,10 @@
           "prerequisiti": [
             "geografia/orientamento-carte"
           ],
-          "deriva_da": "geografia/paesaggio-pianura/base",
-          "fonti": [
-            {
-              "id": "ispra-consumo-suolo",
-              "tipo": "web",
-              "autore": "ISPRA",
-              "titolo": "Il Rapporto SNPA «Consumo di suolo, dinamiche territoriali e servizi ecosistemici»",
-              "url": "https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/il-consumo-di-suolo/il-rapporto-snpa-201cconsumo-di-suolo-dinamiche-territoriali-e-servizi-ecosistemici201d",
-              "sito": "isprambiente.gov.it",
-              "editore": "Istituto Superiore per la Protezione e la Ricerca Ambientale",
-              "accesso": "2026-12-13"
-            }
-          ]
+          "deriva_da": "geografia/paesaggio-pianura/base"
         },
         {
+          "contenuto": "variante",
           "modulo": "paesaggio-pianura",
           "variante": "base",
           "titolo": "Il paesaggio di pianura",
@@ -323,30 +386,10 @@
           ],
           "prerequisiti": [
             "geografia/orientamento-carte"
-          ],
-          "fonti": [
-            {
-              "id": "ispra-consumo-suolo",
-              "tipo": "web",
-              "autore": "ISPRA",
-              "titolo": "Il Rapporto SNPA «Consumo di suolo, dinamiche territoriali e servizi ecosistemici»",
-              "url": "https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/il-consumo-di-suolo/il-rapporto-snpa-201cconsumo-di-suolo-dinamiche-territoriali-e-servizi-ecosistemici201d",
-              "sito": "isprambiente.gov.it",
-              "editore": "Istituto Superiore per la Protezione e la Ricerca Ambientale",
-              "accesso": "2026-12-13"
-            },
-            {
-              "id": "lcost-2022",
-              "tipo": "web",
-              "titolo": "Legge costituzionale 11 febbraio 2022, n. 1. Modifiche agli articoli 9 e 41 della Costituzione in materia di tutela dell'ambiente",
-              "url": "https://www.normattiva.it/eli/id/2022/02/22/22G00019/ORIGINAL",
-              "sito": "normattiva.it",
-              "data": "2022-02-22",
-              "accesso": "2026-12-13"
-            }
           ]
         },
         {
+          "contenuto": "variante",
           "modulo": "paesaggio-pianura",
           "variante": "locale-padova",
           "titolo": "Il paesaggio di pianura intorno a Padova",
@@ -382,7 +425,23 @@
           ],
           "deriva_da": "geografia/paesaggio-pianura/base"
         }
-      ]
+      ],
+      "approfondimenti": [
+        {
+          "id": "risorgive",
+          "titolo": "Le risorgive, dove l'acqua torna in superficie",
+          "tema": [
+            "acqua",
+            "paesaggio veneto"
+          ],
+          "classe": [
+            1,
+            2
+          ]
+        }
+      ],
+      "testi": [],
+      "esercizi": []
     },
     {
       "id": "geografia/clima-che-cambia",
@@ -394,6 +453,7 @@
       ],
       "varianti": [
         {
+          "contenuto": "variante",
           "modulo": "clima-che-cambia",
           "variante": "base",
           "titolo": "Il clima che cambia",
@@ -424,23 +484,10 @@
           ],
           "prerequisiti": [
             "geografia/orientamento-carte"
-          ],
-          "fonti": [
-            {
-              "id": "ipcc-2023",
-              "tipo": "web",
-              "autore": "IPCC",
-              "titolo": "Climate Change 2023: Synthesis Report. Summary for Policymakers",
-              "url": "https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/",
-              "sito": "ipcc.ch",
-              "editore": "Intergovernmental Panel on Climate Change",
-              "data": "2023",
-              "accesso": "2026-12-13",
-              "lingua": "en"
-            }
           ]
         },
         {
+          "contenuto": "variante",
           "modulo": "clima-che-cambia",
           "variante": "laboratorio-dati",
           "titolo": "Il clima che cambia: laboratorio con i dati",
@@ -476,6 +523,7 @@
           "deriva_da": "geografia/clima-che-cambia/base"
         },
         {
+          "contenuto": "variante",
           "modulo": "clima-che-cambia",
           "variante": "semplificata",
           "titolo": "Il clima che cambia",
@@ -502,6 +550,27 @@
             "GEO-S1.K6"
           ],
           "deriva_da": "geografia/clima-che-cambia/base"
+        }
+      ],
+      "approfondimenti": [],
+      "testi": [],
+      "esercizi": [
+        {
+          "id": "mitigazione-scelta",
+          "titolo": "Mitigazione o adattamento?",
+          "tipo": "scelta-multipla",
+          "classe": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "tempo-clima-aperta",
+          "titolo": "Tempo o clima?",
+          "tipo": "aperta",
+          "classe": [
+            1
+          ]
         }
       ]
     }

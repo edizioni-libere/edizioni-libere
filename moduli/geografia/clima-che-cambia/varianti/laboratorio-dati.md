@@ -1,4 +1,5 @@
 ---
+contenuto: variante
 modulo: clima-che-cambia
 variante: laboratorio-dati
 titolo: 'Il clima che cambia: laboratorio con i dati'

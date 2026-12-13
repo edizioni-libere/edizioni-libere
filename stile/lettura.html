@@ -110,3 +110,41 @@
   applica();
 }
 </script>
+
+<script>
+{
+  // Esercizi autocorrettivi: scelta multipla e vero/falso
+  document.querySelectorAll(".el-quiz").forEach(q => {
+    const corretta = Number(q.dataset.corretta);
+    const voci = q.querySelectorAll(":scope > ul > li, :scope > ol > li");
+    const esito = document.createElement("p");
+    esito.className = "el-esito"; esito.setAttribute("aria-live", "polite");
+    voci.forEach((li, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "el-opzione";
+      while (li.firstChild) b.appendChild(li.firstChild);
+      li.appendChild(b);
+      b.addEventListener("click", () => {
+        q.querySelectorAll(".el-opzione").forEach(x => x.classList.remove("giusta", "sbagliata"));
+        b.classList.add(i === corretta ? "giusta" : "sbagliata");
+        esito.textContent = i === corretta ? "Giusto!" : "Non è la risposta giusta: riprova.";
+      });
+    });
+    q.appendChild(esito);
+  });
+  // Completamento
+  const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim();
+  document.querySelectorAll(".el-completa").forEach(c => {
+    const ok = (c.dataset.risposte || "").split("|").map(norm);
+    c.innerHTML = "";
+    const campo = document.createElement("input"); campo.type = "text"; campo.setAttribute("aria-label", "La tua risposta");
+    const prova = document.createElement("button"); prova.type = "button"; prova.textContent = "Verifica";
+    const esito = document.createElement("p"); esito.className = "el-esito"; esito.setAttribute("aria-live", "polite");
+    prova.addEventListener("click", () => {
+      esito.textContent = ok.includes(norm(campo.value)) ? "Giusto!" : "Non ancora: rileggi il capitolo e riprova.";
+    });
+    campo.addEventListener("keydown", e => { if (e.key === "Enter") prova.click(); });
+    c.append(campo, prova, esito);
+  });
+}
+</script>

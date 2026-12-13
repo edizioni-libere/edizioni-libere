@@ -7,7 +7,49 @@
   <title>Edizioni Libere — area docenti</title>
 </head>
 <body>
-  <!-- Decap CMS, versione fissata. Per aggiornare: cambiare il numero e provare in locale. -->
+  <!-- Decap CMS e librerie dell'anteprima, versioni fissate. Per aggiornare: cambiare i numeri e provare in locale. -->
   <script src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/lib/marked.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+  <script src="collezioni.js"></script>
+  <script>
+  {
+    // Anteprima con le formule: $...$ nella riga, $$...$$ a parte (LaTeX, reso con KaTeX)
+    CMS.registerPreviewStyle("https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css");
+    CMS.registerPreviewStyle("anteprima.css");
+
+    function rendi(md) {
+      const formule = [];
+      const segnaposto = (f, a_parte) => { formule.push([f, a_parte]); return `@@F${formule.length - 1}@@`; };
+      md = String(md || "")
+        .replace(/\$\$([\s\S]+?)\$\$/g, (_, f) => segnaposto(f, true))
+        .replace(/\$([^$\n]+?)\$/g, (_, f) => segnaposto(f, false))
+        .replace(/^:::\s*\{?\.?(originale|traduzione)\}?\s*$/gm, (_, n) => `<p class="el-blocco">${n === "originale" ? "Testo originale" : "Traduzione"}</p>\n`)
+        .replace(/^:::.*$/gm, "");
+      const html = window.marked ? marked.parse(md) : md;
+      return html.replace(/@@F(\d+)@@/g, (_, i) => {
+        const [f, a_parte] = formule[Number(i)];
+        try { return katex.renderToString(f, { displayMode: a_parte, throwOnError: false }); }
+        catch (e) { return f; }
+      });
+    }
+
+    const Anteprima = createClass({
+      render() {
+        const e = this.props.entry;
+        const titolo = e.getIn(["data", "titolo"]) || "";
+        const corpo = e.getIn(["data", "body"]) || "";
+        const soluzione = e.getIn(["data", "soluzione"]);
+        return h("article", { className: "el-anteprima" },
+          h("h1", {}, titolo),
+          h("div", { dangerouslySetInnerHTML: { __html: rendi(corpo) } }),
+          soluzione ? h("aside", { className: "el-soluzione" },
+            h("strong", {}, "Soluzione"),
+            h("div", { dangerouslySetInnerHTML: { __html: rendi(soluzione) } })) : null);
+      }
+    });
+    (window.EL_COLLEZIONI || []).forEach(nome => CMS.registerPreviewTemplate(nome, Anteprima));
+  }
+  </script>
 </body>
 </html>

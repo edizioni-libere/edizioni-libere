@@ -1,4 +1,5 @@
 ---
+contenuto: variante
 modulo: paesaggio-pianura
 variante: base
 titolo: Il paesaggio di pianura

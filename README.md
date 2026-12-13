@@ -4,7 +4,7 @@
 
 Ogni argomento è un **modulo** che esiste in più **varianti**: base, semplificata, approfondimento, locale, CLIL, laboratorio. Ogni docente compone l'**edizione** della propria classe scegliendo le varianti che le servono. Chi scrive una variante migliore la restituisce al catalogo comune.
 
-Il primo catalogo è la **geografia della secondaria di primo grado**, allineato alle Indicazioni nazionali 2025 (DM 9 dicembre 2025, n. 221).
+Il primo catalogo è la **geografia della secondaria di primo grado**. Il sito è **[edizionilibere.eu](https://edizionilibere.eu)**, allineato alle Indicazioni nazionali 2025 (DM 9 dicembre 2025, n. 221).
 
 Tutti i testi sono in **CC BY 4.0**. Il codice è **MIT**.
 
@@ -48,6 +48,33 @@ Le varianti sono **file**, non branch: devono convivere per sempre. I branch ser
 | `CODEOWNERS` | chi approva, per disciplina |
 | tag (`v2026.1`) | versione stabile del catalogo per un anno scolastico |
 | `deriva_da` | da quale variante nasce un testo |
+
+## Oltre ai capitoli: approfondimenti, testi d'autore, esercizi
+
+Ogni modulo può avere, accanto alle varianti, tre cartelle di contenuti che il docente aggancia ai capitoli nel manifest:
+
+| Cartella | Che cos'è | Nel libro | Altre uscite |
+|---|---|---|---|
+| `approfondimenti/` | box tematici (con `tema` e `collocazione`) | riquadro dopo una sezione scelta o in «Per saperne di più» | scheda PDF da stampare, slide |
+| `testi/` | testi d'autore in pubblico dominio, con traduzione originale | originale e traduzione affiancati | scheda PDF, slide a due colonne; anche come capitolo di un'antologia |
+| `esercizi/` | scelta multipla, vero/falso, completamento, risposta aperta, problema | sezione «Esercizi»; sul sito le domande chiuse si correggono da sole | eserciziario PDF, eserciziario con soluzioni, file GIFT per Moodle |
+
+```yaml
+parti:
+  - titolo: Gli strumenti del geografo
+    moduli:
+      - modulo: geografia/orientamento-carte
+        variante: base
+        testi: [cesare-gallia]
+        approfondimenti: []
+        esercizi: tutti          # oppure un elenco di nomi
+      - testo: geografia/orientamento-carte/cesare-gallia   # un testo come capitolo (antologie)
+soluzioni_nel_libro: false       # true: soluzioni a scomparsa nel sito
+```
+
+**Testi d'autore**: si pubblicano solo autori morti da più di 70 anni (la piattaforma controlla l'anno di morte), da edizioni in pubblico dominio. Le traduzioni le fa chi scrive la scheda, anche con l'aiuto di strumenti automatici, e le firma: non si copiano traduzioni altrui. Dettagli nel [manifesto](MANIFESTO.md).
+
+**Formule**: si scrivono in LaTeX, `$...$` nella riga e `$$...$$` a parte. Funzionano nel sito, nei PDF, nelle slide e nel PowerPoint (come equazioni modificabili); l'area docenti le mostra nell'anteprima.
 
 ## Fonti in stile Wikimedia
 

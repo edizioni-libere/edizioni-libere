@@ -45,6 +45,20 @@ Ogni immagine ha quattro informazioni obbligatorie: testo alternativo, autore, l
 
 Nel dubbio su una licenza, il materiale resta fuori finché un curatore non l'ha verificata.
 
+## Testi d'autore, antologie e traduzioni
+
+Antologie, classici latini e greci e documenti di filosofia entrano nei libri solo se il testo originale è in pubblico dominio. In Italia lo diventa alla fine del **settantesimo** anno dopo la morte dell'autore: nel 2026 sono liberi gli autori morti entro il 1955.
+
+| Elemento | Regola |
+| --- | --- |
+| Testo originale | autore morto da più di 70 anni; la piattaforma blocca gli altri in base all'anno di morte |
+| Edizione da cui si copia | trascrizione o edizione in pubblico dominio; le edizioni critiche sono protette per 20 anni dalla pubblicazione |
+| Traduzione | fatta da chi scrive la scheda, anche con l'aiuto di strumenti di traduzione automatica o AI, sempre rivista e firmata; rilasciata in CC BY 4.0 |
+| Traduzioni altrui | non si copiano e non si incollano, nemmeno se trovate in rete: la traduzione è un'opera protetta a sé |
+| Autori del Novecento ancora protetti | niente testo nel libro: analisi, contesto, attività e un rimando a dove leggerli |
+
+Ogni testo d'autore indica l'edizione di provenienza, l'autore della traduzione e se la bozza è stata fatta con strumenti automatici. Originale e traduzione compaiono affiancati, nel libro, nelle schede da stampare e nelle slide.
+
 ## Citare le fonti in stile Wikimedia
 
 Ogni dato, numero, data o affermazione non ovvia ha una fonte in nota, come nelle voci di Wikipedia. Lo studente deve poter verificare tutto.

@@ -15,8 +15,8 @@ backend:
 publish_mode: editorial_workflow
 local_backend: true
 locale: it
-site_url: https://edizioni-libere.github.io/edizioni-libere/
-display_url: https://edizioni-libere.github.io/edizioni-libere/
+site_url: https://edizionilibere.eu/
+display_url: https://edizionilibere.eu/
 media_folder: admin/media
 public_folder: /admin/media
 slug:
@@ -34,6 +34,9 @@ collections:
   create: true
   media_folder: ../immagini
   public_folder: ../immagini
+  filter:
+    field: contenuto
+    value: variante
   summary: '{{modulo}} · {{variante}} — {{titolo}}'
   sortable_fields:
   - modulo
@@ -43,10 +46,14 @@ collections:
   - label: Modulo
     field: modulo
   fields:
+  - label: Contenuto
+    name: contenuto
+    widget: hidden
+    default: variante
   - label: Modulo
     name: modulo
     widget: select
-    options:
+    options: &id001
     - label: Il clima che cambia
       value: clima-che-cambia
     - label: Orientarsi e leggere le carte
@@ -71,7 +78,7 @@ collections:
     name: discipline
     widget: select
     multiple: true
-    options: &id001
+    options: &id002
     - label: Geografia
       value: geografia
     - label: Storia
@@ -80,13 +87,21 @@ collections:
       value: scienze
     - label: Educazione civica
       value: educazione-civica
+    - label: Italiano
+      value: italiano
+    - label: Latino
+      value: latino
+    - label: Greco
+      value: greco
+    - label: Filosofia
+      value: filosofia
     default:
     - geografia
     hint: La prima deve essere Geografia; aggiungine altre se il modulo è interdisciplinare.
   - label: Ordine di scuola
     name: ordine
     widget: select
-    options: &id002
+    options: &id003
     - label: Scuola primaria
       value: primaria
     - label: Scuola secondaria di primo grado
@@ -167,7 +182,7 @@ collections:
     name: codici
     widget: select
     multiple: true
-    options:
+    options: &id004
     - label: GEO-S1.K1 — Dati di geografia fisica e umana (città, regioni, Stati, capitali, continenti, mari, monti
       value: GEO-S1.K1
     - label: GEO-S1.K2 — Sistemi naturali e antropici e loro interazioni.
@@ -206,7 +221,7 @@ collections:
     widget: select
     multiple: true
     required: false
-    options: &id003
+    options: &id020
     - label: geografia/clima-che-cambia — Il clima che cambia
       value: geografia/clima-che-cambia
     - label: geografia/orientamento-carte — Orientarsi e leggere le carte
@@ -236,7 +251,7 @@ collections:
     - label: Licenza
       name: licenza
       widget: select
-      options:
+      options: &id006
       - label: Mia, rilasciata in CC BY 4.0
         value: propria-CC-BY-4.0
       - label: CC0
@@ -256,7 +271,7 @@ collections:
     required: false
     summary: '{{fields.id}} — {{fields.titolo}}'
     hint: Ogni dato o affermazione non ovvia va richiamato nel testo con [^identificativo]. Le note vengono scritte come su Wikipedia.
-    fields:
+    fields: &id005
     - label: Identificativo (da richiamare nel testo con [^identificativo])
       name: id
       widget: string
@@ -340,6 +355,352 @@ collections:
   - label: Testo
     name: body
     widget: markdown
+- name: geografia-approfondimenti
+  label: Geografia — approfondimenti
+  label_singular: approfondimento
+  folder: moduli/geografia
+  path: '{{modulo}}/approfondimenti/{{slug}}'
+  identifier_field: titolo
+  extension: md
+  format: frontmatter
+  create: true
+  media_folder: ../immagini
+  public_folder: ../immagini
+  filter:
+    field: contenuto
+    value: approfondimento
+  summary: '{{modulo}} — {{titolo}}'
+  view_groups:
+  - label: Modulo
+    field: modulo
+  fields:
+  - label: Contenuto
+    name: contenuto
+    widget: hidden
+    default: approfondimento
+  - &id007
+    label: Modulo
+    name: modulo
+    widget: select
+    options: *id001
+  - &id008
+    label: Titolo
+    name: titolo
+    widget: string
+  - &id009
+    label: Descrizione breve
+    name: descrizione
+    widget: string
+    required: false
+  - &id010
+    label: Temi
+    name: tema
+    widget: list
+    required: false
+    hint: Parole chiave per trovarlo tra moduli diversi (es. acqua).
+  - &id011
+    label: Dove compare nel capitolo
+    name: collocazione
+    widget: string
+    default: fine
+    hint: «fine» oppure «dopo:» seguito dal titolo di una sezione del capitolo, es. «dopo:La Pianura Padana».
+  - &id012
+    label: Discipline
+    name: discipline
+    widget: select
+    multiple: true
+    options: *id002
+    default:
+    - geografia
+    required: false
+  - &id013
+    label: Ordine di scuola
+    name: ordine
+    widget: select
+    options: *id003
+  - &id014
+    label: Classi
+    name: classe
+    widget: select
+    multiple: true
+    options:
+    - label: 1ª
+      value: 1
+    - label: 2ª
+      value: 2
+    - label: 3ª
+      value: 3
+    - label: 4ª
+      value: 4
+    - label: 5ª
+      value: 5
+  - &id015
+    label: Autori
+    name: autori
+    widget: list
+    field:
+      label: Autore
+      name: autore
+      widget: string
+  - &id016
+    label: Licenza
+    name: licenza
+    widget: select
+    default: CC-BY-4.0
+    options:
+    - label: CC BY 4.0
+      value: CC-BY-4.0
+  - &id017
+    label: Codici delle Indicazioni nazionali
+    name: codici
+    widget: select
+    multiple: true
+    required: false
+    options: *id004
+  - &id018
+    label: Fonti
+    name: fonti
+    widget: list
+    required: false
+    summary: '{{fields.id}} — {{fields.titolo}}'
+    fields: *id005
+  - &id019
+    label: Immagini e crediti
+    name: immagini
+    widget: list
+    required: false
+    summary: '{{fields.file}}'
+    fields:
+    - label: File
+      name: file
+      widget: image
+    - label: Testo alternativo
+      name: alt
+      widget: string
+    - label: Autore
+      name: autore
+      widget: string
+    - label: Licenza
+      name: licenza
+      widget: select
+      options: *id006
+    - label: Fonte
+      name: fonte
+      widget: string
+  - label: Testo
+    name: body
+    widget: markdown
+- name: geografia-testi
+  label: Geografia — testi d'autore
+  label_singular: testo d'autore
+  folder: moduli/geografia
+  path: '{{modulo}}/testi/{{slug}}'
+  identifier_field: titolo
+  extension: md
+  format: frontmatter
+  create: true
+  media_folder: ../immagini
+  public_folder: ../immagini
+  filter:
+    field: contenuto
+    value: testo
+  summary: '{{modulo}} — {{titolo}}'
+  view_groups:
+  - label: Modulo
+    field: modulo
+  fields:
+  - label: Contenuto
+    name: contenuto
+    widget: hidden
+    default: testo
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - label: Autore del testo originale
+    name: autore_opera
+    widget: string
+  - label: Anno di morte dell'autore
+    name: anno_morte
+    widget: number
+    value_type: int
+    max: 1955
+    hint: 'Si pubblicano solo autori morti da più di 70 anni: entro il 1955. Per gli autori antichi usa i numeri negativi (a.C.).'
+  - label: Opera
+    name: opera
+    widget: string
+  - label: Passo (es. I, 1)
+    name: passo
+    widget: string
+    required: false
+  - label: Lingua originale
+    name: lingua_originale
+    widget: select
+    default: it
+    options:
+    - label: Italiano
+      value: it
+    - label: Latino
+      value: la
+    - label: Greco antico
+      value: grc
+    - label: Inglese
+      value: en
+    - label: Francese
+      value: fr
+    - label: Tedesco
+      value: de
+    - label: Spagnolo
+      value: es
+  - label: Edizione da cui è tratto il testo originale
+    name: edizione
+    widget: object
+    hint: Un'edizione o una trascrizione in pubblico dominio. Le edizioni critiche pubblicate da meno di 20 anni sono protette.
+    fields:
+    - label: Titolo dell'edizione
+      name: titolo
+      widget: string
+    - label: URL
+      name: url
+      widget: string
+    - label: Consultata il
+      name: accesso
+      widget: datetime
+      required: false
+      format: YYYY-MM-DD
+      date_format: DD/MM/YYYY
+      time_format: false
+  - label: Traduzione
+    name: traduzione
+    widget: object
+    required: false
+    hint: La traduzione la fa chi scrive la scheda, anche con l'aiuto di strumenti di traduzione automatica, e la rivede. Non si copiano traduzioni di altri.
+    fields:
+    - label: Autore della traduzione
+      name: autore
+      widget: string
+    - label: Bozza fatta con traduzione automatica o AI, poi rivista
+      name: assistita_da_ai
+      widget: boolean
+      default: false
+  - *id012
+  - *id013
+  - *id014
+  - *id015
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - label: Testo
+    name: body
+    widget: markdown
+    default: '::: originale
+
+      Testo originale.
+
+      :::
+
+
+      ::: traduzione
+
+      La tua traduzione.
+
+      :::
+
+
+      Attività o commento.'
+    hint: 'L''originale va tra «::: originale» e «:::», la traduzione tra «::: traduzione» e «:::».'
+- name: geografia-esercizi
+  label: Geografia — esercizi
+  label_singular: esercizio
+  folder: moduli/geografia
+  path: '{{modulo}}/esercizi/{{slug}}'
+  identifier_field: titolo
+  extension: md
+  format: frontmatter
+  create: true
+  media_folder: ../immagini
+  public_folder: ../immagini
+  filter:
+    field: contenuto
+    value: esercizio
+  summary: '{{modulo}} — {{titolo}}'
+  view_groups:
+  - label: Modulo
+    field: modulo
+  fields:
+  - label: Contenuto
+    name: contenuto
+    widget: hidden
+    default: esercizio
+  - *id007
+  - *id008
+  - *id009
+  - label: Tipo
+    name: tipo
+    widget: select
+    options:
+    - label: Scelta multipla
+      value: scelta-multipla
+    - label: Vero o falso
+      value: vero-falso
+    - label: Completamento
+      value: completamento
+    - label: Risposta aperta
+      value: aperta
+    - label: Problema
+      value: problema
+  - label: Difficoltà
+    name: difficolta
+    widget: select
+    default: 1
+    options:
+    - label: ★
+      value: 1
+    - label: ★★
+      value: 2
+    - label: ★★★
+      value: 3
+  - label: Opzioni (scelta multipla)
+    name: opzioni
+    widget: list
+    required: false
+    summary: '{{fields.testo}}'
+    hint: Una sola opzione corretta.
+    fields:
+    - label: Testo
+      name: testo
+      widget: string
+    - label: Corretta
+      name: corretta
+      widget: boolean
+      default: false
+  - label: Risposta (vero o falso)
+    name: risposta
+    widget: boolean
+    required: false
+  - label: Risposte accettate (completamento)
+    name: risposte
+    widget: list
+    required: false
+  - label: Soluzione per il docente
+    name: soluzione
+    widget: text
+    required: false
+    hint: Obbligatoria per risposta aperta e problema. Le formule si scrivono tra $...$.
+  - *id012
+  - *id013
+  - *id014
+  - *id015
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - label: Consegna
+    name: body
+    widget: markdown
+    hint: Le formule si scrivono in LaTeX tra $...$ (nella riga) o $$...$$ (a parte).
 - name: libri
   label: Libri delle classi
   label_singular: libro
@@ -388,11 +749,11 @@ collections:
   - label: Disciplina
     name: disciplina
     widget: select
-    options: *id001
+    options: *id002
   - label: Ordine di scuola
     name: ordine
     widget: select
-    options: *id002
+    options: *id003
   - label: Classe (numero)
     name: classe
     widget: number
@@ -436,12 +797,27 @@ collections:
       - label: Modulo
         name: modulo
         widget: select
-        options: *id003
+        options: *id020
       - label: Variante
         name: variante
         widget: string
         default: base
         hint: Il nome della variante, come compare nel catalogo (es. base, semplificata, locale-padova).
+      - label: Approfondimenti
+        name: approfondimenti
+        widget: list
+        required: false
+        hint: Nomi degli approfondimenti del modulo da agganciare al capitolo (es. risorgive).
+      - label: Testi d'autore
+        name: testi
+        widget: list
+        required: false
+        hint: Nomi dei testi del modulo da agganciare al capitolo (es. cesare-gallia).
+      - label: Esercizi
+        name: esercizi
+        widget: string
+        required: false
+        hint: Scrivi «tutti» per includere gli esercizi del modulo adatti alla classe.
       - label: Titolo del capitolo (se diverso)
         name: titolo
         widget: string

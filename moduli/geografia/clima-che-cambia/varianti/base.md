@@ -1,4 +1,5 @@
 ---
+contenuto: variante
 modulo: clima-che-cambia
 variante: base
 titolo: Il clima che cambia

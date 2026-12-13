@@ -33,6 +33,11 @@ MODULI = ROOT / "moduli"
 CURRICOLI = ROOT / "curricoli"
 MANIFEST = ROOT / "manifest"
 SCHEMA = json.loads((ROOT / "schema" / "variante.schema.json").read_text(encoding="utf-8"))
+# altri tipi di contenuto di un modulo: cartella -> schema
+EXTRA = {"approfondimenti": "approfondimento", "testi": "testo", "esercizi": "esercizio"}
+SCHEMI_EXTRA = {c: json.loads((ROOT / "schema" / f"{s}.schema.json").read_text(encoding="utf-8")) for c, s in EXTRA.items()}
+ANNO = date.today().year
+ANNO_MORTE_MAX = ANNO - 71  # pubblico dominio: 70 anni solari dopo la morte (L. 633/1941, art. 25)
 INDICE = yaml.safe_load((CURRICOLI / "indice.yaml").read_text(encoding="utf-8"))
 FM = re.compile(r"^---\n(.*?)\n---\n(.*)$", re.S)
 IMG_REF = re.compile(r"\.\./immagini/([A-Za-z0-9._-]+)")
@@ -177,6 +182,12 @@ def carica_catalogo() -> dict:
                 vmeta, _ = leggi_variante(vfile)
                 vmeta["_file"] = vfile
                 meta["_varianti"][vfile.stem] = vmeta
+            for cartella in EXTRA:
+                meta[f"_{cartella}"] = {}
+                for f in sorted((mdir / cartella).glob("*.md")) if (mdir / cartella).exists() else []:
+                    em, _ = leggi_variante(f)
+                    em["_file"] = f
+                    meta[f"_{cartella}"][f.stem] = em
             catalogo[meta["_id"]] = meta
     return catalogo
 
@@ -195,11 +206,12 @@ def pubblico(v: dict) -> dict:
 
 # ---------------------------------------------------------------- validazione
 
-def valida_variante(vid: str, v: dict, testo: str, dir_modulo: Path | None, codici: dict, catalogo: dict) -> list[str]:
+def valida_variante(vid: str, v: dict, testo: str, dir_modulo: Path | None, codici: dict, catalogo: dict,
+                    schema: dict = SCHEMA) -> list[str]:
     errori = []
     discipline = {d["id"] for d in INDICE["discipline"]}
     if jsonschema:
-        for e in jsonschema.Draft202012Validator(SCHEMA).iter_errors(pubblico(v)):
+        for e in jsonschema.Draft202012Validator(schema).iter_errors(pubblico(v)):
             percorso = "/".join(str(x) for x in e.absolute_path)
             errori.append(f"{vid}: {percorso + ': ' if percorso else ''}{e.message}")
     for d in v.get("discipline", []):
@@ -248,6 +260,15 @@ def valida(catalogo: dict, codici: dict, mappe: dict) -> list[str]:
                 errori.append(f"{mid}/{vid}: la prima voce di 'discipline' deve essere '{disc}'")
             errori += valida_variante(f"{mid}/{vid}", v, testo, m["_dir"], codici, catalogo)
             usate |= {Path(i["file"]).name for i in v.get("immagini", []) if "file" in i}
+        for cart, tipo in EXTRA.items():
+            for eid, em in m[f"_{cart}"].items():
+                _, testo = leggi_variante(em["_file"])
+                chiave = f"{mid}/{cart}/{eid}"
+                errori += valida_variante(chiave, em, testo, m["_dir"], codici, catalogo, SCHEMI_EXTRA[cart])
+                errori += valida_extra(chiave, tipo, em, testo)
+                if em.get("modulo", nome) != nome or em.get("contenuto", tipo) != tipo:
+                    errori.append(f"{chiave}: 'modulo'/'contenuto' non corrispondono alla cartella")
+                usate |= {Path(i["file"]).name for i in em.get("immagini", []) if "file" in i}
         cartella = m["_dir"] / "immagini"
         if cartella.exists():
             for f in sorted(cartella.iterdir()):
@@ -265,14 +286,46 @@ def valida(catalogo: dict, codici: dict, mappe: dict) -> list[str]:
     return errori
 
 
+def valida_extra(chiave: str, tipo: str, m: dict, testo: str) -> list[str]:
+    """Regole proprie di testi d'autore ed esercizi."""
+    errori = []
+    if tipo == "testo":
+        am = m.get("anno_morte")
+        if isinstance(am, int) and am > ANNO_MORTE_MAX:
+            errori.append(f"{chiave}: l'autore è morto nel {am}: il testo è protetto fino al 31 dicembre {am + 70} "
+                          f"e non si può pubblicare (pubblico dominio solo per autori morti entro il {ANNO_MORTE_MAX})")
+        if not re.search(r"^::: *\{?\.?originale", testo, re.M):
+            errori.append(f"{chiave}: il testo originale va scritto in un blocco '::: originale'")
+        if m.get("lingua_originale", "it") != "it":
+            if not m.get("traduzione"):
+                errori.append(f"{chiave}: manca 'traduzione' (autore della traduzione): le traduzioni si fanno, non si copiano")
+            if not re.search(r"^::: *\{?\.?traduzione", testo, re.M):
+                errori.append(f"{chiave}: la traduzione va scritta in un blocco '::: traduzione'")
+    if tipo == "esercizio":
+        t = m.get("tipo")
+        if t == "scelta-multipla":
+            giuste = [o for o in m.get("opzioni", []) if o.get("corretta")]
+            if len(m.get("opzioni", [])) < 2 or len(giuste) != 1:
+                errori.append(f"{chiave}: una domanda a scelta multipla vuole almeno 2 opzioni e una sola corretta")
+        if t == "vero-falso" and not isinstance(m.get("risposta"), bool):
+            errori.append(f"{chiave}: per vero/falso serve 'risposta: true' o 'risposta: false'")
+        if t == "completamento" and not m.get("risposte"):
+            errori.append(f"{chiave}: per il completamento servono le 'risposte' accettate")
+        if t in ("aperta", "problema") and not m.get("soluzione"):
+            errori.append(f"{chiave}: serve una 'soluzione' per il docente")
+        if not testo.strip():
+            errori.append(f"{chiave}: manca la consegna (il testo dell'esercizio)")
+    return errori
+
+
 # ---------------------------------------------------------------- manifest
 
 def leggi_manifest(path: Path, catalogo: dict, mappe: dict) -> dict:
     man = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    for campo in ("disciplina", "ordine", "classe", "curricolo", "parti"):
+    for campo in ("disciplina", "ordine", "classe", "parti"):
         if campo not in man:
             raise Errore(f"manca il campo '{campo}'")
-    if man["curricolo"] not in mappe:
+    if man.get("curricolo") and man["curricolo"] not in mappe:
         raise Errore(f"curricolo sconosciuto '{man['curricolo']}'")
     for parte in man["parti"]:
         for voce in parte.get("moduli") or []:
@@ -280,11 +333,25 @@ def leggi_manifest(path: Path, catalogo: dict, mappe: dict) -> dict:
                 if not (path.parent / voce["file"]).exists():
                     raise Errore(f"file locale non trovato: {voce['file']}")
                 continue
+            if "testo" in voce:  # un testo d'autore come capitolo (antologie)
+                mid, _, tid = voce["testo"].rpartition("/")
+                if mid not in catalogo or tid not in catalogo[mid]["_testi"]:
+                    raise Errore(f"testo sconosciuto '{voce['testo']}' (usa la forma disciplina/modulo/testo)")
+                continue
             mid, var = voce.get("modulo"), voce.get("variante", "base")
             if mid not in catalogo:
                 raise Errore(f"modulo sconosciuto '{mid}' (usa la forma disciplina/modulo)")
             if var not in catalogo[mid]["_varianti"]:
                 raise Errore(f"variante sconosciuta {mid}/{var} (disponibili: {', '.join(catalogo[mid]['_varianti'])})")
+            for cart in ("approfondimenti", "testi"):
+                for eid in voce.get(cart) or []:
+                    if eid not in catalogo[mid][f"_{cart}"]:
+                        raise Errore(f"{cart[:-1]} sconosciuto '{eid}' in {mid} (disponibili: {', '.join(catalogo[mid][f'_{cart}']) or 'nessuno'})")
+            es = voce.get("esercizi")
+            if es and es != "tutti":
+                for eid in es:
+                    if eid not in catalogo[mid]["_esercizi"]:
+                        raise Errore(f"esercizio sconosciuto '{eid}' in {mid}")
     return man
 
 
@@ -303,7 +370,13 @@ def esporta_catalogo(catalogo: dict, mappe: dict) -> Path:
         out["moduli"].append({
             "id": mid, "disciplina": m["disciplina"], "titolo": m["titolo"],
             "descrizione": m.get("descrizione", ""), "prerequisiti": m.get("prerequisiti", []),
-            "varianti": [{k: val for k, val in pubblico(v).items() if k != "immagini"} for v in m["_varianti"].values()],
+            "varianti": [{k: val for k, val in pubblico(v).items() if k not in ("immagini", "fonti")} for v in m["_varianti"].values()],
+            "approfondimenti": [{"id": k, "titolo": v["titolo"], "tema": v.get("tema", []), "classe": v.get("classe", [])}
+                                for k, v in m["_approfondimenti"].items()],
+            "testi": [{"id": k, "titolo": v["titolo"], "autore_opera": v.get("autore_opera"), "opera": v.get("opera"),
+                       "tema": v.get("tema", []), "classe": v.get("classe", [])} for k, v in m["_testi"].items()],
+            "esercizi": [{"id": k, "titolo": v.get("titolo", k), "tipo": v["tipo"], "classe": v.get("classe", [])}
+                         for k, v in m["_esercizi"].items()],
         })
     dest = ROOT / "compositore" / "catalogo.json"
     dest.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -372,10 +445,12 @@ def genera_cms(catalogo: dict, mappe: dict, codici: dict) -> Path:
             "slug": "{{variante}}", "extension": "md", "format": "frontmatter",
             "create": True,
             "media_folder": "../immagini", "public_folder": "../immagini",
+            "filter": {"field": "contenuto", "value": "variante"},
             "summary": "{{modulo}} · {{variante}} — {{titolo}}",
             "sortable_fields": ["modulo", "variante", "titolo"],
             "view_groups": [{"label": "Modulo", "field": "modulo"}],
             "fields": [
+                {"label": "Contenuto", "name": "contenuto", "widget": "hidden", "default": "variante"},
                 {"label": "Modulo", "name": "modulo", "widget": "select", "options": moduli_d,
                  "hint": "Un nuovo modulo lo creano i curatori: chiedilo con una segnalazione."},
                 {"label": "Nome della variante", "name": "variante", "widget": "string",
@@ -416,6 +491,7 @@ def genera_cms(catalogo: dict, mappe: dict, codici: dict) -> Path:
                 {"label": "Testo", "name": "body", "widget": "markdown"},
             ],
         })
+        collezioni += collezioni_extra(d, moduli_d, discipline, ordini, codici_d, campi_fonte, licenze_img)
     collezioni.append({
         "name": "libri", "label": "Libri delle classi", "label_singular": "libro",
         "folder": "manifest", "extension": "yaml", "format": "yaml", "create": True,
@@ -446,6 +522,12 @@ def genera_cms(catalogo: dict, mappe: dict, codici: dict) -> Path:
                     {"label": "Modulo", "name": "modulo", "widget": "select", "options": tutti_moduli},
                     {"label": "Variante", "name": "variante", "widget": "string", "default": "base",
                      "hint": "Il nome della variante, come compare nel catalogo (es. base, semplificata, locale-padova)."},
+                    {"label": "Approfondimenti", "name": "approfondimenti", "widget": "list", "required": False,
+                     "hint": "Nomi degli approfondimenti del modulo da agganciare al capitolo (es. risorgive)."},
+                    {"label": "Testi d'autore", "name": "testi", "widget": "list", "required": False,
+                     "hint": "Nomi dei testi del modulo da agganciare al capitolo (es. cesare-gallia)."},
+                    {"label": "Esercizi", "name": "esercizi", "widget": "string", "required": False,
+                     "hint": "Scrivi «tutti» per includere gli esercizi del modulo adatti alla classe."},
                     {"label": "Titolo del capitolo (se diverso)", "name": "titolo", "widget": "string", "required": False},
                     {"label": "Nota del docente", "name": "nota_docente", "widget": "text", "required": False},
                 ]},
@@ -453,10 +535,98 @@ def genera_cms(catalogo: dict, mappe: dict, codici: dict) -> Path:
         ],
     })
     config = {**base, "collections": collezioni}
+    (ROOT / "admin" / "collezioni.js").write_text(
+        "// GENERATO da tools/componi.py cms\nwindow.EL_COLLEZIONI = "
+        + json.dumps([c["name"] for c in collezioni if c["name"] != "libri"]) + ";\n", encoding="utf-8")
     dest = ROOT / "admin" / "config.yml"
     intestazione = "# GENERATO da tools/componi.py cms — non modificare a mano: modifica admin/config.base.yml\n"
     dest.write_text(intestazione + yaml.safe_dump(config, allow_unicode=True, sort_keys=False, width=200), encoding="utf-8")
     return dest
+
+
+def collezioni_extra(d, moduli_d, discipline, ordini, codici_d, campi_fonte, licenze_img) -> list[dict]:
+    """Raccolte del CMS per approfondimenti, testi d'autore ed esercizi di una disciplina."""
+    comuni_testa = [
+        {"label": "Modulo", "name": "modulo", "widget": "select", "options": moduli_d},
+        {"label": "Titolo", "name": "titolo", "widget": "string"},
+        {"label": "Descrizione breve", "name": "descrizione", "widget": "string", "required": False},
+    ]
+    comuni_coda = [
+        {"label": "Discipline", "name": "discipline", "widget": "select", "multiple": True, "options": discipline,
+         "default": [d["id"]], "required": False},
+        {"label": "Ordine di scuola", "name": "ordine", "widget": "select", "options": ordini},
+        {"label": "Classi", "name": "classe", "widget": "select", "multiple": True,
+         "options": [{"label": f"{i}ª", "value": i} for i in range(1, 6)]},
+        {"label": "Autori", "name": "autori", "widget": "list", "field": {"label": "Autore", "name": "autore", "widget": "string"}},
+        {"label": "Licenza", "name": "licenza", "widget": "select", "default": "CC-BY-4.0", "options": [{"label": "CC BY 4.0", "value": "CC-BY-4.0"}]},
+        {"label": "Codici delle Indicazioni nazionali", "name": "codici", "widget": "select", "multiple": True,
+         "required": False, "options": codici_d},
+        {"label": "Fonti", "name": "fonti", "widget": "list", "required": False, "summary": "{{fields.id}} — {{fields.titolo}}",
+         "fields": campi_fonte},
+        {"label": "Immagini e crediti", "name": "immagini", "widget": "list", "required": False, "summary": "{{fields.file}}",
+         "fields": [{"label": "File", "name": "file", "widget": "image"},
+                    {"label": "Testo alternativo", "name": "alt", "widget": "string"},
+                    {"label": "Autore", "name": "autore", "widget": "string"},
+                    {"label": "Licenza", "name": "licenza", "widget": "select", "options": licenze_img},
+                    {"label": "Fonte", "name": "fonte", "widget": "string"}]},
+    ]
+    tema = {"label": "Temi", "name": "tema", "widget": "list", "required": False, "hint": "Parole chiave per trovarlo tra moduli diversi (es. acqua)."}
+    colloc = {"label": "Dove compare nel capitolo", "name": "collocazione", "widget": "string", "default": "fine",
+              "hint": "«fine» oppure «dopo:» seguito dal titolo di una sezione del capitolo, es. «dopo:La Pianura Padana»."}
+
+    def raccolta(cart, val, etichetta, singolare, campi, corpo):
+        return {"name": f"{d['id']}-{cart}", "label": f"{d['nome']} — {etichetta}", "label_singular": singolare,
+                "folder": f"moduli/{d['id']}", "path": "{{modulo}}/" + cart + "/{{slug}}", "identifier_field": "titolo",
+                "extension": "md", "format": "frontmatter", "create": True,
+                "media_folder": "../immagini", "public_folder": "../immagini",
+                "filter": {"field": "contenuto", "value": val},
+                "summary": "{{modulo}} — {{titolo}}", "view_groups": [{"label": "Modulo", "field": "modulo"}],
+                "fields": [{"label": "Contenuto", "name": "contenuto", "widget": "hidden", "default": val}]
+                + comuni_testa + campi + comuni_coda + [corpo]}
+
+    ap = raccolta("approfondimenti", "approfondimento", "approfondimenti", "approfondimento", [tema, colloc],
+                  {"label": "Testo", "name": "body", "widget": "markdown"})
+    te = raccolta("testi", "testo", "testi d'autore", "testo d'autore", [
+        tema, colloc,
+        {"label": "Autore del testo originale", "name": "autore_opera", "widget": "string"},
+        {"label": "Anno di morte dell'autore", "name": "anno_morte", "widget": "number", "value_type": "int",
+         "max": ANNO_MORTE_MAX, "hint": f"Si pubblicano solo autori morti da più di 70 anni: entro il {ANNO_MORTE_MAX}. Per gli autori antichi usa i numeri negativi (a.C.)."},
+        {"label": "Opera", "name": "opera", "widget": "string"},
+        {"label": "Passo (es. I, 1)", "name": "passo", "widget": "string", "required": False},
+        {"label": "Lingua originale", "name": "lingua_originale", "widget": "select", "default": "it",
+         "options": opzioni([("it", "Italiano"), ("la", "Latino"), ("grc", "Greco antico"), ("en", "Inglese"),
+                             ("fr", "Francese"), ("de", "Tedesco"), ("es", "Spagnolo")])},
+        {"label": "Edizione da cui è tratto il testo originale", "name": "edizione", "widget": "object",
+         "hint": "Un'edizione o una trascrizione in pubblico dominio. Le edizioni critiche pubblicate da meno di 20 anni sono protette.",
+         "fields": [{"label": "Titolo dell'edizione", "name": "titolo", "widget": "string"},
+                    {"label": "URL", "name": "url", "widget": "string"},
+                    {"label": "Consultata il", "name": "accesso", "widget": "datetime", "required": False,
+                     "format": "YYYY-MM-DD", "date_format": "DD/MM/YYYY", "time_format": False}]},
+        {"label": "Traduzione", "name": "traduzione", "widget": "object", "required": False,
+         "hint": "La traduzione la fa chi scrive la scheda, anche con l'aiuto di strumenti di traduzione automatica, e la rivede. Non si copiano traduzioni di altri.",
+         "fields": [{"label": "Autore della traduzione", "name": "autore", "widget": "string"},
+                    {"label": "Bozza fatta con traduzione automatica o AI, poi rivista", "name": "assistita_da_ai",
+                     "widget": "boolean", "default": False}]},
+    ], {"label": "Testo", "name": "body", "widget": "markdown",
+        "default": "::: originale\nTesto originale.\n:::\n\n::: traduzione\nLa tua traduzione.\n:::\n\nAttività o commento.",
+        "hint": "L'originale va tra «::: originale» e «:::», la traduzione tra «::: traduzione» e «:::»."})
+    es = raccolta("esercizi", "esercizio", "esercizi", "esercizio", [
+        {"label": "Tipo", "name": "tipo", "widget": "select",
+         "options": opzioni([("scelta-multipla", "Scelta multipla"), ("vero-falso", "Vero o falso"),
+                             ("completamento", "Completamento"), ("aperta", "Risposta aperta"), ("problema", "Problema")])},
+        {"label": "Difficoltà", "name": "difficolta", "widget": "select", "default": 1,
+         "options": [{"label": "★", "value": 1}, {"label": "★★", "value": 2}, {"label": "★★★", "value": 3}]},
+        {"label": "Opzioni (scelta multipla)", "name": "opzioni", "widget": "list", "required": False,
+         "summary": "{{fields.testo}}", "hint": "Una sola opzione corretta.",
+         "fields": [{"label": "Testo", "name": "testo", "widget": "string"},
+                    {"label": "Corretta", "name": "corretta", "widget": "boolean", "default": False}]},
+        {"label": "Risposta (vero o falso)", "name": "risposta", "widget": "boolean", "required": False},
+        {"label": "Risposte accettate (completamento)", "name": "risposte", "widget": "list", "required": False},
+        {"label": "Soluzione per il docente", "name": "soluzione", "widget": "text", "required": False,
+         "hint": "Obbligatoria per risposta aperta e problema. Le formule si scrivono tra $...$."},
+    ], {"label": "Consegna", "name": "body", "widget": "markdown",
+        "hint": "Le formule si scrivono in LaTeX tra $...$ (nella riga) o $$...$$ (a parte)."})
+    return [ap, te, es]
 
 
 # ---------------------------------------------------------------- composizione del libro
@@ -485,10 +655,9 @@ def prima_frase(par: str) -> str:
     return m.group(1) if m else " ".join(par.split())
 
 
-def scaletta(testo: str, titolo: str, meta: dict) -> str:
+def scaletta(testo: str, titolo: str, meta: dict, extra: str = "") -> str:
     """Trasforma un capitolo in slide: titoli, elenchi, tabelle, immagini e riquadri restano;
     i paragrafi si riducono alla prima frase; le note diventano una slide finale 'Fonti'."""
-    testo = NOTA_DEF.sub("", testo)
     testo = re.sub(r"^\[\^[a-z0-9-]+\]:.*$", "", testo, flags=re.M)
     testo = NOTA_REF.sub("", testo)
     righe, blocchi, corrente, dentro = testo.splitlines(), [], [], 0
@@ -517,11 +686,12 @@ def scaletta(testo: str, titolo: str, meta: dict) -> str:
             m = re.search(r'title="([^"]+)"', primo)
             interno = [x for x in b[1:] if not x.startswith(":::")]
             slide.append((f"**{m.group(1)}**\n\n" if m else "") + "\n".join(interno) + "\n")
-        elif re.match(r"^(\s*[-*] |\s*\d+\. |\||!\[|>)", primo):
+        elif re.match(r"^(\s*[-*] |\s*\d+\. |\||!\[|>|\$\$)", primo):
             slide.append("\n".join(b) + "\n")
         else:
             slide.append(prima_frase(" ".join(b)) + "\n")
         conta += 1
+    slide.append(extra)
     fonti = meta.get("fonti", [])
     if fonti:
         slide.append("\n## Fonti\n\n" + "\n".join(f"- {formatta_fonte(f)}" for f in fonti) + "\n")
@@ -549,8 +719,165 @@ def quarto_render(cartella: Path, file: str | None = None) -> bool:
     return r.returncode == 0
 
 
-def esporta_singoli(out: Path, capitoli: list[dict], info: dict) -> None:
-    """PDF standard e ad alta leggibilità, slide web e PowerPoint per ogni capitolo, PDF alta leggibilità del libro."""
+# ---------------------------------------------------------------- approfondimenti, testi d'autore, esercizi
+
+def prepara_immagini(testo: str, dir_img: Path, sotto: str, out: Path) -> str:
+    """Copia nel libro le immagini usate e riscrive i percorsi."""
+    if dir_img.exists() and IMG_REF.search(testo):
+        dest = out / "capitoli" / "immagini" / sotto
+        dest.mkdir(parents=True, exist_ok=True)
+        for nome_img in set(IMG_REF.findall(testo)):
+            shutil.copy2(dir_img / nome_img, dest / nome_img)
+        testo = testo.replace("../immagini/", f"immagini/{sotto}/")
+    return testo
+
+
+def rinomina_note(testo: str, m: dict, prefisso: str) -> tuple[str, str]:
+    """Rende uniche le note di un contenuto inserito nel capitolo e ne restituisce le definizioni."""
+    ids = {f["id"] for f in m.get("fonti", [])}
+    testo = NOTA_REF.sub(lambda x: f"[^{prefisso}-{x.group(1)}]" if x.group(1) in ids else x.group(0), testo)
+    defs = "\n".join(f"[^{prefisso}-{f['id']}]: {formatta_fonte(f)}" for f in m.get("fonti", []))
+    return testo, defs
+
+
+def inserisci_dopo(testo: str, titolo: str, blocco: str) -> str | None:
+    """Inserisce il blocco alla fine della sezione '## titolo'. None se la sezione non esiste."""
+    m = re.search(rf"^## {re.escape(titolo)}\s*$", testo, re.M)
+    if not m:
+        return None
+    dopo = re.search(r"^## ", testo[m.end():], re.M)
+    pos = m.end() + dopo.start() if dopo else len(testo)
+    return testo[:pos].rstrip() + "\n\n" + blocco.strip() + "\n\n" + testo[pos:]
+
+
+def link_scheda(scheda: str) -> str:
+    return (f"\n::: {{.content-visible when-format=\"html\"}}\n"
+            f"[Scheda da stampare (PDF)](../scarica/{scheda}.pdf){{.el-scheda}}\n:::\n")
+
+
+def blocco_approfondimento(m: dict, testo: str, scheda: str | None) -> str:
+    return (f"::: {{.callout-tip .el-approfondimento title={json.dumps('Approfondimento — ' + m['titolo'], ensure_ascii=False)}}}\n"
+            + testo.strip() + "\n" + (link_scheda(scheda) if scheda else "") + ":::\n")
+
+
+def dividi_testo(testo: str) -> tuple[str, str, str]:
+    """(originale, traduzione, resto) da un testo d'autore."""
+    parti = {}
+    for nome in ("originale", "traduzione"):
+        m = re.search(rf"^::: *\{{?\.?{nome}\}}? *\n(.*?)\n::: *$", testo, re.S | re.M)
+        parti[nome] = m.group(1).strip() if m else ""
+        if m:
+            testo = testo.replace(m.group(0), "")
+    return parti["originale"], parti["traduzione"], testo.strip()
+
+
+def crediti_testo(m: dict) -> str:
+    e = m["edizione"]
+    s = f"Testo originale: [{e['titolo']}]({e['url']}), in pubblico dominio."
+    t = m.get("traduzione")
+    if t:
+        s += f" Traduzione di {t['autore']}, licenza CC BY 4.0"
+        s += (", realizzata con l'aiuto di strumenti di traduzione automatica e rivista dall'autore." if t.get("assistita_da_ai") else ".")
+    return s
+
+
+def blocco_testo(m: dict, testo: str, scheda: str | None, titolo_livello: str = "####") -> str:
+    orig, trad, resto = dividi_testo(testo)
+    rif = f"{m['autore_opera']}, *{m['opera']}*" + (f", {m['passo']}" if m.get("passo") else "")
+    lingua = m.get("lingua_originale", "it")
+    righe = ["::: {.el-testo}", f"{titolo_livello} {m['titolo']} {{.unnumbered .unlisted}}", "", rif, ""]
+    if trad:
+        righe += ["::::: {layout-ncol=2}", f"::: {{.el-originale lang=\"{lingua}\"}}", orig, ":::",
+                  "::: {.el-traduzione}", trad, ":::", ":::::", ""]
+    else:
+        righe += [f"::: {{.el-originale lang=\"{lingua}\"}}", orig, ":::", ""]
+    if resto:
+        righe += [resto, ""]
+    righe += [f"[{crediti_testo(m)}]{{.el-crediti}}", ""]
+    if scheda:
+        righe.append(link_scheda(scheda))
+    righe.append(":::")
+    return "\n".join(righe) + "\n"
+
+
+def testo_senza_riquadro(m: dict, testo: str) -> str:
+    """Il testo d'autore come pagina a sé (capitolo di un'antologia o scheda): senza riquadro né titolo."""
+    b = blocco_testo(m, testo, None)
+    b = re.sub(r"^::: \{\.el-testo\}\n#### .*\n", "", b)
+    b = b.rstrip()
+    return b[:-3].rstrip() if b.endswith(":::") else b
+
+
+def slide_testo(m: dict, testo: str) -> str:
+    orig, trad, _ = dividi_testo(testo)
+    titolo = f"{m['autore_opera']}, {m['opera']}" + (f", {m['passo']}" if m.get("passo") else "")
+    if not trad:
+        return f"\n## {titolo}\n\n{orig}\n"
+    return (f"\n## {titolo}\n\n:::: {{.columns}}\n::: {{.column width=\"50%\"}}\n{orig}\n:::\n"
+            f"::: {{.column width=\"50%\"}}\n{trad}\n:::\n::::\n")
+
+
+def soluzione_esercizio(m: dict) -> str:
+    t = m["tipo"]
+    s = ""
+    if t == "scelta-multipla":
+        i, o = next((i, o) for i, o in enumerate(m["opzioni"]) if o.get("corretta"))
+        s = f"Risposta corretta: {chr(97 + i)}) {o['testo']}. "
+    elif t == "vero-falso":
+        s = ("Vero. " if m["risposta"] else "Falso. ")
+    elif t == "completamento":
+        s = "Risposte accettate: " + ", ".join(m["risposte"]) + ". "
+    return (s + (m.get("soluzione") or "")).strip()
+
+
+def blocco_esercizio(n: int, m: dict, testo: str, soluzioni_html: bool, soluzione_stampa: bool = False) -> str:
+    stelle = " " + "★" * int(m.get("difficolta", 1))
+    righe = [f"**Esercizio {n}**" + (f" — {m['titolo']}" if m.get("titolo") else "") + stelle, "", testo.strip(), ""]
+    t = m["tipo"]
+    if t in ("scelta-multipla", "vero-falso"):
+        opz = [o["testo"] for o in m["opzioni"]] if t == "scelta-multipla" else ["Vero", "Falso"]
+        corr = (next(i for i, o in enumerate(m["opzioni"]) if o.get("corretta")) if t == "scelta-multipla"
+                else (0 if m["risposta"] else 1))
+        righe += ['::: {.content-visible when-format="html"}', f'::: {{.el-quiz data-corretta="{corr}"}}']
+        righe += [f"- {o}" for o in opz] + [":::", ":::", "", '::: {.content-visible unless-format="html"}']
+        righe += ([f"{chr(97 + i)}) {o}" + ("  " if i < len(opz) - 1 else "") for i, o in enumerate(opz)]
+                  if t == "scelta-multipla" else ["Vero ☐  Falso ☐"])
+        righe += [":::", ""]
+    elif t == "completamento":
+        righe += ['::: {.content-visible when-format="html"}',
+                  f'::: {{.el-completa data-risposte="{"|".join(m["risposte"])}"}}', "Scrivi la risposta.", ":::", ":::", ""]
+    if soluzioni_html:
+        righe += ['::: {.content-visible when-format="html"}', '::: {.callout-note collapse="true" title="Soluzione"}',
+                  soluzione_esercizio(m), ":::", ":::", ""]
+    if soluzione_stampa:
+        righe += [f"*Soluzione:* {soluzione_esercizio(m)}", ""]
+    return "\n".join(righe)
+
+
+def gift(m: dict, testo: str) -> str:
+    """Domanda in formato GIFT (Moodle)."""
+    def esc(s: str) -> str:
+        s = s.replace("\\", "\\\\")  # la barra rovesciata (comandi TeX) va raddoppiata in GIFT
+        s = re.sub(r"(?<!\$)\$(?!\$)(.+?)(?<!\$)\$(?!\$)", r"$$\1$$", s)  # formule per il filtro TeX di Moodle
+        return re.sub(r"([~=#{}:])", r"\\\1", s)
+    corpo = esc(re.sub(r"\n{2,}", "\n", testo.strip())).replace("\n", "\\n")
+    titolo = esc(m.get("titolo") or "Esercizio")
+    t = m["tipo"]
+    if t == "scelta-multipla":
+        r = "\n".join(("=" if o.get("corretta") else "~") + esc(o["testo"]) for o in m["opzioni"])
+        return f"::{titolo}::[markdown]{corpo} {{\n{r}\n}}"
+    if t == "vero-falso":
+        return f"::{titolo}::[markdown]{corpo} {{{'T' if m['risposta'] else 'F'}}}"
+    if t == "completamento":
+        return f"::{titolo}::[markdown]{corpo} {{" + " ".join("=" + esc(x) for x in m["risposte"]) + "}"
+    return f"::{titolo}::[markdown]{corpo} {{}}"
+
+
+# ---------------------------------------------------------------- uscite singole
+
+def esporta_singoli(out: Path, capitoli: list[dict], info: dict, extra: dict) -> None:
+    """PDF standard e ad alta leggibilità, slide web e PowerPoint per ogni capitolo; schede di approfondimenti
+    e testi; eserciziari; PDF alta leggibilità del libro; esercizi per Moodle."""
     singoli = out.parent / "_singoli" / out.name
     if singoli.exists():
         shutil.rmtree(singoli)
@@ -565,14 +892,18 @@ def esporta_singoli(out: Path, capitoli: list[dict], info: dict) -> None:
     def fm(titolo, formato):
         return "---\n" + yaml.safe_dump({"title": titolo, "lang": "it", "format": formato}, allow_unicode=True, sort_keys=False) + "---\n\n"
 
+    def pdf(nome, titolo, corpo, formato=TYPST_STANDARD):
+        (singoli / f"{nome}.qmd").write_text(fm(titolo, {"typst": formato}) + corpo, encoding="utf-8")
+        if quarto_render(singoli, f"{nome}.qmd"):
+            shutil.copy2(singoli / f"{nome}.pdf", scarica / f"{nome}.pdf")
+
     tutto = []
     for c in capitoli:
         base, titolo, corpo, coda = c["base"], c["titolo"], c["corpo"], c["coda"]
-        (singoli / f"{base}.qmd").write_text(fm(titolo, {"typst": TYPST_STANDARD}) + corpo + coda, encoding="utf-8")
-        (singoli / f"{base}-alta-leggibilita.qmd").write_text(fm(titolo, {"typst": TYPST_ALTA}) + corpo + coda, encoding="utf-8")
-        slide = scaletta(c["testo_slide"], titolo, c["meta"])
+        pdf(base, titolo, corpo + coda)
+        pdf(f"{base}-alta-leggibilita", titolo, corpo + coda, TYPST_ALTA)
+        slide = scaletta(c["testo_slide"], titolo, c["meta"], c.get("extra_slide", ""))
         slide = re.sub(r"(immagini/[^)\s]+)\.svg", r"\1.png", slide) if any((singoli / "immagini").rglob("*.png")) else slide
-        slide = slide.replace("---\n\n", "---\n\n", 1)
         testa, resto = slide.split("---\n", 2)[1], slide.split("---\n", 2)[2]
         meta_slide = yaml.safe_load(testa)
         meta_slide.update({"lang": "it", "format": {
@@ -580,17 +911,21 @@ def esporta_singoli(out: Path, capitoli: list[dict], info: dict) -> None:
                          "css": ["stile/font.css", "stile/slide.css"], "output-file": f"{base}-slide.html"},
             "pptx": {"output-file": f"{base}.pptx"}}})
         (singoli / f"{base}-slide.qmd").write_text("---\n" + yaml.safe_dump(meta_slide, allow_unicode=True, sort_keys=False) + "---\n" + resto, encoding="utf-8")
-        for f in (f"{base}.qmd", f"{base}-alta-leggibilita.qmd", f"{base}-slide.qmd"):
-            quarto_render(singoli, f)
-        for f in (f"{base}.pdf", f"{base}-alta-leggibilita.pdf", f"{base}-slide.html", f"{base}.pptx"):
+        quarto_render(singoli, f"{base}-slide.qmd")
+        for f in (f"{base}-slide.html", f"{base}.pptx"):
             if (singoli / f).exists():
                 shutil.copy2(singoli / f, scarica / f)
+        for s in c.get("schede", []):
+            pdf(s["nome"], s["titolo"], s["corpo"])
         tutto.append(f"# {titolo}\n\n" + re.sub(r"^## ", "### ", re.sub(r"^# ", "## ", corpo, flags=re.M), flags=re.M))
     # libro intero ad alta leggibilità
-    (singoli / "libro-alta-leggibilita.qmd").write_text(
-        fm(info.get("titolo", "Libro"), {"typst": {**TYPST_ALTA, "toc": True}}) + "\n\n".join(tutto), encoding="utf-8")
-    if quarto_render(singoli, "libro-alta-leggibilita.qmd"):
-        shutil.copy2(singoli / "libro-alta-leggibilita.pdf", scarica / "libro-alta-leggibilita.pdf")
+    pdf("libro-alta-leggibilita", info.get("titolo", "Libro"), "\n\n".join(tutto), {**TYPST_ALTA, "toc": True})
+    # eserciziari: per lo studente e per il docente (con le soluzioni)
+    if extra.get("esercizi_studente"):
+        pdf("eserciziario", f"Esercizi — {info.get('titolo', 'Libro')}", extra["esercizi_studente"])
+        pdf("eserciziario-soluzioni", f"Esercizi con soluzioni — {info.get('titolo', 'Libro')}", extra["esercizi_docente"])
+    if extra.get("gift"):
+        (scarica / "esercizi-moodle.gift").write_text(extra["gift"], encoding="utf-8")
     # PDF ed EPUB del libro prodotti da Quarto
     for est in ("pdf", "epub"):
         for f in (out / "_libro").glob(f"*.{est}"):
@@ -607,21 +942,34 @@ def barra_scarica(base: str) -> str:
 
 def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool) -> Path:
     man = leggi_manifest(manifest_path, catalogo, mappe)
-    curr = mappe[man["curricolo"]]
+    curr = mappe.get(man.get("curricolo"))
     nome = re.sub(r"[^a-z0-9]+", "-", (man.get("id") or manifest_path.stem).lower()).strip("-")
     out = ROOT / "build" / nome
     if out.exists():
         shutil.rmtree(out)
     (out / "capitoli").mkdir(parents=True)
     shutil.copytree(ROOT / "stile", out / "stile")
+    soluzioni_html = bool(man.get("soluzioni_nel_libro"))
 
     capitoli_quarto, provenienze, crediti_img, coperti, inclusi, avvisi, n = [], [], [], set(), set(), [], 0
-    capitoli = []
+    capitoli, gift_righe, es_stud, es_doc = [], [], [], []
     for parte in man["parti"]:
         voci = []
         for voce in parte.get("moduli") or []:
-            meta, testo, prov, dir_img, mid = risolvi_voce(voce, catalogo, manifest_path.parent)
             n += 1
+            if "testo" in voce:  # testo d'autore come capitolo (antologie)
+                mid, _, tid = voce["testo"].rpartition("/")
+                meta, testo = leggi_variante(catalogo[mid]["_testi"][tid]["_file"])
+                sotto = f"{mid.replace('/', '-')}-{tid}"
+                testo = prepara_immagini(testo, catalogo[mid]["_dir"] / "immagini", mid.replace("/", "-"), out)
+                testo = testo_senza_riquadro(meta, testo)
+                prov, mod_meta, dir_img = f"{mid}/testi/{tid}", {}, catalogo[mid]["_dir"] / "immagini"
+                variante_testo = testo
+            else:
+                meta, testo, prov, dir_img, mid = risolvi_voce(voce, catalogo, manifest_path.parent)
+                sotto = mid.replace("/", "-")
+                testo = prepara_immagini(testo, dir_img, sotto, out)
+                variante_testo = testo
             for pre in catalogo.get(mid, {}).get("prerequisiti", []):
                 if pre not in inclusi:
                     avvisi.append(f"'{mid}' presuppone '{pre}', che non lo precede nel libro")
@@ -630,22 +978,77 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
             altre = [d for d in meta.get("discipline", []) if d != man["disciplina"]]
             if mid.split("/")[0] not in ("locale", man["disciplina"]) or altre:
                 avvisi.append(f"'{meta['titolo']}' è interdisciplinare ({', '.join(meta.get('discipline', []))})")
-            # immagini: copia nella cartella del libro e riscrive i percorsi
-            sotto = mid.replace("/", "-")
-            if dir_img.exists() and IMG_REF.search(testo):
-                dest = out / "capitoli" / "immagini" / sotto
-                dest.mkdir(parents=True, exist_ok=True)
-                for nome_img in set(IMG_REF.findall(testo)):
-                    shutil.copy2(dir_img / nome_img, dest / nome_img)
-                testo = testo.replace("../immagini/", f"immagini/{sotto}/")
             titolo = voce.get("titolo") or meta["titolo"]
-            crediti_cap = [(titolo, Path(i["file"]).name, i["autore"], i["licenza"], i["fonte"]) for i in meta.get("immagini", [])]
-            crediti_img += crediti_cap
             base = f"{n:02d}-{sotto}"
+            crediti_cap = [(titolo, Path(i["file"]).name, i["autore"], i["licenza"], i["fonte"]) for i in meta.get("immagini", [])]
+            note_extra, fine, schede, extra_slide = [], {"approfondimenti": [], "testi": []}, [], ""
+
+            # approfondimenti e testi d'autore agganciati al capitolo
+            for cart in ("approfondimenti", "testi"):
+                for eid in voce.get(cart) or []:
+                    em, et = leggi_variante(catalogo[mid][f"_{cart}"][eid]["_file"])
+                    et = prepara_immagini(et, dir_img, sotto, out)
+                    et_note, defs = rinomina_note(et, em, eid)
+                    note_extra.append(defs)
+                    scheda = f"scheda-{base}-{eid}"
+                    blocco = (blocco_approfondimento(em, et_note, scheda) if cart == "approfondimenti"
+                              else blocco_testo(em, et_note, scheda))
+                    coll = em.get("collocazione", "fine")
+                    nuovo = inserisci_dopo(testo, coll[5:].strip(), blocco) if coll.startswith("dopo:") else None
+                    if coll.startswith("dopo:") and nuovo is None:
+                        avvisi.append(f"'{em['titolo']}': la sezione «{coll[5:].strip()}» non c'è in questa variante, va in fondo al capitolo")
+                    if nuovo is not None:
+                        testo = nuovo
+                    else:
+                        fine[cart].append(blocco)
+                    corpo_scheda = (aggiungi_note(et.strip(), em) if cart == "approfondimenti"
+                                    else testo_senza_riquadro(em, et))
+                    autori_e = ", ".join(em.get("autori", []))
+                    corpo_scheda += f"\n\n---\n\n*{em['titolo']} — {autori_e}, licenza CC BY 4.0. Da Edizioni Libere ({mid}/{cart}/{eid}).*\n"
+                    schede.append({"nome": scheda, "titolo": em["titolo"], "corpo": corpo_scheda})
+                    crediti_cap += [(em["titolo"], Path(i["file"]).name, i["autore"], i["licenza"], i["fonte"]) for i in em.get("immagini", [])]
+                    provenienze.append((f"{'Approfondimento' if cart == 'approfondimenti' else 'Testo'}: {em['titolo']}",
+                                        f"{mid}/{cart}/{eid}", autori_e, em.get("licenza", "")))
+                    coperti.update(em.get("codici", []))
+                    extra_slide += (slide_testo(em, et) if cart == "testi" else "")
+            titoli_ap = [catalogo[mid]["_approfondimenti"][e]["titolo"] for e in voce.get("approfondimenti") or []]
+            if titoli_ap:
+                extra_slide += "\n## Per saperne di più\n\n" + "\n".join(f"- {t}" for t in titoli_ap) + "\n"
+
+            # esercizi
+            sel = voce.get("esercizi")
+            disponibili = catalogo.get(mid, {}).get("_esercizi", {})
+            ids = (sorted((e for e, em in disponibili.items() if man["classe"] in em.get("classe", [])),
+                          key=lambda e: (disponibili[e].get("difficolta", 1), e)) if sel == "tutti" else (sel or []))
+            blocchi_es, blocchi_stud, blocchi_doc = [], [], []
+            for k, eid in enumerate(ids, 1):
+                em, et = leggi_variante(disponibili[eid]["_file"])
+                et = prepara_immagini(et, dir_img, sotto, out)
+                et, defs = rinomina_note(et, em, f"es-{eid}")
+                note_extra.append(defs)
+                blocchi_es.append(blocco_esercizio(k, em, et, soluzioni_html))
+                blocchi_stud.append(blocco_esercizio(k, em, et, False))
+                blocchi_doc.append(blocco_esercizio(k, em, et, False, soluzione_stampa=True))
+                gift_righe.append(f"// {mid}/esercizi/{eid}\n" + gift(em, et))
+                coperti.update(em.get("codici", []))
+                crediti_cap += [(f"Esercizio {k}", Path(i["file"]).name, i["autore"], i["licenza"], i["fonte"]) for i in em.get("immagini", [])]
+            if ids:
+                gift_righe.insert(len(gift_righe) - len(ids), f"$CATEGORY: Edizioni Libere/{info_titolo(man)}/{titolo}")
+                es_stud.append(f"# {titolo}\n\n" + "\n\n".join(blocchi_stud))
+                es_doc.append(f"# {titolo}\n\n" + "\n\n".join(blocchi_doc))
+
+            crediti_img += crediti_cap
             fname = f"capitoli/{base}.qmd"
             nota = (f"::: {{.callout-note title=\"Nota del docente\"}}\n{voce['nota_docente']}\n:::\n\n"
                     if voce.get("nota_docente") else "")
             corpo = nota + aggiungi_note(testo.strip(), meta)
+            if fine["approfondimenti"]:
+                corpo += "\n\n## Per saperne di più\n\n" + "\n\n".join(fine["approfondimenti"])
+            if fine["testi"]:
+                corpo += "\n\n## Testi e documenti\n\n" + "\n\n".join(fine["testi"])
+            if blocchi_es:
+                corpo += "\n\n## Esercizi\n\n" + "\n\n".join(blocchi_es)
+            corpo += "\n\n" + "\n".join(d for d in note_extra if d) + "\n"
             (out / fname).write_text(f"---\ntitle: {json.dumps(titolo, ensure_ascii=False)}\n---\n\n"
                                      + barra_scarica(base) + corpo, encoding="utf-8")
             autori = ", ".join(meta.get("autori", []))
@@ -653,7 +1056,7 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
             if crediti_cap:
                 coda += "\n\n*Immagini:* " + "; ".join(f"{f} — {a}, {l}, {s}" for _, f, a, l, s in crediti_cap) + "."
             capitoli.append({"base": base, "titolo": titolo, "corpo": corpo, "coda": coda + "\n",
-                             "testo_slide": testo, "meta": meta})
+                             "testo_slide": variante_testo, "meta": meta, "schede": schede, "extra_slide": extra_slide})
             voci.append(fname)
             provenienze.append((titolo, prov, autori, meta.get("licenza", "")))
         capitoli_quarto.append({"part": parte["titolo"], "chapters": voci})
@@ -666,42 +1069,46 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
             idx.append(f"**{etichetta}:** {info[chiave]}  ")
     if info.get("presentazione"):
         idx.append("\n" + info["presentazione"].strip() + "\n")
-    idx.append("\n::: {.content-visible when-format=\"html\"}\n::: {.el-scarica}\n"
-               "[PDF del libro](scarica/libro.pdf) [PDF alta leggibilità](scarica/libro-alta-leggibilita.pdf) "
-               "[EPUB](scarica/libro.epub)\n:::\n:::\n")
+    link = "[PDF del libro](scarica/libro.pdf) [PDF alta leggibilità](scarica/libro-alta-leggibilita.pdf) [EPUB](scarica/libro.epub)"
+    if es_stud:
+        link += (" [Eserciziario](scarica/eserciziario.pdf) [Eserciziario con soluzioni](scarica/eserciziario-soluzioni.pdf)"
+                 " [Esercizi per Moodle (GIFT)](scarica/esercizi-moodle.gift)")
+    idx.append("\n::: {.content-visible when-format=\"html\"}\n::: {.el-scarica}\n" + link + "\n:::\n:::\n")
     idx.append("\nOgni capitolo si scarica anche da solo, in PDF, PDF ad alta leggibilità, slide web e PowerPoint. "
                "Il pulsante **Aa Lettura** in basso a destra cambia carattere, dimensione, spaziatura e contrasto, "
                "e legge il testo ad alta voce.\n")
     (out / "index.qmd").write_text("\n".join(idx) + "\n", encoding="utf-8")
 
-    traguardi = {k: v for k, v in curr["codici"].items() if v["tipo"] == "traguardo"}
+    traguardi = {k: v for k, v in (curr or {}).get("codici", {}).items() if v["tipo"] == "traguardo"}
     col = ["# Fonti e licenze {.unnumbered}\n",
            f"Libro composto il {date.today().strftime('%d/%m/%Y')} con *Edizioni Libere*"
            + (f", versione del catalogo `{commit}`" if commit else "") + ". "
-           "Tutti i testi sono rilasciati con licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it).\n",
+           "Tutti i testi sono rilasciati con licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it); "
+           "i testi d'autore riprodotti sono in pubblico dominio e le loro traduzioni sono originali.\n",
            "## Testi\n", "| Capitolo | Provenienza | Autori | Licenza |", "|---|---|---|---|"]
     col += [f"| {t} | {p} | {a} | {l} |" for t, p, a, l in provenienze]
     if crediti_img:
         col += ["\n## Immagini\n", "| Capitolo | File | Autore | Licenza | Fonte |", "|---|---|---|---|---|"]
         col += [f"| {t} | {f} | {a} | {l} | {s} |" for t, f, a, l, s in crediti_img]
-    col.append(f"\n## Copertura dei traguardi ({curr['riferimento']['norma']})\n")
-    col.append("Codici e sintesi del progetto, non testo ufficiale.\n")
-    col += [f"- {'✅' if k in coperti else '⬜'} **{k}** — {v['testo']}" for k, v in traguardi.items()]
+    if curr:
+        col.append(f"\n## Copertura dei traguardi ({curr['riferimento']['norma']})\n")
+        col.append("Codici e sintesi del progetto, non testo ufficiale.\n")
+        col += [f"- {'✅' if k in coperti else '⬜'} **{k}** — {v['testo']}" for k, v in traguardi.items()]
     (out / "fonti-e-licenze.qmd").write_text("\n".join(col) + "\n", encoding="utf-8")
 
     formati_base = {
         "html": {"theme": "cosmo", "toc": True, "css": ["stile/font.css", "stile/lettura.css"],
                  "include-after-body": ["stile/lettura.html"]},
         "epub": {},
-        "pdf": None,  # reso con Typst: niente LaTeX da installare
     }
     formati = {}
     for f in (man.get("formati") or ["html", "pdf", "epub"]):
         if f == "pdf":
-            formati["typst"] = {**TYPST_STANDARD, "toc": True}
+            formati["typst"] = {**TYPST_STANDARD, "toc": True}  # PDF con Typst: niente LaTeX da installare
         else:
             formati[f] = formati_base[f]
     libro = {"title": info.get("titolo", "Libro"), "subtitle": info.get("sottotitolo"), "author": info.get("docente"),
+             "favicon": "stile/favicon.svg", "sidebar": {"logo": "stile/logo-marchio.svg"},
              "chapters": ["index.qmd", *capitoli_quarto], "appendices": ["fonti-e-licenze.qmd"]}
     quarto = {"project": {"type": "book", "output-dir": "_libro", "resources": ["stile/font/**"]},
               "book": {k: v for k, v in libro.items() if v},
@@ -711,18 +1118,27 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
 
     mancanti = sorted(set(traguardi) - coperti)
     print(f"Libro '{info.get('titolo', nome)}': {n} capitoli in {len(capitoli_quarto)} parti → build/{nome}")
-    print(f"  Traguardi coperti: {', '.join(sorted(set(traguardi) & coperti)) or 'nessuno'}"
-          + (f" | non coperti: {', '.join(mancanti)}" if mancanti else ""))
+    if curr:
+        print(f"  Traguardi coperti: {', '.join(sorted(set(traguardi) & coperti)) or 'nessuno'}"
+              + (f" | non coperti: {', '.join(mancanti)}" if mancanti else ""))
+    if es_stud:
+        print(f"  Esercizi: {sum(1 for r in gift_righe if r.startswith('//'))}")
     for a in avvisi:
         print(f"  ⚠ {a}")
+    extra = {"esercizi_studente": "\n\n".join(es_stud), "esercizi_docente": "\n\n".join(es_doc),
+             "gift": ("\n\n".join(gift_righe) + "\n") if gift_righe else ""}
     if rendi:
         if not shutil.which("quarto"):
             print("  (Quarto non installato: progetto generato ma non reso.)")
             return out
         if quarto_render(out):
-            esporta_singoli(out, capitoli, info)
-            print(f"  Scaricabili: {', '.join(sorted(p.name for p in (out / '_libro' / 'scarica').iterdir()))}")
+            esporta_singoli(out, capitoli, info, extra)
+            print(f"  Scaricabili: {len(list((out / '_libro' / 'scarica').iterdir()))} file in _libro/scarica")
     return out
+
+
+def info_titolo(man: dict) -> str:
+    return (man.get("libro") or {}).get("titolo", man.get("id", "Libro")).replace("/", "-")
 
 
 # ---------------------------------------------------------------- CLI

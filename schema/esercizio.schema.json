@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Metadati di un esercizio",
+  "type": "object",
+  "required": [
+    "tipo",
+    "ordine",
+    "classe",
+    "autori",
+    "licenza"
+  ],
+  "properties": {
+    "contenuto": {
+      "const": "esercizio",
+      "description": "Tipo di contenuto (usato dall'area docenti)"
+    },
+    "modulo": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Cartella del modulo a cui appartiene"
+    },
+    "titolo": {
+      "type": "string",
+      "minLength": 3
+    },
+    "descrizione": {
+      "type": "string"
+    },
+    "discipline": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "La prima è quella della cartella; le altre segnalano un modulo interdisciplinare"
+    },
+    "ordine": {
+      "enum": [
+        "primaria",
+        "secondaria-1",
+        "secondaria-2"
+      ]
+    },
+    "classe": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5
+      },
+      "minItems": 1
+    },
+    "lingua": {
+      "type": "string",
+      "pattern": "^[a-z]{2}$"
+    },
+    "autori": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "licenza": {
+      "enum": [
+        "CC-BY-4.0"
+      ],
+      "description": "Tutti i testi sono rilasciati in CC BY 4.0"
+    },
+    "codici": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z]+-[A-Z0-9]+\\.[A-Z0-9]+$"
+      }
+    },
+    "fonti": {
+      "type": "array",
+      "description": "Fonti citate nel testo con [^id], nello stile dei template Cita di Wikipedia",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "tipo",
+          "titolo"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "tipo": {
+            "enum": [
+              "web",
+              "libro",
+              "pubblicazione"
+            ]
+          },
+          "titolo": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://"
+          },
+          "autore": {
+            "type": "string"
+          },
+          "sito": {
+            "type": "string"
+          },
+          "editore": {
+            "type": "string"
+          },
+          "data": {
+            "type": "string"
+          },
+          "accesso": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "lingua": {
+            "type": "string",
+            "pattern": "^[a-z]{2,3}$"
+          },
+          "citta": {
+            "type": "string"
+          },
+          "anno": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          },
+          "pagine": {
+            "type": "string"
+          },
+          "rivista": {
+            "type": "string"
+          },
+          "volume": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          },
+          "numero": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          },
+          "doi": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "immagini": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "file",
+          "alt",
+          "autore",
+          "licenza",
+          "fonte"
+        ],
+        "properties": {
+          "file": {
+            "type": "string",
+            "pattern": "^\\.\\./immagini/[A-Za-z0-9._-]+$"
+          },
+          "alt": {
+            "type": "string",
+            "minLength": 5
+          },
+          "autore": {
+            "type": "string"
+          },
+          "licenza": {
+            "enum": [
+              "propria-CC-BY-4.0",
+              "CC0-1.0",
+              "pubblico-dominio",
+              "CC-BY-4.0",
+              "CC-BY-SA-4.0"
+            ]
+          },
+          "fonte": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "tipo": {
+      "enum": [
+        "scelta-multipla",
+        "vero-falso",
+        "completamento",
+        "aperta",
+        "problema"
+      ]
+    },
+    "difficolta": {
+      "enum": [
+        1,
+        2,
+        3
+      ]
+    },
+    "opzioni": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "testo"
+        ],
+        "properties": {
+          "testo": {
+            "type": "string"
+          },
+          "corretta": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "risposta": {
+      "type": "boolean",
+      "description": "Per vero/falso"
+    },
+    "risposte": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Per completamento: risposte accettate"
+    },
+    "soluzione": {
+      "type": "string",
+      "description": "Soluzione per il docente (Markdown, formule ammesse)"
+    }
+  },
+  "additionalProperties": false
+}

@@ -17,6 +17,10 @@
     "codici"
   ],
   "properties": {
+    "contenuto": {
+      "const": "variante",
+      "description": "Tipo di contenuto (usato dall'area docenti)"
+    },
     "modulo": {
       "type": "string",
       "pattern": "^[a-z0-9-]+$",

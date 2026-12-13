@@ -1,4 +1,5 @@
 ---
+contenuto: variante
 modulo: paesaggio-pianura
 variante: approfondimento
 titolo: 'Il paesaggio di pianura: un problema di scala'

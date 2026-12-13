@@ -1,4 +1,5 @@
 ---
+contenuto: variante
 modulo: orientamento-carte
 variante: base
 titolo: Orientarsi e leggere le carte

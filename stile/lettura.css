@@ -66,3 +66,21 @@ html[data-el-contrasto="alto"] body *:not(#el-pannello, #el-pannello *, #el-apri
 html[data-el-contrasto="scuro"] body *:not(#el-pannello, #el-pannello *, #el-apri, a, a *) { color: #ffeb3b !important; }
 html[data-el-contrasto="scuro"] a, html[data-el-contrasto="scuro"] a * { color: #8fd3ff !important; }
 html[data-el-contrasto="scuro"] .el-scarica a { border-color: #8fd3ff; }
+
+/* Testi d'autore: originale e traduzione affiancati */
+.el-testo { border-left: 4px solid #1f5f73; padding: .2rem 0 .2rem 1rem; margin: 1.5rem 0; }
+.el-testo h4 { margin-top: .3rem; }
+.el-originale { font-style: italic; }
+.el-crediti { display: block; font-size: .85rem; opacity: .85; margin-top: .6rem; }
+.el-scheda { font-size: .9rem; }
+
+/* Esercizi autocorrettivi */
+.el-quiz ul { list-style: none; padding-left: 0; display: grid; gap: 8px; }
+.el-opzione { width: 100%; text-align: left; min-height: 44px; padding: .5rem .9rem; border-radius: 10px;
+  border: 1px solid #9aa8a2; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.el-opzione:focus-visible { outline: 3px solid #f0a020; outline-offset: 2px; }
+.el-opzione.giusta { border: 2px solid #2e7d32; background: rgba(46,125,50,.12); }
+.el-opzione.sbagliata { border: 2px solid #c62828; background: rgba(198,40,40,.10); }
+.el-esito { font-weight: 700; min-height: 1.5em; }
+.el-completa input { font: inherit; font-size: 16px; min-height: 44px; padding: 0 .6rem; border-radius: 8px; border: 1px solid #9aa8a2; margin-right: 8px; }
+.el-completa button { min-height: 44px; padding: 0 1rem; border-radius: 8px; border: 1px solid #1f5f73; background: #1f5f73; color: #fff; font: inherit; cursor: pointer; }
