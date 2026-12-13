@@ -1,7 +1,7 @@
 # GENERATO da tools/componi.py cms — non modificare a mano: modifica admin/config.base.yml
 backend:
   name: github
-  repo: innesti-libri/innesti
+  repo: edizioni-libere/edizioni-libere
   branch: main
   base_url: https://sveltia-cms-auth.ESEMPIO.workers.dev
   open_authoring: true
@@ -15,8 +15,8 @@ backend:
 publish_mode: editorial_workflow
 local_backend: true
 locale: it
-site_url: https://innesti-libri.github.io/innesti/
-display_url: https://innesti-libri.github.io/innesti/
+site_url: https://edizioni-libere.github.io/edizioni-libere/
+display_url: https://edizioni-libere.github.io/edizioni-libere/
 media_folder: admin/media
 public_folder: /admin/media
 slug:
@@ -158,12 +158,11 @@ collections:
   - label: Licenza del testo
     name: licenza
     widget: select
-    default: CC-BY-SA-4.0
+    default: CC-BY-4.0
     options:
-    - label: CC BY-SA 4.0
-      value: CC-BY-SA-4.0
     - label: CC BY 4.0
       value: CC-BY-4.0
+    hint: 'Tutti i testi di Edizioni Libere sono in CC BY 4.0: non inserire brani di testi non liberi.'
   - label: Codici delle Indicazioni nazionali
     name: codici
     widget: select
@@ -238,19 +237,106 @@ collections:
       name: licenza
       widget: select
       options:
-      - label: Mia, rilasciata in CC BY-SA 4.0
-        value: propria-CC-BY-SA-4.0
+      - label: Mia, rilasciata in CC BY 4.0
+        value: propria-CC-BY-4.0
       - label: CC0
         value: CC0-1.0
       - label: Pubblico dominio
         value: pubblico-dominio
       - label: CC BY 4.0
         value: CC-BY-4.0
-      - label: CC BY-SA 4.0
+      - label: CC BY-SA 4.0 (resta CC BY-SA, indicata nei crediti)
         value: CC-BY-SA-4.0
     - label: Fonte (link o descrizione)
       name: fonte
       widget: string
+  - label: Fonti
+    name: fonti
+    widget: list
+    required: false
+    summary: '{{fields.id}} — {{fields.titolo}}'
+    hint: Ogni dato o affermazione non ovvia va richiamato nel testo con [^identificativo]. Le note vengono scritte come su Wikipedia.
+    fields:
+    - label: Identificativo (da richiamare nel testo con [^identificativo])
+      name: id
+      widget: string
+      pattern:
+      - ^[a-z0-9-]+$
+      - Solo minuscole, numeri e trattini (es. ipcc-2023)
+    - label: Tipo
+      name: tipo
+      widget: select
+      default: web
+      options:
+      - label: Sito o documento online (Cita web)
+        value: web
+      - label: Libro (Cita libro)
+        value: libro
+      - label: Articolo su rivista (Cita pubblicazione)
+        value: pubblicazione
+    - label: Titolo
+      name: titolo
+      widget: string
+    - label: URL
+      name: url
+      widget: string
+      required: false
+    - label: Autore
+      name: autore
+      widget: string
+      required: false
+    - label: Sito (es. istat.it)
+      name: sito
+      widget: string
+      required: false
+    - label: Editore
+      name: editore
+      widget: string
+      required: false
+    - label: Data di pubblicazione
+      name: data
+      widget: string
+      required: false
+      hint: AAAA-MM-GG oppure solo l'anno
+    - label: Consultato il
+      name: accesso
+      widget: datetime
+      required: false
+      format: YYYY-MM-DD
+      date_format: DD/MM/YYYY
+      time_format: false
+    - label: Lingua (se non italiano, es. en)
+      name: lingua
+      widget: string
+      required: false
+    - label: Città (libri)
+      name: citta
+      widget: string
+      required: false
+    - label: Anno (libri e riviste)
+      name: anno
+      widget: string
+      required: false
+    - label: Pagine
+      name: pagine
+      widget: string
+      required: false
+    - label: Rivista
+      name: rivista
+      widget: string
+      required: false
+    - label: Volume
+      name: volume
+      widget: string
+      required: false
+    - label: Numero
+      name: numero
+      widget: string
+      required: false
+    - label: DOI
+      name: doi
+      widget: string
+      required: false
   - label: Testo
     name: body
     widget: markdown

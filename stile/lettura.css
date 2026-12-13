@@ -1,0 +1,68 @@
+/* Edizioni Libere — strumenti di lettura (font accessibili, dimensione, interlinea, contrasto). Licenza MIT.
+   I caratteri sono dichiarati in font.css. */
+
+
+/* Carattere predefinito del libro: alta leggibilità */
+body, .sidebar, h1, h2, h3, h4, .title { font-family: "Atkinson Hyperlegible", system-ui, sans-serif; }
+
+/* Scelte del lettore */
+html[data-el-font="sistema"] body, html[data-el-font="sistema"] h1, html[data-el-font="sistema"] h2,
+html[data-el-font="sistema"] h3, html[data-el-font="sistema"] .sidebar { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+html[data-el-font="opendyslexic"] body, html[data-el-font="opendyslexic"] h1, html[data-el-font="opendyslexic"] h2,
+html[data-el-font="opendyslexic"] h3, html[data-el-font="opendyslexic"] .sidebar { font-family: "OpenDyslexic", "Atkinson Hyperlegible", sans-serif; }
+
+html { font-size: calc(100% * var(--el-scala, 1)); }
+html[data-el-spazio="ampio"] main p, html[data-el-spazio="ampio"] main li, html[data-el-spazio="ampio"] main td {
+  line-height: 1.9; letter-spacing: .03em; word-spacing: .12em;
+}
+html[data-el-spazio="ampio"] main p { margin-bottom: 1.4em; max-width: 60ch; }
+
+html[data-el-contrasto="alto"] body, html[data-el-contrasto="alto"] main, html[data-el-contrasto="alto"] .sidebar,
+html[data-el-contrasto="alto"] .navbar, html[data-el-contrasto="alto"] #quarto-header { background: #fff !important; color: #000 !important; }
+html[data-el-contrasto="alto"] a { color: #0000c8 !important; text-decoration: underline !important; }
+html[data-el-contrasto="scuro"] body, html[data-el-contrasto="scuro"] main, html[data-el-contrasto="scuro"] .sidebar,
+html[data-el-contrasto="scuro"] .navbar, html[data-el-contrasto="scuro"] #quarto-header,
+html[data-el-contrasto="scuro"] .callout, html[data-el-contrasto="scuro"] table, html[data-el-contrasto="scuro"] th,
+html[data-el-contrasto="scuro"] td { background: #000 !important; color: #ffeb3b !important; border-color: #ffeb3b !important; }
+html[data-el-contrasto="scuro"] a { color: #8fd3ff !important; text-decoration: underline !important; }
+html[data-el-contrasto="scuro"] img { background: #fff; }
+
+/* Paragrafo letto ad alta voce */
+.el-in-lettura { outline: 3px solid #f0a020; outline-offset: 4px; border-radius: 4px; background: rgba(240, 160, 32, .12); }
+
+/* Barra degli strumenti */
+#el-apri {
+  position: fixed; right: 18px; bottom: 18px; z-index: 2000; min-height: 48px; padding: 0 18px;
+  border: 0; border-radius: 24px; background: #1f5f73; color: #fff; font: 700 16px/1 "Atkinson Hyperlegible", sans-serif;
+  box-shadow: 0 4px 14px rgba(0,0,0,.25); cursor: pointer;
+}
+#el-pannello {
+  position: fixed; right: 18px; bottom: 78px; z-index: 2000; width: min(340px, calc(100vw - 36px));
+  background: #fff; color: #1d2a25; border: 2px solid #1f5f73; border-radius: 14px; padding: 16px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.25); font: 16px/1.4 "Atkinson Hyperlegible", sans-serif;
+}
+#el-pannello[hidden] { display: none; }
+#el-pannello h2 { font-size: 18px; margin: 0 0 10px; border: 0; padding: 0; }
+#el-pannello fieldset { border: 0; margin: 0 0 12px; padding: 0; }
+#el-pannello legend { font-size: 14px; font-weight: 700; margin-bottom: 6px; padding: 0; }
+#el-pannello .el-scelte { display: flex; flex-wrap: wrap; gap: 6px; }
+#el-pannello button {
+  min-height: 44px; min-width: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid #9aa8a2;
+  background: #f4f1e8; color: #1d2a25; font: inherit; cursor: pointer;
+}
+#el-pannello button[aria-pressed="true"] { background: #1f5f73; color: #fff; border-color: #1f5f73; }
+#el-pannello button:focus-visible, #el-apri:focus-visible { outline: 3px solid #f0a020; outline-offset: 2px; }
+#el-pannello .el-nota { font-size: 13px; color: #5b6a63; margin: 4px 0 0; }
+
+/* Barra dei download del capitolo */
+.el-scarica { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 1.2rem; font-size: .9rem; }
+.el-scarica a { display: inline-block; padding: .35rem .8rem; border-radius: 999px; border: 1px solid #1f5f73; text-decoration: none; }
+
+@media print { #el-apri, #el-pannello, .el-scarica { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Contrasti: tutto il testo della pagina (tranne il pannello) prende il colore scelto */
+html[data-el-contrasto="alto"] body *:not(#el-pannello, #el-pannello *, #el-apri, a, a *) { color: #000 !important; }
+html[data-el-contrasto="scuro"] body *:not(#el-pannello, #el-pannello *, #el-apri, a, a *) { color: #ffeb3b !important; }
+html[data-el-contrasto="scuro"] a, html[data-el-contrasto="scuro"] a * { color: #8fd3ff !important; }
+html[data-el-contrasto="scuro"] .el-scarica a { border-color: #8fd3ff; }

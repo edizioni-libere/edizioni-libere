@@ -1,4 +1,4 @@
-# Piano di progetto — Innesti
+# Piano di progetto — Edizioni Libere
 
 ## Obiettivo
 

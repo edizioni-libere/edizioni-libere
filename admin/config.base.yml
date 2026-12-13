@@ -4,7 +4,7 @@
 
 backend:
   name: github
-  repo: innesti-libri/innesti          # DA CAMBIARE: organizzazione/repository su GitHub
+  repo: edizioni-libere/edizioni-libere          # DA CAMBIARE: organizzazione/repository su GitHub
   branch: main
   base_url: https://sveltia-cms-auth.ESEMPIO.workers.dev   # DA CAMBIARE: indirizzo del Worker Cloudflare
   open_authoring: true                          # chi non ha accesso in scrittura lavora su un fork automatico
@@ -19,8 +19,8 @@ backend:
 publish_mode: editorial_workflow                # ogni contributo diventa una pull request da approvare
 local_backend: true                             # solo per prove in locale con "npx decap-server"
 locale: it
-site_url: https://innesti-libri.github.io/innesti/       # DA CAMBIARE
-display_url: https://innesti-libri.github.io/innesti/    # DA CAMBIARE
+site_url: https://edizioni-libere.github.io/edizioni-libere/       # DA CAMBIARE
+display_url: https://edizioni-libere.github.io/edizioni-libere/    # DA CAMBIARE
 
 media_folder: admin/media                       # obbligatorio; le immagini vere stanno nelle cartelle dei moduli
 public_folder: /admin/media

@@ -13,16 +13,19 @@ Il modo più semplice è l'**area docenti** (`/admin` del sito): si accede con u
 
 ## Regole per le varianti
 
-1. **Nome della variante**: minuscole e trattini (`locale-vicenza`). È anche il nome del file.
-2. **Metadati completi**: lo schema è in `schema/variante.schema.json`; i codici curricolari vengono dalle mappe in `curricoli/`.
-3. **Genealogia**: se la variante nasce da un'altra, indica `deriva_da: disciplina/modulo/variante`.
-4. **Un profilo per variante**: base, semplificato, approfondimento, locale, CLIL, laboratorio.
-5. **Varianti semplificate**: frasi brevi, una idea per paragrafo, parole chiave in grassetto. Stessi obiettivi della base, meno testo.
-6. **Varianti locali**: indica `luogo`. Devono essere un esempio di metodo replicabile altrove.
-7. **Moduli interdisciplinari**: aggiungi le altre discipline in `discipline`, dopo quella della cartella.
-8. **Fonti**: dati e fatti verificabili, citando l'ente che li pubblica (ISTAT, ISPRA, ARPA, Copernicus, IGM...).
-9. **Immagini**: solo con licenza compatibile e crediti completi (testo alternativo, autore, licenza, fonte); massimo 500 KB.
-10. **Licenza**: contribuendo accetti di rilasciare il testo in CC BY-SA 4.0.
+Le regole complete sono nel [manifesto](MANIFESTO.md). In sintesi:
+
+1. **Licenza**: ogni testo è rilasciato in **CC BY 4.0**. Non si inseriscono brani di testi non liberi, nemmeno brevi: si riformula con parole proprie e si cita la fonte.
+2. **Fonti in stile Wikimedia**: ogni dato o affermazione non ovvia ha una nota. Le fonti si dichiarano nella scheda **Fonti** (campi del template *Cita web*: titolo, url, autore, sito, editore, data, data di consultazione) e si richiamano nel testo con `[^identificativo]`. Wikipedia non si cita: si cita la fonte originale.
+3. **Immagini**: solo CC0, pubblico dominio, CC BY, CC BY-SA (indicata come tale) o opera propria rilasciata in CC BY 4.0, con testo alternativo, autore, licenza e fonte. Massimo 500 KB.
+4. **Nome della variante**: minuscole e trattini (`locale-vicenza`). È anche il nome del file.
+5. **Metadati completi**: lo schema è in `schema/variante.schema.json`; i codici curricolari vengono dalle mappe in `curricoli/`.
+6. **Genealogia**: se la variante nasce da un'altra, indica `deriva_da: disciplina/modulo/variante`.
+7. **Un profilo per variante**: base, semplificato, approfondimento, locale, CLIL, laboratorio.
+8. **Varianti semplificate**: frasi brevi, una idea per paragrafo, parole chiave in grassetto. Stessi obiettivi della base, meno testo.
+9. **Varianti locali**: indica `luogo`. Devono essere un esempio di metodo replicabile altrove.
+10. **Moduli interdisciplinari**: aggiungi le altre discipline in `discipline`, dopo quella della cartella.
+11. **Pensare alle slide**: titoli `##` brevi, elenchi e tabelle dove servono. Le slide si generano da sole e tengono la prima frase di ogni paragrafo: scrivi frasi d'apertura che reggano da sole.
 
 ## Revisione
 

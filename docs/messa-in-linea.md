@@ -2,20 +2,20 @@
 
 Tutto vive su GitHub (repository + GitHub Pages). Fuori da GitHub c'è solo un piccolo servizio di login per l'area docenti, ospitato gratuitamente come Worker Cloudflare. Non serve un dominio.
 
-Nei comandi e nei file sostituisci `innesti-libri` con il nome reale dell'organizzazione.
+Nei comandi e nei file sostituisci `edizioni-libere` con il nome reale dell'organizzazione.
 
 ## 1. GitHub
 
-1. Crea un'**organizzazione** gratuita (es. `innesti-libri`) e, dentro, un repository **pubblico** vuoto `innesti`.
+1. Crea un'**organizzazione** gratuita (es. `edizioni-libere`) e, dentro, un repository **pubblico** vuoto `edizioni-libere`.
 2. Carica il progetto:
 
    ```bash
-   cd innesti
-   git remote add origin https://github.com/innesti-libri/innesti.git
+   cd edizioni-libere
+   git remote add origin https://github.com/edizioni-libere/edizioni-libere.git
    git push -u origin main --tags
    ```
 
-3. **Settings → Pages** → *Source*: **GitHub Actions**. Al primo push il sito va in linea su `https://innesti-libri.github.io/innesti/`.
+3. **Settings → Pages** → *Source*: **GitHub Actions**. Al primo push il sito va in linea su `https://edizioni-libere.github.io/edizioni-libere/`.
 4. **Settings → Rules → New branch ruleset** su `main`:
    - Require a pull request before merging, 1 approvazione, *Require review from Code Owners*;
    - Require status checks to pass: `libri`.
@@ -29,7 +29,7 @@ Nei comandi e nei file sostituisci `innesti-libri` con il nome reale dell'organi
 ## 3. OAuth App su GitHub
 
 1. Impostazioni dell'organizzazione → **Developer settings → OAuth Apps → New OAuth App**.
-2. *Homepage URL*: `https://innesti-libri.github.io/innesti/`
+2. *Homepage URL*: `https://edizioni-libere.github.io/edizioni-libere/`
 3. *Authorization callback URL*: `<indirizzo del Worker>/callback`
 4. Copia il **Client ID** e genera un **Client secret**.
 
@@ -41,7 +41,7 @@ Nel Worker, **Settings → Variables and Secrets**:
 |---|---|
 | `GITHUB_CLIENT_ID` | il Client ID |
 | `GITHUB_CLIENT_SECRET` | il Client secret (tipo *Secret*) |
-| `ALLOWED_DOMAINS` | `innesti-libri.github.io` |
+| `ALLOWED_DOMAINS` | `edizioni-libere.github.io` |
 
 ## 5. Configurare l'area docenti
 
@@ -52,7 +52,7 @@ python tools/componi.py cms
 git commit -am "Configura l'area docenti" && git push
 ```
 
-L'area docenti è su `https://innesti-libri.github.io/innesti/admin/`.
+L'area docenti è su `https://edizioni-libere.github.io/edizioni-libere/admin/`.
 
 ## Prova in locale (senza GitHub)
 

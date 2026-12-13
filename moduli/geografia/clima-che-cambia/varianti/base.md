@@ -15,7 +15,7 @@ durata_ore: 6
 profilo: base
 autori:
   - Federico Gianoli
-licenza: CC-BY-SA-4.0
+licenza: CC-BY-4.0
 codici:
   - GEO-S1.T3
   - GEO-S1.REL
@@ -25,6 +25,17 @@ codici:
   - GEO-S1.K6
 prerequisiti:
   - geografia/orientamento-carte
+fonti:
+  - id: ipcc-2023
+    tipo: web
+    autore: IPCC
+    titolo: 'Climate Change 2023: Synthesis Report. Summary for Policymakers'
+    url: https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/
+    sito: ipcc.ch
+    editore: Intergovernmental Panel on Climate Change
+    data: '2023'
+    accesso: '2026-12-13'
+    lingua: en
 ---
 
 ## Che cosa imparerai
@@ -57,15 +68,15 @@ Grazie alla sua forma allungata e ai rilievi, l'Italia ha climi diversi:
 
 ## Il cambiamento climatico
 
-Il clima della Terra è sempre cambiato, ma il riscaldamento di oggi è **molto rapido** ed è causato principalmente dalle **attività umane**. Bruciando combustibili fossili (carbone, petrolio, gas) e abbattendo foreste, immettiamo nell'atmosfera **gas serra**, soprattutto anidride carbonica, che trattengono il calore.
+Il clima della Terra è sempre cambiato, ma il riscaldamento di oggi è **molto rapido** ed è causato principalmente dalle **attività umane**.[^ipcc-2023] Bruciando combustibili fossili (carbone, petrolio, gas) e abbattendo foreste, immettiamo nell'atmosfera **gas serra**, soprattutto anidride carbonica, che trattengono il calore.
 
-Secondo l'**IPCC**, il gruppo di scienziati delle Nazioni Unite che studia il clima, nel decennio 2011-2020 la temperatura media globale è stata di circa **1,1 °C** più alta rispetto alla fine dell'Ottocento.
+Secondo l'**IPCC**, il gruppo di scienziati delle Nazioni Unite che studia il clima, nel decennio 2011-2020 la temperatura media globale è stata di circa **1,1 °C** più alta rispetto alla fine dell'Ottocento.[^ipcc-2023]
 
 ### Effetti in Italia
 
 - I **ghiacciai alpini** si stanno ritirando.
 - Le **ondate di calore** sono più frequenti e intense, soprattutto nelle città.
-- Periodi di **siccità** si alternano a **piogge intense** concentrate in poco tempo: nel 2022, per esempio, il Po ha vissuto una grave crisi di siccità.
+- Periodi di **siccità** si alternano a **piogge intense** concentrate in poco tempo.
 - Il **livello del mare** sale, con rischi per coste basse e lagune.
 
 ## Che cosa possiamo fare

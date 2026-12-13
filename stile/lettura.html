@@ -1,0 +1,112 @@
+<!-- Edizioni Libere — strumenti di lettura. Licenza MIT. -->
+<button id="el-apri" type="button" aria-expanded="false" aria-controls="el-pannello">Aa Lettura</button>
+<section id="el-pannello" role="region" aria-labelledby="el-titolo" hidden>
+  <h2 id="el-titolo">Strumenti di lettura</h2>
+  <fieldset>
+    <legend>Carattere</legend>
+    <div class="el-scelte" data-imp="font">
+      <button type="button" data-val="">Alta leggibilità</button>
+      <button type="button" data-val="opendyslexic">OpenDyslexic</button>
+      <button type="button" data-val="sistema">Standard</button>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Dimensione del testo</legend>
+    <div class="el-scelte" data-imp="scala">
+      <button type="button" data-val="1">A</button>
+      <button type="button" data-val="1.15">A+</button>
+      <button type="button" data-val="1.3">A++</button>
+      <button type="button" data-val="1.5">A+++</button>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Spaziatura</legend>
+    <div class="el-scelte" data-imp="spazio">
+      <button type="button" data-val="">Normale</button>
+      <button type="button" data-val="ampio">Ampia</button>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Contrasto</legend>
+    <div class="el-scelte" data-imp="contrasto">
+      <button type="button" data-val="">Normale</button>
+      <button type="button" data-val="alto">Alto</button>
+      <button type="button" data-val="scuro">Giallo su nero</button>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Lettura ad alta voce</legend>
+    <div class="el-scelte">
+      <button type="button" id="el-leggi">▶ Leggi</button>
+      <button type="button" id="el-pausa">⏸ Pausa</button>
+      <button type="button" id="el-stop">■ Ferma</button>
+    </div>
+    <p class="el-nota" id="el-voce-nota">Usa la sintesi vocale del dispositivo.</p>
+  </fieldset>
+</section>
+<script>
+{
+  const radice = document.documentElement;
+  const CHIAVE = "edizioni-libere-lettura";
+  let pref = { font: "", scala: "1", spazio: "", contrasto: "" };
+  try { Object.assign(pref, JSON.parse(localStorage.getItem(CHIAVE) || "{}")); } catch (e) {}
+
+  function applica() {
+    pref.font ? radice.setAttribute("data-el-font", pref.font) : radice.removeAttribute("data-el-font");
+    pref.spazio ? radice.setAttribute("data-el-spazio", pref.spazio) : radice.removeAttribute("data-el-spazio");
+    pref.contrasto ? radice.setAttribute("data-el-contrasto", pref.contrasto) : radice.removeAttribute("data-el-contrasto");
+    radice.style.setProperty("--el-scala", pref.scala || "1");
+    document.querySelectorAll("#el-pannello [data-imp]").forEach(g => {
+      g.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.val === (pref[g.dataset.imp] || (g.dataset.imp === "scala" ? "1" : "")))));
+    });
+    try { localStorage.setItem(CHIAVE, JSON.stringify(pref)); } catch (e) {}
+  }
+  document.querySelectorAll("#el-pannello [data-imp]").forEach(g => g.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    pref[g.dataset.imp] = b.dataset.val; applica();
+  }));
+
+  const apri = document.getElementById("el-apri"), pannello = document.getElementById("el-pannello");
+  apri.addEventListener("click", () => {
+    const aperto = pannello.hidden; pannello.hidden = !aperto; apri.setAttribute("aria-expanded", String(aperto));
+    if (aperto) pannello.querySelector("button").focus();
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !pannello.hidden) { pannello.hidden = true; apri.setAttribute("aria-expanded", "false"); apri.focus(); } });
+
+  // Lettura ad alta voce, paragrafo per paragrafo, con evidenziazione
+  const voce = window.speechSynthesis;
+  let coda = [], indice = 0, attivo = null, giro = 0;
+  const lingua = (document.querySelector("main [lang]") || document.documentElement).getAttribute("lang") || "it";
+  function blocchi() {
+    return [...document.querySelectorAll("main h1, main h2, main h3, main p, main li, main td, main figcaption")]
+      .filter(el => el.innerText.trim() && !el.closest(".el-scarica, #el-pannello, nav, .footnotes, .callout-header"));
+  }
+  function evidenzia(el) {
+    if (attivo) attivo.classList.remove("el-in-lettura");
+    attivo = el; if (el) { el.classList.add("el-in-lettura"); el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+  }
+  function prossimo() {
+    if (indice >= coda.length) { evidenzia(null); return; }
+    const el = coda[indice++];
+    const u = new SpeechSynthesisUtterance(el.innerText.replace(/\[\d+\]/g, ""));
+    u.lang = lingua.length === 2 ? (lingua === "en" ? "en-GB" : lingua + "-" + lingua.toUpperCase()) : lingua;
+    const v = voce.getVoices().find(x => x.lang && x.lang.toLowerCase().startsWith(lingua.slice(0, 2)));
+    if (v) u.voice = v;
+    const g = giro;
+    u.onend = () => { if (g === giro) prossimo(); };
+    evidenzia(el); voce.speak(u);
+  }
+  if (!voce) {
+    ["el-leggi", "el-pausa", "el-stop"].forEach(id => document.getElementById(id).disabled = true);
+    document.getElementById("el-voce-nota").textContent = "Questo browser non offre la sintesi vocale.";
+  } else {
+    document.getElementById("el-leggi").addEventListener("click", () => {
+      if (voce.paused) { voce.resume(); return; }
+      giro++; voce.cancel(); coda = blocchi(); indice = 0; prossimo();
+    });
+    document.getElementById("el-pausa").addEventListener("click", () => voce.pause());
+    document.getElementById("el-stop").addEventListener("click", () => { giro++; voce.cancel(); indice = coda.length; evidenzia(null); });
+  }
+  applica();
+}
+</script>

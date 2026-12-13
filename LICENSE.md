@@ -1,21 +1,28 @@
 # Licenze
 
-## Contenuti didattici
+## Contenuti
 
-Tutti i testi in `moduli/`, `manifest/` e `docs/` sono rilasciati con licenza
-**Creative Commons Attribuzione – Condividi allo stesso modo 4.0 Internazionale (CC BY-SA 4.0)**.
-Testo legale: https://creativecommons.org/licenses/by-sa/4.0/legalcode.it
+Tutti i testi in `moduli/`, `manifest/`, `curricoli/` e `docs/` sono rilasciati con licenza
+**Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)**.
+Testo legale: https://creativecommons.org/licenses/by/4.0/legalcode.it
 
-Puoi copiare, modificare e redistribuire i contenuti, anche a fini commerciali, a condizione di:
+Puoi copiare, modificare e ridistribuire i contenuti, anche a fini commerciali, a condizione di
+**attribuire** gli autori e la fonte e di indicare le modifiche fatte. La pagina *Fonti e licenze*
+di ogni libro generato riporta le attribuzioni di tutti i capitoli e di tutte le immagini.
 
-- **attribuire** gli autori di ogni capitolo (la pagina *Fonti e licenze* generata nel libro lo fa automaticamente);
-- **condividere** le opere derivate con la stessa licenza.
+Le immagini hanno ciascuna la propria licenza, indicata nei crediti (CC0, pubblico dominio,
+CC BY 4.0 o CC BY-SA 4.0). Un'immagine in CC BY-SA resta in CC BY-SA anche dentro il libro.
+
+## Caratteri
+
+I caratteri in `stile/font/` (Atkinson Hyperlegible e OpenDyslexic) sono distribuiti con licenza
+**SIL Open Font License 1.1**: vedi i file `OFL.txt` nelle rispettive cartelle.
 
 ## Codice
 
-Il codice in `tools/` e `compositore/` è rilasciato con licenza **MIT**.
+Il codice in `tools/`, `compositore/`, `admin/` e `stile/` (esclusi i caratteri) è rilasciato con licenza **MIT**.
 
-Copyright (c) 2026 Federico Gianoli e contributori
+Copyright (c) 2026 Federico Gianoli e contributori di Edizioni Libere
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 

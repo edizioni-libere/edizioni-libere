@@ -1,12 +1,26 @@
-# Innesti — libri scolastici aperti e componibili
+# Edizioni Libere — libri di testo liberi, scritti e composti dai docenti
 
-**Innesti** è una piattaforma per scrivere, condividere e comporre libri di testo open access per più discipline, ordini di scuola e classi.
+**Edizioni Libere** è una piattaforma FOSS per scrivere, condividere e comporre libri di testo open access per più discipline, ordini di scuola e classi. Leggi il [manifesto](MANIFESTO.md).
 
-Ogni argomento è un **modulo** che esiste in più **varianti**: base, semplificata, approfondimento, locale, CLIL, laboratorio. Ogni docente **innesta** sul percorso della propria classe le varianti che gli servono e ottiene il libro in versione web, PDF ed EPUB. Chi scrive una variante migliore la restituisce al catalogo comune.
+Ogni argomento è un **modulo** che esiste in più **varianti**: base, semplificata, approfondimento, locale, CLIL, laboratorio. Ogni docente compone l'**edizione** della propria classe scegliendo le varianti che le servono. Chi scrive una variante migliore la restituisce al catalogo comune.
 
 Il primo catalogo è la **geografia della secondaria di primo grado**, allineato alle Indicazioni nazionali 2025 (DM 9 dicembre 2025, n. 221).
 
+Tutti i testi sono in **CC BY 4.0**. Il codice è **MIT**.
+
 ---
+
+## Che cosa produce ogni libro
+
+| Formato | Dove | Note |
+|---|---|---|
+| Sito web | `libri/<id>/` | con il pannello **Aa Lettura**: carattere ad alta leggibilità o per la dislessia, dimensione, spaziatura, contrasto, lettura ad alta voce |
+| PDF del libro | `scarica/libro.pdf` | reso con Typst, carattere Atkinson Hyperlegible |
+| PDF ad alta leggibilità | `scarica/libro-alta-leggibilita.pdf` | corpo 14 pt, interlinea ampia, testo non giustificato |
+| EPUB | `scarica/libro.epub` | per lettori di ebook |
+| Per ogni capitolo | `scarica/NN-...` | PDF, PDF ad alta leggibilità, slide web (reveal.js) e PowerPoint modificabile |
+
+Le **slide** si generano da sole dal capitolo: restano titoli, elenchi, tabelle, immagini e riquadri; i paragrafi si riducono alla prima frase; le fonti e la licenza vanno nelle ultime slide. Il PowerPoint si apre anche con LibreOffice Impress e Google Presentazioni, e il docente lo adatta come vuole.
 
 ## Come funziona
 
@@ -17,7 +31,8 @@ Il primo catalogo è la **geografia della secondaria di primo grado**, allineato
 | Mappe curricolari | `curricoli/<ciclo>/<disciplina>-<ordine>.yaml` | traguardi, obiettivi e conoscenze codificati (es. `GEO-S1.T3`) |
 | Indice | `curricoli/indice.yaml` | discipline e ordini di scuola gestiti |
 | Libri delle classi | `manifest/*.yaml` | la "ricetta": moduli, varianti, ordine, mappa curricolare |
-| Motore | `tools/componi.py` | valida tutto, genera i libri con Quarto, il catalogo e il CMS |
+| Motore | `tools/componi.py` | valida tutto, genera libri, PDF, slide, catalogo e CMS |
+| Stile e accessibilità | `stile/` | caratteri liberi, pannello di lettura, stile delle slide |
 | Area docenti | `admin/` | editor web (Decap CMS): si scrive senza usare Git |
 | Compositore | `compositore/` | pagina per comporre un libro e copiarne il manifest |
 
@@ -25,7 +40,7 @@ Il primo catalogo è la **geografia della secondaria di primo grado**, allineato
 
 Le varianti sono **file**, non branch: devono convivere per sempre. I branch servono solo per i lavori in corso.
 
-| Concetto Git | Uso in Innesti |
+| Concetto Git | Uso in Edizioni Libere |
 |---|---|
 | file in `varianti/` | le varianti permanenti di un modulo |
 | branch / fork | lavoro in corso di un docente (il CMS li crea da solo) |
@@ -34,25 +49,45 @@ Le varianti sono **file**, non branch: devono convivere per sempre. I branch ser
 | tag (`v2026.1`) | versione stabile del catalogo per un anno scolastico |
 | `deriva_da` | da quale variante nasce un testo |
 
+## Fonti in stile Wikimedia
+
+Ogni variante dichiara le sue fonti nei metadati, con i campi del template *Cita web* di Wikipedia (`titolo`, `url`, `autore`, `sito`, `editore`, `data`, `accesso`, `lingua`), e le richiama nel testo con `[^identificativo]`:
+
+```yaml
+fonti:
+  - id: ipcc-2023
+    tipo: web
+    autore: IPCC
+    titolo: "Climate Change 2023: Synthesis Report. Summary for Policymakers"
+    url: https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/
+    sito: ipcc.ch
+    editore: Intergovernmental Panel on Climate Change
+    data: "2023"
+    accesso: "2026-12-13"
+    lingua: en
+```
+
+Il motore numera le note e le scrive come su Wikipedia. Una nota senza fonte o una fonte non richiamata bloccano la pubblicazione; un sito senza data di consultazione anche.
+
 ## Per i docenti
 
 1. Crea un account GitHub gratuito.
 2. Apri l'**area docenti** (`/admin` del sito) e accedi con GitHub.
-3. Scrivi una nuova variante o un nuovo libro con i moduli del CMS. Le immagini si caricano nella voce **Immagini e crediti**.
+3. Scrivi una nuova variante o un nuovo libro con i moduli del CMS. Immagini e fonti hanno le loro schede.
 4. Quando è pronta, segnala la voce come pronta per la revisione: diventa una pull request.
 5. Un revisore della disciplina approva, e il libro viene rigenerato e pubblicato.
 
 ## Per chi gestisce il progetto
 
 ```bash
-pip install pyyaml jsonschema quarto-cli
-python tools/componi.py valida      # curricoli, moduli, varianti, immagini, libri
+pip install pyyaml jsonschema cairosvg quarto-cli
+python tools/componi.py valida      # curricoli, moduli, varianti, fonti, immagini, libri
 python tools/componi.py cms         # rigenera admin/config.yml dopo nuove discipline, moduli o codici
 python tools/componi.py catalogo    # aggiorna il compositore web
 python tools/componi.py libro manifest/*.yaml
 ```
 
-La messa in linea (GitHub Pages + login dell'area docenti) è descritta in [docs/messa-in-linea.md](docs/messa-in-linea.md).
+I PDF si generano con Typst, incluso in Quarto: non serve installare LaTeX. La messa in linea (GitHub Pages + login dell'area docenti) è in [docs/messa-in-linea.md](docs/messa-in-linea.md).
 
 ### Aggiungere una disciplina
 
@@ -62,12 +97,6 @@ La messa in linea (GitHub Pages + login dell'area docenti) è descritta in [docs
 4. I revisori in `.github/CODEOWNERS`.
 5. `python tools/componi.py cms`: l'area docenti mostra la nuova raccolta.
 
-### Regole sulle immagini
-
-- Formati SVG, WebP, PNG o JPG, massimo 500 KB.
-- Ogni file in `immagini/` deve avere nei metadati di almeno una variante: testo alternativo, autore, licenza (CC0, pubblico dominio, CC BY, CC BY-SA o opera propria in CC BY-SA) e fonte.
-- I controlli automatici bloccano la pull request se manca qualcosa. I crediti finiscono da soli nella pagina "Fonti e licenze" del libro.
-
 ## Riferimenti normativi
 
 - **DM 9 dicembre 2025, n. 221**, Indicazioni nazionali per il curricolo della scuola dell'infanzia e del primo ciclo d'istruzione (GU Serie Generale n. 21 del 27/01/2026). Applicazione graduale dalle classi prime nell'a.s. 2026/27.
@@ -76,4 +105,4 @@ La messa in linea (GitHub Pages + login dell'area docenti) è descritta in [docs
 
 ## Licenze
 
-Contenuti **CC BY-SA 4.0**, codice **MIT**. Dettagli in [LICENSE.md](LICENSE.md).
+Testi **CC BY 4.0**, codice **MIT**, caratteri **SIL OFL 1.1**. Dettagli in [LICENSE.md](LICENSE.md).

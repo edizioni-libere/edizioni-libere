@@ -1,0 +1,6 @@
+/* Edizioni Libere — slide. Licenza MIT. */
+.reveal { font-family: "Atkinson Hyperlegible", sans-serif; }
+.reveal h1, .reveal h2, .reveal h3 { font-family: "Atkinson Hyperlegible", sans-serif; text-transform: none; }
+.reveal table { font-size: .55em; }
+.reveal .slide ul, .reveal .slide ol { font-size: .9em; }
+.reveal img { max-height: 55vh; }

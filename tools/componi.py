@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Innesti — motore di composizione dei libri aperti.
+"""Edizioni Libere — motore di composizione dei libri aperti.
 
 Comandi:
   python tools/componi.py valida               valida curricoli, moduli, varianti, immagini e manifest
@@ -46,11 +46,109 @@ class Errore(Exception):
 
 # ---------------------------------------------------------------- lettura
 
+def _date_in_testo(x):
+    """YAML trasforma 2026-12-13 in una data: la riportiamo a testo ISO."""
+    if isinstance(x, dict):
+        return {k: _date_in_testo(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_date_in_testo(v) for v in x]
+    if isinstance(x, (date,)):
+        return x.isoformat()
+    return x
+
+
 def leggi_variante(path: Path) -> tuple[dict, str]:
     m = FM.match(path.read_text(encoding="utf-8"))
     if not m:
         raise Errore(f"{path.relative_to(ROOT)}: manca il blocco di metadati YAML iniziale")
-    return yaml.safe_load(m.group(1)) or {}, m.group(2)
+    return _date_in_testo(yaml.safe_load(m.group(1)) or {}), m.group(2)
+
+
+# ---------------------------------------------------------------- fonti in stile Wikipedia
+
+MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio",
+        "agosto", "settembre", "ottobre", "novembre", "dicembre"]
+NOTA_REF = re.compile(r"\[\^([a-z0-9-]+)\](?!:)")
+NOTA_DEF = re.compile(r"^\[\^([a-z0-9-]+)\]:", re.M)
+
+
+def data_estesa(s) -> str:
+    """'2026-12-01' -> '1º dicembre 2026', come nei template Cita di Wikipedia; altri formati invariati."""
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", str(s or ""))
+    if not m:
+        return str(s or "")
+    a, me, g = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    return f"{'1º' if g == 1 else g} {MESI[me - 1]} {a}"
+
+
+def formatta_fonte(f: dict) -> str:
+    """Nota nello stile dei template {{Cita web}}, {{Cita libro}} e {{Cita pubblicazione}} di it.wikipedia."""
+    titolo = f"*{f['titolo']}*"
+    if f.get("url"):
+        titolo = f"[{titolo}]({f['url']})"
+    parti = []
+    lingua = f.get("lingua")
+    prefisso = f"({lingua.upper()}) " if lingua and lingua != "it" else ""
+    if f.get("autore"):
+        parti.append(f["autore"])
+    tipo = f.get("tipo", "web")
+    if tipo == "web":
+        parti.append(titolo)
+        if f.get("sito"):
+            parti.append(f"su {f['sito']}")
+        if f.get("editore"):
+            parti.append(f["editore"])
+        if f.get("data"):
+            parti.append(data_estesa(f["data"]))
+    elif tipo == "libro":
+        parti.append(titolo)
+        parti += [str(f[k]) for k in ("citta", "editore", "anno") if f.get(k)]
+        if f.get("pagine"):
+            parti.append(f"p. {f['pagine']}")
+    else:  # pubblicazione
+        parti.append(f"«{f['titolo']}»" if not f.get("url") else f"[«{f['titolo']}»]({f['url']})")
+        if f.get("rivista"):
+            parti.append(f"in *{f['rivista']}*")
+        if f.get("volume"):
+            parti.append(f"vol. {f['volume']}")
+        if f.get("numero"):
+            parti.append(f"n. {f['numero']}")
+        if f.get("anno"):
+            parti.append(str(f["anno"]))
+        if f.get("pagine"):
+            parti.append(f"pp. {f['pagine']}")
+        if f.get("doi"):
+            parti.append(f"DOI: [{f['doi']}](https://doi.org/{f['doi']})")
+    testo = prefisso + ", ".join(parti) + "."
+    if f.get("url") and f.get("accesso"):
+        testo += f" URL consultato il {data_estesa(f['accesso'])}."
+    return testo
+
+
+def valida_fonti(vid: str, v: dict, testo: str) -> list[str]:
+    errori = []
+    fonti = {f.get("id"): f for f in v.get("fonti", []) if isinstance(f, dict)}
+    richiamate = set(NOTA_REF.findall(testo))
+    definite = set(NOTA_DEF.findall(testo))
+    for f in fonti.values():
+        if f.get("tipo", "web") == "web" and not (f.get("url") and f.get("accesso")):
+            errori.append(f"{vid}: la fonte '{f.get('id')}' è un sito: servono 'url' e 'accesso' (data di consultazione)")
+        if f.get("tipo") == "pubblicazione" and not f.get("rivista"):
+            errori.append(f"{vid}: la fonte '{f.get('id')}' è una pubblicazione: serve 'rivista'")
+    for i in sorted(richiamate - set(fonti) - definite):
+        errori.append(f"{vid}: la nota [^{i}] non corrisponde a nessuna fonte")
+    for i in sorted(set(fonti) - richiamate):
+        errori.append(f"{vid}: la fonte '{i}' non è richiamata nel testo (usa [^{i}])")
+    for i in sorted(set(fonti) & definite):
+        errori.append(f"{vid}: la nota [^{i}] è scritta a mano nel testo: le fonti si dichiarano solo in 'fonti'")
+    return errori
+
+
+def aggiungi_note(testo: str, v: dict) -> str:
+    fonti = [f for f in v.get("fonti", []) if f["id"] in set(NOTA_REF.findall(testo))]
+    if not fonti:
+        return testo
+    return testo.rstrip() + "\n\n" + "\n".join(f"[^{f['id']}]: {formatta_fonte(f)}" for f in fonti) + "\n"
 
 
 def carica_curricoli() -> tuple[dict, dict]:
@@ -119,6 +217,7 @@ def valida_variante(vid: str, v: dict, testo: str, dir_modulo: Path | None, codi
         if mid not in catalogo or var not in catalogo[mid]["_varianti"]:
             errori.append(f"{vid}: deriva_da punta a una variante inesistente ({d})")
     # immagini: ogni immagine usata nel testo deve avere i crediti, ogni credito deve avere il file
+    errori += valida_fonti(vid, v, testo)
     dichiarate = {Path(i["file"]).name for i in v.get("immagini", []) if "file" in i}
     for nome in sorted(set(IMG_REF.findall(testo)) - dichiarate):
         errori.append(f"{vid}: l'immagine {nome} è usata nel testo ma manca nei crediti 'immagini'")
@@ -232,8 +331,33 @@ def genera_cms(catalogo: dict, mappe: dict, codici: dict) -> Path:
     tutti_moduli = opzioni((mid, f"{mid} — {m['titolo']}") for mid, m in sorted(catalogo.items()))
     profili = opzioni([("base", "Base"), ("semplificato", "Semplificata (BES/DSA)"), ("approfondimento", "Approfondimento"),
                        ("locale", "Locale"), ("clil", "CLIL"), ("laboratorio", "Laboratorio")])
-    licenze_img = opzioni([("propria-CC-BY-SA-4.0", "Mia, rilasciata in CC BY-SA 4.0"), ("CC0-1.0", "CC0"),
-                           ("pubblico-dominio", "Pubblico dominio"), ("CC-BY-4.0", "CC BY 4.0"), ("CC-BY-SA-4.0", "CC BY-SA 4.0")])
+    licenze_img = opzioni([("propria-CC-BY-4.0", "Mia, rilasciata in CC BY 4.0"), ("CC0-1.0", "CC0"),
+                           ("pubblico-dominio", "Pubblico dominio"), ("CC-BY-4.0", "CC BY 4.0"),
+                           ("CC-BY-SA-4.0", "CC BY-SA 4.0 (resta CC BY-SA, indicata nei crediti)")])
+    campi_fonte = [
+        {"label": "Identificativo (da richiamare nel testo con [^identificativo])", "name": "id", "widget": "string",
+         "pattern": ["^[a-z0-9-]+$", "Solo minuscole, numeri e trattini (es. ipcc-2023)"]},
+        {"label": "Tipo", "name": "tipo", "widget": "select", "default": "web",
+         "options": opzioni([("web", "Sito o documento online (Cita web)"), ("libro", "Libro (Cita libro)"),
+                             ("pubblicazione", "Articolo su rivista (Cita pubblicazione)")])},
+        {"label": "Titolo", "name": "titolo", "widget": "string"},
+        {"label": "URL", "name": "url", "widget": "string", "required": False},
+        {"label": "Autore", "name": "autore", "widget": "string", "required": False},
+        {"label": "Sito (es. istat.it)", "name": "sito", "widget": "string", "required": False},
+        {"label": "Editore", "name": "editore", "widget": "string", "required": False},
+        {"label": "Data di pubblicazione", "name": "data", "widget": "string", "required": False,
+         "hint": "AAAA-MM-GG oppure solo l'anno"},
+        {"label": "Consultato il", "name": "accesso", "widget": "datetime", "required": False,
+         "format": "YYYY-MM-DD", "date_format": "DD/MM/YYYY", "time_format": False},
+        {"label": "Lingua (se non italiano, es. en)", "name": "lingua", "widget": "string", "required": False},
+        {"label": "Città (libri)", "name": "citta", "widget": "string", "required": False},
+        {"label": "Anno (libri e riviste)", "name": "anno", "widget": "string", "required": False},
+        {"label": "Pagine", "name": "pagine", "widget": "string", "required": False},
+        {"label": "Rivista", "name": "rivista", "widget": "string", "required": False},
+        {"label": "Volume", "name": "volume", "widget": "string", "required": False},
+        {"label": "Numero", "name": "numero", "widget": "string", "required": False},
+        {"label": "DOI", "name": "doi", "widget": "string", "required": False},
+    ]
     collezioni = []
     for d in INDICE["discipline"]:
         cartella = MODULI / d["id"]
@@ -269,8 +393,9 @@ def genera_cms(catalogo: dict, mappe: dict, codici: dict) -> Path:
                 {"label": "Profilo", "name": "profilo", "widget": "select", "options": profili},
                 {"label": "Luogo (solo varianti locali)", "name": "luogo", "widget": "string", "required": False},
                 {"label": "Autori", "name": "autori", "widget": "list", "field": {"label": "Autore", "name": "autore", "widget": "string"}},
-                {"label": "Licenza del testo", "name": "licenza", "widget": "select", "default": "CC-BY-SA-4.0",
-                 "options": opzioni([("CC-BY-SA-4.0", "CC BY-SA 4.0"), ("CC-BY-4.0", "CC BY 4.0")])},
+                {"label": "Licenza del testo", "name": "licenza", "widget": "select", "default": "CC-BY-4.0",
+                 "options": opzioni([("CC-BY-4.0", "CC BY 4.0")]),
+                 "hint": "Tutti i testi di Edizioni Libere sono in CC BY 4.0: non inserire brani di testi non liberi."},
                 {"label": "Codici delle Indicazioni nazionali", "name": "codici", "widget": "select", "multiple": True,
                  "options": codici_d, "hint": "Traguardi (T), obiettivi per nucleo e conoscenze (K) che la variante sviluppa."},
                 {"label": "Prerequisiti", "name": "prerequisiti", "widget": "select", "multiple": True, "required": False, "options": tutti_moduli},
@@ -285,6 +410,9 @@ def genera_cms(catalogo: dict, mappe: dict, codici: dict) -> Path:
                      {"label": "Licenza", "name": "licenza", "widget": "select", "options": licenze_img},
                      {"label": "Fonte (link o descrizione)", "name": "fonte", "widget": "string"},
                  ]},
+                {"label": "Fonti", "name": "fonti", "widget": "list", "required": False, "summary": "{{fields.id}} — {{fields.titolo}}",
+                 "hint": "Ogni dato o affermazione non ovvia va richiamato nel testo con [^identificativo]. Le note vengono scritte come su Wikipedia.",
+                 "fields": campi_fonte},
                 {"label": "Testo", "name": "body", "widget": "markdown"},
             ],
         })
@@ -344,6 +472,139 @@ def risolvi_voce(voce: dict, catalogo: dict, base_manifest: Path) -> tuple[dict,
     return meta, testo, f"{mid}/{vid}", catalogo[mid]["_dir"] / "immagini", mid
 
 
+FONT_PATH = "stile/font/atkinson-hyperlegible"
+TYPST_STANDARD = {"mainfont": "Atkinson Hyperlegible", "fontsize": "11pt", "font-paths": [FONT_PATH],
+                  "papersize": "a4", "lang": "it"}
+TYPST_ALTA = {"mainfont": "Atkinson Hyperlegible", "fontsize": "14pt", "font-paths": [FONT_PATH],
+              "papersize": "a4", "lang": "it", "margin": {"x": "2.2cm", "y": "2.2cm"},
+              "include-in-header": {"text": "#set par(leading: 1.15em, justify: false, spacing: 1.8em)\n#set text(tracking: 0.02em)"}}
+
+
+def prima_frase(par: str) -> str:
+    m = re.match(r"(.+?[.!?])(\s|$)", " ".join(par.split()))
+    return m.group(1) if m else " ".join(par.split())
+
+
+def scaletta(testo: str, titolo: str, meta: dict) -> str:
+    """Trasforma un capitolo in slide: titoli, elenchi, tabelle, immagini e riquadri restano;
+    i paragrafi si riducono alla prima frase; le note diventano una slide finale 'Fonti'."""
+    testo = NOTA_DEF.sub("", testo)
+    testo = re.sub(r"^\[\^[a-z0-9-]+\]:.*$", "", testo, flags=re.M)
+    testo = NOTA_REF.sub("", testo)
+    righe, blocchi, corrente, dentro = testo.splitlines(), [], [], 0
+    for r in righe:
+        if r.startswith(":::"):
+            dentro += -1 if r.strip() == ":::" else 1
+        if not r.strip() and dentro == 0:
+            if corrente:
+                blocchi.append(corrente); corrente = []
+            continue
+        corrente.append(r)
+    if corrente:
+        blocchi.append(corrente)
+    slide, titolo_corr, conta = [f"---\ntitle: {json.dumps(titolo, ensure_ascii=False)}\n---\n"], None, 0
+    for b in blocchi:
+        primo = b[0]
+        if primo.startswith("## "):
+            titolo_corr, conta = primo[3:].strip(), 0
+            slide.append(f"\n## {titolo_corr}\n")
+            continue
+        if conta >= 3 and titolo_corr:
+            slide.append(f"\n## {titolo_corr} (segue)\n"); conta = 0
+        if primo.startswith("### "):
+            slide.append(f"**{primo[4:].strip()}**\n")
+        elif primo.startswith(":::"):
+            m = re.search(r'title="([^"]+)"', primo)
+            interno = [x for x in b[1:] if not x.startswith(":::")]
+            slide.append((f"**{m.group(1)}**\n\n" if m else "") + "\n".join(interno) + "\n")
+        elif re.match(r"^(\s*[-*] |\s*\d+\. |\||!\[|>)", primo):
+            slide.append("\n".join(b) + "\n")
+        else:
+            slide.append(prima_frase(" ".join(b)) + "\n")
+        conta += 1
+    fonti = meta.get("fonti", [])
+    if fonti:
+        slide.append("\n## Fonti\n\n" + "\n".join(f"- {formatta_fonte(f)}" for f in fonti) + "\n")
+    autori = ", ".join(meta.get("autori", []))
+    slide.append(f"\n## Licenza\n\nTesto di {autori}, licenza CC BY 4.0. Da *Edizioni Libere*.\n")
+    return "\n".join(slide)
+
+
+def svg_in_png(cartella: Path) -> None:
+    for svg in cartella.rglob("*.svg"):
+        png = svg.with_suffix(".png")
+        try:
+            import cairosvg
+            cairosvg.svg2png(url=str(svg), write_to=str(png), output_width=1600)
+        except Exception:
+            if shutil.which("rsvg-convert"):
+                subprocess.run(["rsvg-convert", "-w", "1600", "-o", str(png), str(svg)], check=False)
+
+
+def quarto_render(cartella: Path, file: str | None = None) -> bool:
+    cmd = ["quarto", "render"] + ([file] if file else [])
+    r = subprocess.run(cmd, cwd=cartella, capture_output=True, text=True)
+    if r.returncode != 0:
+        print(f"  ✗ quarto render {file or ''} non riuscito:\n{r.stderr[-1500:]}")
+    return r.returncode == 0
+
+
+def esporta_singoli(out: Path, capitoli: list[dict], info: dict) -> None:
+    """PDF standard e ad alta leggibilità, slide web e PowerPoint per ogni capitolo, PDF alta leggibilità del libro."""
+    singoli = out.parent / "_singoli" / out.name
+    if singoli.exists():
+        shutil.rmtree(singoli)
+    singoli.mkdir(parents=True)
+    shutil.copytree(ROOT / "stile", singoli / "stile")
+    if (out / "capitoli" / "immagini").exists():
+        shutil.copytree(out / "capitoli" / "immagini", singoli / "immagini")
+        svg_in_png(singoli / "immagini")
+    scarica = out / "_libro" / "scarica"
+    scarica.mkdir(parents=True, exist_ok=True)
+
+    def fm(titolo, formato):
+        return "---\n" + yaml.safe_dump({"title": titolo, "lang": "it", "format": formato}, allow_unicode=True, sort_keys=False) + "---\n\n"
+
+    tutto = []
+    for c in capitoli:
+        base, titolo, corpo, coda = c["base"], c["titolo"], c["corpo"], c["coda"]
+        (singoli / f"{base}.qmd").write_text(fm(titolo, {"typst": TYPST_STANDARD}) + corpo + coda, encoding="utf-8")
+        (singoli / f"{base}-alta-leggibilita.qmd").write_text(fm(titolo, {"typst": TYPST_ALTA}) + corpo + coda, encoding="utf-8")
+        slide = scaletta(c["testo_slide"], titolo, c["meta"])
+        slide = re.sub(r"(immagini/[^)\s]+)\.svg", r"\1.png", slide) if any((singoli / "immagini").rglob("*.png")) else slide
+        slide = slide.replace("---\n\n", "---\n\n", 1)
+        testa, resto = slide.split("---\n", 2)[1], slide.split("---\n", 2)[2]
+        meta_slide = yaml.safe_load(testa)
+        meta_slide.update({"lang": "it", "format": {
+            "revealjs": {"embed-resources": True, "theme": "simple", "slide-number": True, "scrollable": True,
+                         "css": ["stile/font.css", "stile/slide.css"], "output-file": f"{base}-slide.html"},
+            "pptx": {"output-file": f"{base}.pptx"}}})
+        (singoli / f"{base}-slide.qmd").write_text("---\n" + yaml.safe_dump(meta_slide, allow_unicode=True, sort_keys=False) + "---\n" + resto, encoding="utf-8")
+        for f in (f"{base}.qmd", f"{base}-alta-leggibilita.qmd", f"{base}-slide.qmd"):
+            quarto_render(singoli, f)
+        for f in (f"{base}.pdf", f"{base}-alta-leggibilita.pdf", f"{base}-slide.html", f"{base}.pptx"):
+            if (singoli / f).exists():
+                shutil.copy2(singoli / f, scarica / f)
+        tutto.append(f"# {titolo}\n\n" + re.sub(r"^## ", "### ", re.sub(r"^# ", "## ", corpo, flags=re.M), flags=re.M))
+    # libro intero ad alta leggibilità
+    (singoli / "libro-alta-leggibilita.qmd").write_text(
+        fm(info.get("titolo", "Libro"), {"typst": {**TYPST_ALTA, "toc": True}}) + "\n\n".join(tutto), encoding="utf-8")
+    if quarto_render(singoli, "libro-alta-leggibilita.qmd"):
+        shutil.copy2(singoli / "libro-alta-leggibilita.pdf", scarica / "libro-alta-leggibilita.pdf")
+    # PDF ed EPUB del libro prodotti da Quarto
+    for est in ("pdf", "epub"):
+        for f in (out / "_libro").glob(f"*.{est}"):
+            shutil.copy2(f, scarica / f"libro.{est}")
+
+
+def barra_scarica(base: str) -> str:
+    return ("::: {.content-visible when-format=\"html\"}\n::: {.el-scarica}\n"
+            f"[PDF del capitolo](../scarica/{base}.pdf) "
+            f"[PDF alta leggibilità](../scarica/{base}-alta-leggibilita.pdf) "
+            f"[Slide](../scarica/{base}-slide.html) "
+            f"[PowerPoint](../scarica/{base}.pptx)\n:::\n:::\n\n")
+
+
 def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool) -> Path:
     man = leggi_manifest(manifest_path, catalogo, mappe)
     curr = mappe[man["curricolo"]]
@@ -352,8 +613,10 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
     if out.exists():
         shutil.rmtree(out)
     (out / "capitoli").mkdir(parents=True)
+    shutil.copytree(ROOT / "stile", out / "stile")
 
     capitoli_quarto, provenienze, crediti_img, coperti, inclusi, avvisi, n = [], [], [], set(), set(), [], 0
+    capitoli = []
     for parte in man["parti"]:
         voci = []
         for voce in parte.get("moduli") or []:
@@ -376,15 +639,23 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
                     shutil.copy2(dir_img / nome_img, dest / nome_img)
                 testo = testo.replace("../immagini/", f"immagini/{sotto}/")
             titolo = voce.get("titolo") or meta["titolo"]
-            for img in meta.get("immagini", []):
-                crediti_img.append((titolo, Path(img["file"]).name, img["autore"], img["licenza"], img["fonte"]))
-            fname = f"capitoli/{n:02d}-{sotto}.qmd"
-            corpo = f"---\ntitle: {json.dumps(titolo, ensure_ascii=False)}\n---\n\n"
-            if voce.get("nota_docente"):
-                corpo += f"::: {{.callout-note title=\"Nota del docente\"}}\n{voce['nota_docente']}\n:::\n\n"
-            (out / fname).write_text(corpo + testo.strip() + "\n", encoding="utf-8")
+            crediti_cap = [(titolo, Path(i["file"]).name, i["autore"], i["licenza"], i["fonte"]) for i in meta.get("immagini", [])]
+            crediti_img += crediti_cap
+            base = f"{n:02d}-{sotto}"
+            fname = f"capitoli/{base}.qmd"
+            nota = (f"::: {{.callout-note title=\"Nota del docente\"}}\n{voce['nota_docente']}\n:::\n\n"
+                    if voce.get("nota_docente") else "")
+            corpo = nota + aggiungi_note(testo.strip(), meta)
+            (out / fname).write_text(f"---\ntitle: {json.dumps(titolo, ensure_ascii=False)}\n---\n\n"
+                                     + barra_scarica(base) + corpo, encoding="utf-8")
+            autori = ", ".join(meta.get("autori", []))
+            coda = f"\n\n---\n\n*Testo di {autori}, licenza CC BY 4.0. Da Edizioni Libere ({prov}).*"
+            if crediti_cap:
+                coda += "\n\n*Immagini:* " + "; ".join(f"{f} — {a}, {l}, {s}" for _, f, a, l, s in crediti_cap) + "."
+            capitoli.append({"base": base, "titolo": titolo, "corpo": corpo, "coda": coda + "\n",
+                             "testo_slide": testo, "meta": meta})
             voci.append(fname)
-            provenienze.append((titolo, prov, ", ".join(meta.get("autori", [])), meta.get("licenza", "")))
+            provenienze.append((titolo, prov, autori, meta.get("licenza", "")))
         capitoli_quarto.append({"part": parte["titolo"], "chapters": voci})
 
     info = man.get("libro", {})
@@ -395,12 +666,19 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
             idx.append(f"**{etichetta}:** {info[chiave]}  ")
     if info.get("presentazione"):
         idx.append("\n" + info["presentazione"].strip() + "\n")
+    idx.append("\n::: {.content-visible when-format=\"html\"}\n::: {.el-scarica}\n"
+               "[PDF del libro](scarica/libro.pdf) [PDF alta leggibilità](scarica/libro-alta-leggibilita.pdf) "
+               "[EPUB](scarica/libro.epub)\n:::\n:::\n")
+    idx.append("\nOgni capitolo si scarica anche da solo, in PDF, PDF ad alta leggibilità, slide web e PowerPoint. "
+               "Il pulsante **Aa Lettura** in basso a destra cambia carattere, dimensione, spaziatura e contrasto, "
+               "e legge il testo ad alta voce.\n")
     (out / "index.qmd").write_text("\n".join(idx) + "\n", encoding="utf-8")
 
     traguardi = {k: v for k, v in curr["codici"].items() if v["tipo"] == "traguardo"}
     col = ["# Fonti e licenze {.unnumbered}\n",
-           f"Libro composto il {date.today().strftime('%d/%m/%Y')} con *Innesti*"
-           + (f", versione del catalogo `{commit}`" if commit else "") + ".\n",
+           f"Libro composto il {date.today().strftime('%d/%m/%Y')} con *Edizioni Libere*"
+           + (f", versione del catalogo `{commit}`" if commit else "") + ". "
+           "Tutti i testi sono rilasciati con licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it).\n",
            "## Testi\n", "| Capitolo | Provenienza | Autori | Licenza |", "|---|---|---|---|"]
     col += [f"| {t} | {p} | {a} | {l} |" for t, p, a, l in provenienze]
     if crediti_img:
@@ -411,13 +689,24 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
     col += [f"- {'✅' if k in coperti else '⬜'} **{k}** — {v['testo']}" for k, v in traguardi.items()]
     (out / "fonti-e-licenze.qmd").write_text("\n".join(col) + "\n", encoding="utf-8")
 
-    formati_base = {"html": {"theme": "cosmo", "toc": True}, "epub": {}, "pdf": {"documentclass": "scrbook"}}
+    formati_base = {
+        "html": {"theme": "cosmo", "toc": True, "css": ["stile/font.css", "stile/lettura.css"],
+                 "include-after-body": ["stile/lettura.html"]},
+        "epub": {},
+        "pdf": None,  # reso con Typst: niente LaTeX da installare
+    }
+    formati = {}
+    for f in (man.get("formati") or ["html", "pdf", "epub"]):
+        if f == "pdf":
+            formati["typst"] = {**TYPST_STANDARD, "toc": True}
+        else:
+            formati[f] = formati_base[f]
     libro = {"title": info.get("titolo", "Libro"), "subtitle": info.get("sottotitolo"), "author": info.get("docente"),
              "chapters": ["index.qmd", *capitoli_quarto], "appendices": ["fonti-e-licenze.qmd"]}
-    quarto = {"project": {"type": "book", "output-dir": "_libro"},
+    quarto = {"project": {"type": "book", "output-dir": "_libro", "resources": ["stile/font/**"]},
               "book": {k: v for k, v in libro.items() if v},
               "lang": "it",
-              "format": {f: formati_base[f] for f in (man.get("formati") or list(formati_base))}}
+              "format": formati}
     (out / "_quarto.yml").write_text(yaml.safe_dump(quarto, allow_unicode=True, sort_keys=False), encoding="utf-8")
 
     mancanti = sorted(set(traguardi) - coperti)
@@ -427,10 +716,12 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
     for a in avvisi:
         print(f"  ⚠ {a}")
     if rendi:
-        if shutil.which("quarto"):
-            subprocess.run(["quarto", "render"], cwd=out, check=True)
-        else:
+        if not shutil.which("quarto"):
             print("  (Quarto non installato: progetto generato ma non reso.)")
+            return out
+        if quarto_render(out):
+            esporta_singoli(out, capitoli, info)
+            print(f"  Scaricabili: {', '.join(sorted(p.name for p in (out / '_libro' / 'scarica').iterdir()))}")
     return out
 
 
@@ -458,6 +749,9 @@ def main() -> int:
 
     if args.cmd == "valida":
         nv = sum(len(m["_varianti"]) for m in catalogo.values())
+        senza = [f"{mid}/{vid}" for mid, m in catalogo.items() for vid, v in m["_varianti"].items() if not v.get("fonti")]
+        for s in senza:
+            print(f"  ⚠ {s}: nessuna fonte dichiarata")
         print(f"OK: {len(mappe)} mappe curricolari, {len(catalogo)} moduli, {nv} varianti, "
               f"{len(list(MANIFEST.glob('*.yaml')))} libri.")
     elif args.cmd == "catalogo":

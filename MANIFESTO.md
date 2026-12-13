@@ -1,0 +1,82 @@
+# Manifesto di Edizioni Libere
+
+## Premessa
+
+Edizioni Libere produce libri di testo liberi: chiunque può leggerli, copiarli, adattarli e ridistribuirli. I docenti li scrivono e li compongono insieme, come una comunità di software libero scrive il proprio codice.
+
+Un libro di testo non deve essere un prodotto chiuso da ricomprare ogni anno. È un bene comune che migliora a ogni uso. Per questo non esiste un libro unico: ogni classe ha la propria edizione, composta dal docente scegliendo tra più varianti dello stesso argomento (base, semplificata, di approfondimento, locale, in lingua straniera, di laboratorio).
+
+## Principi
+
+1. **Il sapere è un bene comune.** Tutti i contenuti sono open access: si leggono gratis, senza registrazione e senza pubblicità.
+2. **Le libertà del software libero valgono per i testi.** Ognuno può usarli, studiarli, modificarli e ridistribuirli.
+3. **Strumenti e formati liberi.** Piattaforma, codice e formati (Markdown, HTML, PDF, EPUB) sono aperti. Nessun contenuto dipende da un programma proprietario.
+4. **Edizioni partecipate.** I docenti scrivono, rivedono e compongono i libri. Ogni contributo è tracciato e attribuito al suo autore.
+5. **Revisione tra pari.** Ogni modifica viene approvata da almeno un revisore della disciplina prima di essere pubblicata.
+6. **Fedeltà al curricolo.** Ogni variante dichiara quali traguardi delle Indicazioni nazionali sviluppa, e ogni libro mostra quali copre.
+7. **Trasparenza.** La storia di ogni testo è pubblica: chi l'ha scritto, quando, da quale testo deriva.
+
+## Licenza: tutto in CC BY 4.0
+
+Tutti i testi di Edizioni Libere sono rilasciati con licenza [Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.it). Il codice della piattaforma è rilasciato con licenza MIT.
+
+| Chi | Che cosa può fare | A quale condizione |
+| --- | --- | --- |
+| Studenti e famiglie | leggere, scaricare, stampare | nessuna |
+| Docenti e scuole | copiare, adattare, ridistribuire, anche in classe e in stampa | citare autori e fonte |
+| Chiunque altro | riusare anche a fini commerciali | citare autori e fonte, indicare le modifiche |
+
+Chi contribuisce resta autore del proprio testo e lo rilascia in CC BY 4.0. L'attribuzione è automatica: ogni libro generato contiene la pagina «Fonti e licenze» con autori e licenza di ogni capitolo e di ogni immagine.
+
+La scelta è consapevole: CC BY non obbliga chi riusa i testi a ridistribuire le proprie modifiche con la stessa licenza. Edizioni Libere preferisce la massima diffusione al vincolo.
+
+## Linee guida sui contenuti
+
+Nei libri entrano solo materiali a licenza libera, compatibili con CC BY 4.0. Un testo non libero non si integra, nemmeno in parte: si riformula con parole proprie e si cita la fonte.
+
+| Materiale | Ammesso | Non ammesso |
+| --- | --- | --- |
+| Testi | scritti dall'autore e rilasciati in CC BY 4.0; testi in pubblico dominio; CC0; CC BY | brani di manuali, articoli o siti protetti, anche brevi; testi CC BY-SA, NC o ND |
+| Immagini | proprie in CC BY 4.0; CC0; pubblico dominio; CC BY; CC BY-SA, indicata come tale nei crediti | immagini senza licenza dichiarata, «trovate su internet», NC o ND |
+| Carte e grafici | generati dal progetto da dati aperti, con la fonte dei dati | riproduzioni di carte protette |
+| Dati | dati aperti, con licenza indicata tra le fonti | dati senza licenza o ad accesso riservato |
+
+Ogni immagine ha quattro informazioni obbligatorie: testo alternativo, autore, licenza e fonte. I controlli automatici bloccano la pubblicazione se ne manca una.
+
+Nel dubbio su una licenza, il materiale resta fuori finché un curatore non l'ha verificata.
+
+## Citare le fonti in stile Wikimedia
+
+Ogni dato, numero, data o affermazione non ovvia ha una fonte in nota, come nelle voci di Wikipedia. Lo studente deve poter verificare tutto.
+
+1. **Le fonti si dichiarano nei metadati della variante**, con gli stessi campi del template [Cita web](https://it.wikipedia.org/wiki/Template:Cita_web) di Wikipedia in italiano: `url` e `titolo` obbligatori; `autore`, `sito`, `editore`, `data` e `accesso` (data di consultazione) consigliati; `lingua` se diversa dall'italiano. Per i libri si usano `titolo`, `autore`, `editore`, `città`, `anno`, `pagine`.
+2. **Nel testo si richiama la nota** con il suo identificativo, per esempio `[^ipcc-2023]`. La piattaforma numera le note e le scrive nello stesso ordine e con la stessa punteggiatura di Wikipedia.
+3. **Una fonte senza nota, o una nota senza fonte, blocca la pubblicazione.**
+4. **Fonti affidabili e possibilmente aperte**: enti pubblici, istituti di ricerca, pubblicazioni scientifiche, preferendo quelle ad accesso libero.
+5. **Wikipedia aiuta a orientarsi ma non si cita**: si cita la fonte originale che Wikipedia riporta, dopo averla letta.
+
+Esempio di nota come appare nel libro:
+
+> (EN) IPCC, *Climate Change 2023: Synthesis Report*, su ipcc.ch, Intergovernmental Panel on Climate Change, 2023. URL consultato il 13 dicembre 2026.
+
+## Accessibilità e inclusione
+
+Un libro libero deve poter essere letto da tutti gli studenti della classe, non solo dalla maggioranza.
+
+- **Varianti semplificate** per studenti con BES e DSA: stessi obiettivi della versione base, frasi brevi, una idea per paragrafo, parole chiave evidenziate.
+- **Strumenti di lettura** in ogni pagina web: carattere ad alta leggibilità (Atkinson Hyperlegible) o per la dislessia (OpenDyslexic), dimensione del testo, interlinea, contrasto e lettura ad alta voce.
+- **PDF dell'intero libro e di ogni singolo capitolo**, anche in versione ad alta leggibilità, per stampare solo ciò che serve.
+- **Testo alternativo obbligatorio** per ogni immagine, così che i lettori di schermo possano descriverla.
+- **Formati aperti e strutturati** (HTML, EPUB, PDF) navigabili per titoli e capitoli.
+
+## Come si partecipa e come si decide
+
+Chiunque insegni può contribuire, e ogni contributo passa da una revisione pubblica.
+
+1. **Si entra** con un account GitHub gratuito e si scrive nell'area docenti, senza bisogno di conoscere Git.
+2. **Si propone**: una correzione, una nuova variante o il libro della propria classe. Ogni proposta diventa una richiesta di revisione pubblica.
+3. **Si revisiona**: almeno un revisore della disciplina approva il contenuto e il livello prima della pubblicazione.
+4. **Si pubblica**: il libro viene rigenerato in automatico, con autori, fonti e licenze aggiornati.
+5. **Si stabilizza**: a ogni anno scolastico il catalogo ha una versione fissa, così il libro di una classe resta identico per tutto l'anno.
+
+I **curatori** gestiscono la piattaforma, le mappe curricolari e l'apertura di nuove discipline. Le modifiche a questo manifesto si discutono apertamente e si approvano come ogni altro contributo.

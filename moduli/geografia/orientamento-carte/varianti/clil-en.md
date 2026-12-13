@@ -13,7 +13,7 @@ durata_ore: 4
 profilo: clil
 autori:
   - Federico Gianoli
-licenza: CC-BY-SA-4.0
+licenza: CC-BY-4.0
 codici:
   - GEO-S1.T1
   - GEO-S1.ORI

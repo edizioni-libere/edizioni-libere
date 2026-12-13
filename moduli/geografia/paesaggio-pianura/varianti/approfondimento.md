@@ -14,7 +14,7 @@ durata_ore: 8
 profilo: approfondimento
 autori:
   - Federico Gianoli
-licenza: CC-BY-SA-4.0
+licenza: CC-BY-4.0
 codici:
   - GEO-S1.T1
   - GEO-S1.T2
@@ -29,6 +29,15 @@ codici:
 prerequisiti:
   - geografia/orientamento-carte
 deriva_da: geografia/paesaggio-pianura/base
+fonti:
+  - id: ispra-consumo-suolo
+    tipo: web
+    autore: ISPRA
+    titolo: Il Rapporto SNPA «Consumo di suolo, dinamiche territoriali e servizi ecosistemici»
+    url: https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/il-consumo-di-suolo/il-rapporto-snpa-201cconsumo-di-suolo-dinamiche-territoriali-e-servizi-ecosistemici201d
+    sito: isprambiente.gov.it
+    editore: Istituto Superiore per la Protezione e la Ricerca Ambientale
+    accesso: '2026-12-13'
 ---
 
 ## Una domanda, quattro scale
@@ -48,7 +57,7 @@ Proviamo con la domanda: **"Che cosa succede quando piove forte in pianura?"**
 
 Il suolo è una risorsa **non rinnovabile** su scala umana: servono tempi lunghissimi per formarne pochi centimetri. Un suolo vivo trattiene l'acqua, ospita organismi, produce cibo e immagazzina carbonio.
 
-Quando il suolo viene **impermeabilizzato** perde queste funzioni. L'**ISPRA** pubblica ogni anno il rapporto *Consumo di suolo, dinamiche territoriali e servizi ecosistemici*, con dati e mappe per regione e comune. Le regioni della Pianura Padana sono tra quelle con i valori più alti.
+Quando il suolo viene **impermeabilizzato** perde queste funzioni. L'**ISPRA** pubblica ogni anno il rapporto *Consumo di suolo, dinamiche territoriali e servizi ecosistemici*, con dati e mappe per regione e comune. Le regioni della Pianura Padana sono tra quelle con i valori più alti.[^ispra-consumo-suolo]
 
 ## Laboratorio con le fonti
 

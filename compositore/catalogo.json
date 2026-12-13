@@ -1,6 +1,6 @@
 {
   "generato": "2026-12-13",
-  "commit": "ae304d3",
+  "commit": "60602e0",
   "ordini": [
     {
       "id": "primaria",
@@ -171,7 +171,7 @@
           "autori": [
             "Federico Gianoli"
           ],
-          "licenza": "CC-BY-SA-4.0",
+          "licenza": "CC-BY-4.0",
           "codici": [
             "GEO-S1.T1",
             "GEO-S1.ORI",
@@ -197,7 +197,7 @@
           "autori": [
             "Federico Gianoli"
           ],
-          "licenza": "CC-BY-SA-4.0",
+          "licenza": "CC-BY-4.0",
           "codici": [
             "GEO-S1.T1",
             "GEO-S1.ORI",
@@ -224,7 +224,7 @@
           "autori": [
             "Federico Gianoli"
           ],
-          "licenza": "CC-BY-SA-4.0",
+          "licenza": "CC-BY-4.0",
           "codici": [
             "GEO-S1.T1",
             "GEO-S1.ORI",
@@ -263,7 +263,7 @@
           "autori": [
             "Federico Gianoli"
           ],
-          "licenza": "CC-BY-SA-4.0",
+          "licenza": "CC-BY-4.0",
           "codici": [
             "GEO-S1.T1",
             "GEO-S1.T2",
@@ -279,7 +279,19 @@
           "prerequisiti": [
             "geografia/orientamento-carte"
           ],
-          "deriva_da": "geografia/paesaggio-pianura/base"
+          "deriva_da": "geografia/paesaggio-pianura/base",
+          "fonti": [
+            {
+              "id": "ispra-consumo-suolo",
+              "tipo": "web",
+              "autore": "ISPRA",
+              "titolo": "Il Rapporto SNPA «Consumo di suolo, dinamiche territoriali e servizi ecosistemici»",
+              "url": "https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/il-consumo-di-suolo/il-rapporto-snpa-201cconsumo-di-suolo-dinamiche-territoriali-e-servizi-ecosistemici201d",
+              "sito": "isprambiente.gov.it",
+              "editore": "Istituto Superiore per la Protezione e la Ricerca Ambientale",
+              "accesso": "2026-12-13"
+            }
+          ]
         },
         {
           "modulo": "paesaggio-pianura",
@@ -299,7 +311,7 @@
           "autori": [
             "Federico Gianoli"
           ],
-          "licenza": "CC-BY-SA-4.0",
+          "licenza": "CC-BY-4.0",
           "codici": [
             "GEO-S1.T2",
             "GEO-S1.T3",
@@ -311,6 +323,27 @@
           ],
           "prerequisiti": [
             "geografia/orientamento-carte"
+          ],
+          "fonti": [
+            {
+              "id": "ispra-consumo-suolo",
+              "tipo": "web",
+              "autore": "ISPRA",
+              "titolo": "Il Rapporto SNPA «Consumo di suolo, dinamiche territoriali e servizi ecosistemici»",
+              "url": "https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/il-consumo-di-suolo/il-rapporto-snpa-201cconsumo-di-suolo-dinamiche-territoriali-e-servizi-ecosistemici201d",
+              "sito": "isprambiente.gov.it",
+              "editore": "Istituto Superiore per la Protezione e la Ricerca Ambientale",
+              "accesso": "2026-12-13"
+            },
+            {
+              "id": "lcost-2022",
+              "tipo": "web",
+              "titolo": "Legge costituzionale 11 febbraio 2022, n. 1. Modifiche agli articoli 9 e 41 della Costituzione in materia di tutela dell'ambiente",
+              "url": "https://www.normattiva.it/eli/id/2022/02/22/22G00019/ORIGINAL",
+              "sito": "normattiva.it",
+              "data": "2022-02-22",
+              "accesso": "2026-12-13"
+            }
           ]
         },
         {
@@ -332,7 +365,7 @@
           "autori": [
             "Federico Gianoli"
           ],
-          "licenza": "CC-BY-SA-4.0",
+          "licenza": "CC-BY-4.0",
           "codici": [
             "GEO-S1.T1",
             "GEO-S1.T2",
@@ -380,7 +413,7 @@
           "autori": [
             "Federico Gianoli"
           ],
-          "licenza": "CC-BY-SA-4.0",
+          "licenza": "CC-BY-4.0",
           "codici": [
             "GEO-S1.T3",
             "GEO-S1.REL",
@@ -391,6 +424,20 @@
           ],
           "prerequisiti": [
             "geografia/orientamento-carte"
+          ],
+          "fonti": [
+            {
+              "id": "ipcc-2023",
+              "tipo": "web",
+              "autore": "IPCC",
+              "titolo": "Climate Change 2023: Synthesis Report. Summary for Policymakers",
+              "url": "https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/",
+              "sito": "ipcc.ch",
+              "editore": "Intergovernmental Panel on Climate Change",
+              "data": "2023",
+              "accesso": "2026-12-13",
+              "lingua": "en"
+            }
           ]
         },
         {
@@ -413,7 +460,7 @@
           "autori": [
             "Federico Gianoli"
           ],
-          "licenza": "CC-BY-SA-4.0",
+          "licenza": "CC-BY-4.0",
           "codici": [
             "GEO-S1.T1",
             "GEO-S1.T3",
@@ -447,7 +494,7 @@
           "autori": [
             "Federico Gianoli"
           ],
-          "licenza": "CC-BY-SA-4.0",
+          "licenza": "CC-BY-4.0",
           "codici": [
             "GEO-S1.T3",
             "GEO-S1.REL",

@@ -13,7 +13,7 @@ durata_ore: 6
 profilo: base
 autori:
   - Federico Gianoli
-licenza: CC-BY-SA-4.0
+licenza: CC-BY-4.0
 codici:
   - GEO-S1.T2
   - GEO-S1.T3
@@ -28,8 +28,24 @@ immagini:
   - file: ../immagini/fasce-pianura.svg
     alt: 'Sezione schematica della pianura veneta dalle Alpi al mare: alta pianura ghiaiosa, risorgive, bassa pianura argillosa.'
     autore: Federico Gianoli
-    licenza: propria-CC-BY-SA-4.0
-    fonte: Disegno originale del progetto Innesti
+    licenza: propria-CC-BY-4.0
+    fonte: Disegno originale del progetto Edizioni Libere
+fonti:
+  - id: ispra-consumo-suolo
+    tipo: web
+    autore: ISPRA
+    titolo: Il Rapporto SNPA «Consumo di suolo, dinamiche territoriali e servizi ecosistemici»
+    url: https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/il-consumo-di-suolo/il-rapporto-snpa-201cconsumo-di-suolo-dinamiche-territoriali-e-servizi-ecosistemici201d
+    sito: isprambiente.gov.it
+    editore: Istituto Superiore per la Protezione e la Ricerca Ambientale
+    accesso: '2026-12-13'
+  - id: lcost-2022
+    tipo: web
+    titolo: Legge costituzionale 11 febbraio 2022, n. 1. Modifiche agli articoli 9 e 41 della Costituzione in materia di tutela dell'ambiente
+    url: https://www.normattiva.it/eli/id/2022/02/22/22G00019/ORIGINAL
+    sito: normattiva.it
+    data: '2022-02-22'
+    accesso: '2026-12-13'
 ---
 
 ## Che cosa imparerai
@@ -67,10 +83,10 @@ La pianura che vediamo oggi è un **paesaggio costruito** dalle persone.
 - **L'agricoltura intensiva** ha reso la pianura una delle aree agricole più produttive d'Europa.
 - **Città, industrie, strade** si sono estese soprattutto dal secondo dopoguerra.
 
-Oggi un problema importante è il **consumo di suolo**: terreni agricoli e naturali vengono coperti da edifici, strade e piazzali. Il suolo coperto non assorbe più l'acqua piovana, non produce cibo e si scalda di più d'estate. In Italia l'ISPRA misura il consumo di suolo ogni anno.
+Oggi un problema importante è il **consumo di suolo**: terreni agricoli e naturali vengono coperti da edifici, strade e piazzali. Il suolo coperto non assorbe più l'acqua piovana, non produce cibo e si scalda di più d'estate. In Italia l'ISPRA misura il consumo di suolo ogni anno.[^ispra-consumo-suolo]
 
 ::: {.callout-important title="Cittadinanza"}
-L'**articolo 9** della Costituzione dice che la Repubblica tutela il **paesaggio**. Dal 2022 l'articolo tutela anche l'**ambiente**, la **biodiversità** e gli **ecosistemi**, anche nell'interesse delle future generazioni.
+L'**articolo 9** della Costituzione dice che la Repubblica tutela il **paesaggio**. Dal 2022 l'articolo tutela anche l'**ambiente**, la **biodiversità** e gli **ecosistemi**, anche nell'interesse delle future generazioni.[^lcost-2022]
 :::
 
 ## Attività

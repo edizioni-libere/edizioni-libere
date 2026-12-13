@@ -4,17 +4,17 @@
 # "Require review from Code Owners" sul ramo main.
 
 # Motore, schema, CMS e automazioni: curatori tecnici
-/tools/        @innesti-libri/curatori
-/schema/       @innesti-libri/curatori
-/admin/        @innesti-libri/curatori
-/.github/      @innesti-libri/curatori
-/curricoli/    @innesti-libri/curatori
+/tools/        @edizioni-libere/curatori
+/schema/       @edizioni-libere/curatori
+/admin/        @edizioni-libere/curatori
+/.github/      @edizioni-libere/curatori
+/curricoli/    @edizioni-libere/curatori
 
 # Contenuti: revisori per disciplina
-/moduli/geografia/          @innesti-libri/revisori-geografia
-/moduli/storia/             @innesti-libri/revisori-storia
-/moduli/scienze/            @innesti-libri/revisori-scienze
-/moduli/educazione-civica/  @innesti-libri/revisori-educazione-civica
+/moduli/geografia/          @edizioni-libere/revisori-geografia
+/moduli/storia/             @edizioni-libere/revisori-storia
+/moduli/scienze/            @edizioni-libere/revisori-scienze
+/moduli/educazione-civica/  @edizioni-libere/revisori-educazione-civica
 
 # Libri delle classi: basta un curatore
-/manifest/     @innesti-libri/curatori
+/manifest/     @edizioni-libere/curatori
