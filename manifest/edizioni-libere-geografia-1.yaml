@@ -1,0 +1,49 @@
+# Libro di base di Edizioni Libere per la classe prima della secondaria di primo grado.
+# È il punto di partenza: ogni docente può copiarlo nel compositore e adattarlo alla propria classe.
+id: edizioni-libere-geografia-1
+libro:
+  titolo: Geografia 1 — L'Italia da vicino e dallo spazio
+  sottotitolo: Scuola secondaria di primo grado, classe prima
+  classe: 1ª
+  scuola: Edizione di base di Edizioni Libere
+  anno_scolastico: 2026/27
+  docente: Edizioni Libere
+  presentazione: 'Questa è l''edizione di base del primo libro di geografia di Edizioni Libere, scritta sulle Indicazioni nazionali 2025. Ogni capitolo usa immagini dei satelliti europei Copernicus Sentinel-2 e carte di OpenStreetMap. È una bozza in crescita: i capitoli e le loro versioni (semplificate, locali, CLIL) si aggiungono man mano che i docenti li scrivono.
+
+    '
+disciplina: geografia
+ordine: secondaria-1
+classe: 1
+curricolo: primo-ciclo-2025/geografia-secondaria-1
+formati:
+  - html
+  - pdf
+  - epub
+parti:
+  - titolo: Gli strumenti del geografo
+    moduli:
+      - modulo: geografia/orientamento-carte
+        variante: base
+        testi:
+          - cesare-gallia
+        esercizi: tutti
+      - modulo: geografia/osservare-la-terra
+        variante: base
+        esercizi: tutti
+  - titolo: Il territorio italiano
+    moduli:
+      - modulo: geografia/rilievi-italia
+        variante: base
+        esercizi: tutti
+      - modulo: geografia/paesaggio-pianura
+        variante: base
+        approfondimenti:
+          - risorgive
+      - modulo: geografia/fiumi-italia
+        variante: base
+        esercizi: tutti
+  - titolo: Clima e ambiente
+    moduli:
+      - modulo: geografia/clima-che-cambia
+        variante: base
+        esercizi: tutti

@@ -1,0 +1,10 @@
+id: fiumi-italia
+disciplina: geografia
+titolo: Il Po e i fiumi d'Italia
+ordine_suggerito: 5
+descrizione: Le parti di un fiume, il bacino idrografico, il Po, le sue piene e il delta visto dai satelliti Sentinel-2.
+varianti:
+  - base
+prerequisiti:
+  - geografia/orientamento-carte
+  - geografia/osservare-la-terra

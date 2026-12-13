@@ -1,0 +1,7 @@
+prodotto: "S2A_32TQR_20250812_0_L2A"
+satellite: "sentinel-2a"
+data: "2025-08-12"
+nuvole_percento: 0.01
+bbox: [11.55, 45.25, 11.95, 45.45]
+attribuzione: "Contains modified Copernicus Sentinel data 2025"
+fonte: "Sentinel-2 L2A, prodotto S2A_32TQR_20250812_0_L2A, acquisito il 2025-08-12; elaborazione Edizioni Libere"

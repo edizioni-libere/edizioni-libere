@@ -1,0 +1,9 @@
+id: osservare-la-terra
+disciplina: geografia
+titolo: Guardare la Terra dallo spazio
+ordine_suggerito: 2
+descrizione: I satelliti Copernicus Sentinel-2, le immagini a colori naturali e a falsi colori, come si leggono e dove si trovano.
+varianti:
+  - base
+prerequisiti:
+  - geografia/orientamento-carte

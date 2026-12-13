@@ -1,0 +1,9 @@
+id: rilievi-italia
+disciplina: geografia
+titolo: Montagne, colline e pianure d'Italia
+ordine_suggerito: 3
+descrizione: Come è fatto il territorio italiano, quanta parte è montagna, collina e pianura e dove vivono gli abitanti.
+varianti:
+  - base
+prerequisiti:
+  - geografia/orientamento-carte
