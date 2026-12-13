@@ -23,6 +23,9 @@ from pathlib import Path
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import connettori  # noqa: E402
+
 try:
     import jsonschema
 except ImportError:  # la validazione dello schema è facoltativa
@@ -66,7 +69,18 @@ def leggi_variante(path: Path) -> tuple[dict, str]:
     m = FM.match(path.read_text(encoding="utf-8"))
     if not m:
         raise Errore(f"{path.relative_to(ROOT)}: manca il blocco di metadati YAML iniziale")
-    return _date_in_testo(yaml.safe_load(m.group(1)) or {}), m.group(2)
+    meta = _date_in_testo(yaml.safe_load(m.group(1)) or {})
+    for i in meta.get("immagini", []):  # crediti delle immagini di Commons, se già noti
+        if "commons" in i:
+            try:
+                info = connettori.commons(i["commons"])
+            except connettori.ErroreConnettore:
+                continue  # l'errore viene segnalato da `valida`
+            if info["licenza"]:
+                i.setdefault("autore", info["autore"])
+                i.setdefault("licenza", info["licenza"])
+                i.setdefault("fonte", info["pagina"])
+    return meta, m.group(2)
 
 
 # ---------------------------------------------------------------- fonti in stile Wikipedia
@@ -233,15 +247,52 @@ def valida_variante(vid: str, v: dict, testo: str, dir_modulo: Path | None, codi
     dichiarate = {Path(i["file"]).name for i in v.get("immagini", []) if "file" in i}
     for nome in sorted(set(IMG_REF.findall(testo)) - dichiarate):
         errori.append(f"{vid}: l'immagine {nome} è usata nel testo ma manca nei crediti 'immagini'")
+    da_commons = {Path(i["file"]).name for i in v.get("immagini", []) if "commons" in i}
     if dir_modulo is not None:
-        for nome in dichiarate:
+        for nome in dichiarate - da_commons:
             if not (dir_modulo / "immagini" / nome).exists():
                 errori.append(f"{vid}: immagine dichiarata ma non trovata: immagini/{nome}")
     return errori
 
 
-def valida(catalogo: dict, codici: dict, mappe: dict) -> list[str]:
+def contenuti(catalogo: dict):
+    """Tutti i metadati (varianti ed extra) del catalogo, con il loro identificativo."""
+    for mid, m in catalogo.items():
+        for vid, v in m["_varianti"].items():
+            yield f"{mid}/{vid}", v
+        for cart in EXTRA:
+            for eid, em in m[f"_{cart}"].items():
+                yield f"{mid}/{cart}/{eid}", em
+
+
+def completa_commons(catalogo: dict) -> list[str]:
+    """Per le immagini prese da Wikimedia Commons ricava autore, licenza e fonte e ne scarica una copia."""
     errori = []
+    for cid, meta in contenuti(catalogo):
+        for i in meta.get("immagini", []):
+            if "commons" not in i:
+                continue
+            try:
+                info = connettori.commons(i["commons"])
+            except connettori.ErroreConnettore as e:
+                errori.append(f"{cid}: impossibile leggere l'immagine da Commons ({e})")
+                continue
+            if not info["licenza"]:
+                errori.append(f"{cid}: l'immagine {info['titolo']} ha licenza «{info['licenza_commons'] or 'non indicata'}», "
+                              "non compatibile con CC BY-SA 4.0 (ammesse: CC0, pubblico dominio, CC BY, CC BY-SA)")
+                continue
+            i.setdefault("autore", info["autore"])
+            i.setdefault("licenza", info["licenza"])
+            i.setdefault("fonte", info["pagina"])
+            try:
+                connettori.file_commons(info, Path(i["file"]).name)
+            except connettori.ErroreConnettore as e:
+                errori.append(f"{cid}: impossibile scaricare {info['titolo']} ({e})")
+    return errori
+
+
+def valida(catalogo: dict, codici: dict, mappe: dict) -> list[str]:
+    errori = completa_commons(catalogo)
     for mid, m in catalogo.items():
         disc, nome = mid.split("/")
         if m.get("id") != nome or m.get("disciplina") != disc:
@@ -737,13 +788,44 @@ def quarto_render(cartella: Path, file: str | None = None) -> bool:
 
 # ---------------------------------------------------------------- approfondimenti, testi d'autore, esercizi
 
+MAPPA = re.compile(r"^::: *\{\.mappa ([^}]*)\}\s*\n(.*?)^:::\s*$", re.M | re.S)
+ATTR = re.compile(r'(\w+)=(?:"([^"]*)"|(\S+))')
+
+
+def carte_osm(testo: str, out: Path) -> str:
+    """Blocchi ::: {.mappa lat=.. lon=.. zoom=.. titolo=".."}: carta interattiva nel sito, statica nel PDF."""
+    def sostituisci(m: re.Match) -> str:
+        a = {k: (v1 or v2) for k, v1, v2 in ATTR.findall(m.group(1))}
+        lat, lon, zoom = float(a["lat"]), float(a["lon"]), int(a.get("zoom", 12))
+        titolo = a.get("titolo", "Carta")
+        didascalia = m.group(2).strip().rstrip(".")
+        nome = f"{lat:.4f}_{lon:.4f}_{zoom}.png".replace("-", "m")
+        connettori.mappa_statica(lat, lon, zoom, connettori.CACHE / "mappe" / nome, marcatore=a.get("marcatore", "si") != "no")
+        dest = out / "capitoli" / "immagini" / "mappe"
+        dest.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(connettori.CACHE / "mappe" / nome, dest / nome)
+        credito = f"{connettori.CREDITO_OSM}, dati disponibili con licenza ODbL: {connettori.URL_OSM}"
+        testo_alt = f"Carta di OpenStreetMap: {titolo}"
+        return (f"::: {{.content-visible when-format=\"html\"}}\n"
+                f"```{{=html}}\n<figure class=\"el-mappa\"><div class=\"el-mappa-carta\" data-lat=\"{lat}\" data-lon=\"{lon}\" "
+                f"data-zoom=\"{zoom}\" data-marcatore=\"{a.get('marcatore', 'si')}\" role=\"img\" aria-label=\"{testo_alt}\"></div>"
+                f"<figcaption><strong>{titolo}</strong>{(' — ' + didascalia) if didascalia else ''} "
+                f"<span class=\"el-crediti\"><a href=\"{connettori.URL_OSM}\">{connettori.CREDITO_OSM}</a></span></figcaption></figure>\n```\n:::\n\n"
+                f"::: {{.content-hidden when-format=\"html\"}}\n"
+                f"![**{titolo}**{(' — ' + didascalia) if didascalia else ''}. {credito}.](immagini/mappe/{nome}){{fig-alt=\"{testo_alt}\"}}\n:::\n")
+    return MAPPA.sub(sostituisci, testo)
+
+
 def prepara_immagini(testo: str, dir_img: Path, sotto: str, out: Path) -> str:
     """Copia nel libro le immagini usate e riscrive i percorsi."""
-    if dir_img.exists() and IMG_REF.search(testo):
+    if IMG_REF.search(testo):
         dest = out / "capitoli" / "immagini" / sotto
         dest.mkdir(parents=True, exist_ok=True)
         for nome_img in set(IMG_REF.findall(testo)):
-            shutil.copy2(dir_img / nome_img, dest / nome_img)
+            sorgente = dir_img / nome_img
+            if not sorgente.exists():  # immagine presa da Wikimedia Commons
+                sorgente = connettori.CACHE / "commons" / "file" / nome_img
+            shutil.copy2(sorgente, dest / nome_img)
         testo = testo.replace("../immagini/", f"immagini/{sotto}/")
     return testo
 
@@ -787,8 +869,9 @@ def dividi_testo(testo: str) -> tuple[str, str, str]:
     return parti["originale"], parti["traduzione"], testo.strip()
 
 
-NOMI_LICENZE = {"CC-BY-SA-4.0": "CC BY-SA 4.0", "CC-BY-SA-3.0": "CC BY-SA 3.0", "CC-BY-4.0": "CC BY 4.0",
-                "CC0-1.0": "CC0", "pubblico-dominio": "pubblico dominio"}
+NOMI_LICENZE = {"CC0-1.0": "CC0", "pubblico-dominio": "pubblico dominio", "propria-CC-BY-SA-4.0": "CC BY-SA 4.0",
+                **{f"CC-BY-{v}": f"CC BY {v}" for v in ("2.0", "2.5", "3.0", "4.0")},
+                **{f"CC-BY-SA-{v}": f"CC BY-SA {v}" for v in ("2.0", "2.5", "3.0", "4.0")}}
 
 
 def credito_esterno(t: dict) -> str:
@@ -1033,7 +1116,7 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
                                     else testo_senza_riquadro(em, et))
                     autori_e = ", ".join(em.get("autori", []))
                     corpo_scheda += f"\n\n---\n\n*{em['titolo']} — {autori_e}, licenza CC BY-SA 4.0. Da Edizioni Libere ({mid}/{cart}/{eid}).*\n"
-                    schede.append({"nome": scheda, "titolo": em["titolo"], "corpo": corpo_scheda})
+                    schede.append({"nome": scheda, "titolo": em["titolo"], "corpo": carte_osm(corpo_scheda, out)})
                     crediti_cap += [(em["titolo"], Path(i["file"]).name, i["autore"], i["licenza"], i["fonte"]) for i in em.get("immagini", [])]
                     esterni += [(em["titolo"], t) for t in em.get("testi_esterni", [])]
                     provenienze.append((f"{'Approfondimento' if cart == 'approfondimenti' else 'Testo'}: {em['titolo']}",
@@ -1078,6 +1161,7 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
             if blocchi_es:
                 corpo += "\n\n## Esercizi\n\n" + "\n\n".join(blocchi_es)
             corpo += "\n\n" + "\n".join(d for d in note_extra if d) + "\n"
+            corpo = carte_osm(corpo, out)
             (out / fname).write_text(f"---\ntitle: {json.dumps(titolo, ensure_ascii=False)}\n---\n\n"
                                      + barra_scarica(base) + corpo, encoding="utf-8")
             autori = ", ".join(meta.get("autori", []))
@@ -1086,7 +1170,7 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
                 coda += "\n\n*Contiene testo adattato da:* " + "; ".join(credito_esterno(t) for t in meta["testi_esterni"]) + "."
                 esterni += [(titolo, t) for t in meta["testi_esterni"]]
             if crediti_cap:
-                coda += "\n\n*Immagini:* " + "; ".join(f"{f} — {a}, {l}, {s}" for _, f, a, l, s in crediti_cap) + "."
+                coda += "\n\n*Immagini:* " + "; ".join(f"{f} — {a}, {NOMI_LICENZE.get(l, l)}, {s}" for _, f, a, l, s in crediti_cap) + "."
             capitoli.append({"base": base, "titolo": titolo, "corpo": corpo, "coda": coda + "\n",
                              "testo_slide": variante_testo, "meta": meta, "schede": schede, "extra_slide": extra_slide})
             voci.append(fname)
@@ -1124,7 +1208,7 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
         col += [f"| {c} | [{t['titolo']}]({t.get('revisione') or t['url']}) ({t.get('sito', '')}) | {t['autori']} | {NOMI_LICENZE.get(t['licenza'], t['licenza'])} | {t.get('modifiche', '')} |" for c, t in esterni]
     if crediti_img:
         col += ["\n## Immagini\n", "| Capitolo | File | Autore | Licenza | Fonte |", "|---|---|---|---|---|"]
-        col += [f"| {t} | {f} | {a} | {l} | {s} |" for t, f, a, l, s in crediti_img]
+        col += [f"| {t} | {f} | {a} | {NOMI_LICENZE.get(l, l)} | {s} |" for t, f, a, l, s in crediti_img]
     if curr:
         col.append(f"\n## Copertura dei traguardi ({curr['riferimento']['norma']})\n")
         col.append("Testo ufficiale delle Indicazioni nazionali.\n")
@@ -1132,8 +1216,8 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
     (out / "fonti-e-licenze.qmd").write_text("\n".join(col) + "\n", encoding="utf-8")
 
     formati_base = {
-        "html": {"theme": "cosmo", "toc": True, "css": ["stile/font.css", "stile/lettura.css", "stile/libro.css"],
-                 "include-after-body": ["stile/lettura.html"]},
+        "html": {"theme": "cosmo", "toc": True, "css": ["stile/font.css", "stile/lettura.css", "stile/libro.css", "stile/leaflet/leaflet.css"],
+                 "include-after-body": ["stile/lettura.html", "stile/mappe.html"]},
         "epub": {},
     }
     formati = {}
@@ -1145,7 +1229,7 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
     libro = {"title": info.get("titolo", "Libro"), "subtitle": info.get("sottotitolo"), "author": info.get("docente"),
              "favicon": "stile/favicon.svg", "sidebar": {"logo": "stile/logo-marchio.svg"},
              "chapters": ["index.qmd", *capitoli_quarto], "appendices": ["fonti-e-licenze.qmd"]}
-    quarto = {"project": {"type": "book", "output-dir": "_libro", "resources": ["stile/font/**"]},
+    quarto = {"project": {"type": "book", "output-dir": "_libro", "resources": ["stile/font/**", "stile/leaflet/**"]},
               "book": {k: v for k, v in libro.items() if v},
               "lang": "it",
               "format": formati}

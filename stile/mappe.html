@@ -1,0 +1,31 @@
+<script>
+/* Carte di OpenStreetMap nei capitoli. Leaflet è ospitato insieme al libro (licenza BSD-2):
+   il suo indirizzo si ricava da quello del foglio di stile, che Quarto ha già reso relativo alla pagina. */
+(function () {
+  const carte = document.querySelectorAll(".el-mappa-carta");
+  if (!carte.length) return;
+  const css = [...document.querySelectorAll('link[rel="stylesheet"]')].find(l => /leaflet\/leaflet\.css/.test(l.href));
+  const base = css ? css.href.replace(/leaflet\.css.*$/, "") : "stile/leaflet/";
+  const s = document.createElement("script");
+  s.src = base + "leaflet.js";
+  s.onload = () => {
+    L.Icon.Default.imagePath = base + "images/";
+    carte.forEach(el => {
+      const c = [+el.dataset.lat, +el.dataset.lon];
+      const m = L.map(el, { scrollWheelZoom: false }).setView(c, +el.dataset.zoom);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+      }).addTo(m);
+      if (el.dataset.marcatore !== "no") L.marker(c).addTo(m);
+    });
+  };
+  document.head.appendChild(s);
+})();
+</script>
+<style>
+.el-mappa { margin: 1.5rem 0; }
+.el-mappa-carta { height: 380px; border: 1px solid #cfd8e1; border-radius: 4px; }
+.el-mappa figcaption { font-size: .92rem; color: #56636e; margin-top: .4rem; }
+.el-mappa .el-crediti { display: block; font-size: .85rem; }
+</style>

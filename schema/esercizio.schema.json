@@ -163,10 +163,7 @@
         "type": "object",
         "required": [
           "file",
-          "alt",
-          "autore",
-          "licenza",
-          "fonte"
+          "alt"
         ],
         "properties": {
           "file": {
@@ -197,9 +194,25 @@
           },
           "fonte": {
             "type": "string"
+          },
+          "commons": {
+            "type": "string",
+            "description": "Indirizzo o nome del file su Wikimedia Commons: autore, licenza e fonte si ricavano da lì"
           }
         },
-        "additionalProperties": false
+        "additionalProperties": false,
+        "if": {
+          "required": [
+            "commons"
+          ]
+        },
+        "else": {
+          "required": [
+            "autore",
+            "licenza",
+            "fonte"
+          ]
+        }
       }
     },
     "tipo": {

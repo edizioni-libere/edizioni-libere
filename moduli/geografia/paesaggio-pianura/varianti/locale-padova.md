@@ -29,13 +29,23 @@ codici:
 prerequisiti:
   - geografia/orientamento-carte
 deriva_da: geografia/paesaggio-pianura/base
+immagini:
+  - file: ../immagini/prato-della-valle.jpg
+    alt: Prato della Valle a Padova visto dall'alto, con l'isola ellittica circondata dal canale e dalle statue e la basilica di Santa Giustina sullo sfondo
+    commons: https://commons.wikimedia.org/wiki/File:Prato_della_Valle_e_Santa_Giustina_Padova_2010.jpg
 ---
 
 ## La nostra pianura
 
 Padova sorge nella **pianura veneta**, una parte della grande Pianura Padana. Intorno alla città scorrono fiumi e canali che ne hanno segnato la storia: il **Bacchiglione** attraversa la città, il **Brenta** scorre poco più a nord, e una rete di canali, come il **Piovego**, collegava Padova ai fiumi e alla laguna di Venezia.
 
+::: {.mappa lat=45.4064 lon=11.8768 zoom=11 titolo="Padova e la pianura intorno"}
+Il centro di Padova; a sud-ovest si vedono i Colli Euganei.
+:::
+
 A sud-ovest, in mezzo alla pianura, si alzano i **Colli Euganei**, di origine vulcanica: un buon esempio di come un paesaggio diverso possa trovarsi proprio accanto alla pianura.
+
+![Prato della Valle e la basilica di Santa Giustina, nel centro di Padova.](../immagini/prato-della-valle.jpg)
 
 ## Tre paesaggi a pochi chilometri
 
