@@ -37,15 +37,44 @@
       });
     }
 
+    // Immagini: quelle già pubblicate si leggono dal repository, quelle appena caricate da getAsset
+    const REPO_RAW = "https://raw.githubusercontent.com/edizioni-libere/edizioni-libere/main/";
+    function indirizzoImmagine(props, src) {
+      if (!src.startsWith("../immagini/")) return src;
+      try {
+        const a = props.getAsset(src);
+        const u = a && (a.url || String(a));
+        if (u && /^(blob:|data:|https?:)/.test(u)) return u;
+      } catch (e) { /* passa al repository */ }
+      const percorso = String(props.entry.get("path") || "");
+      const cartella = percorso.replace(/\/[^/]+\/[^/]+$/, "");  // moduli/<disciplina>/<modulo>
+      return cartella ? REPO_RAW + cartella + "/immagini/" + src.slice("../immagini/".length) : src;
+    }
+
     const Anteprima = createClass({
       render() {
         const e = this.props.entry;
         const titolo = e.getIn(["data", "titolo"]) || "";
-        const corpo = e.getIn(["data", "body"]) || "";
+        let corpo = e.getIn(["data", "body"]) || "";
         const soluzione = e.getIn(["data", "soluzione"]);
+        const fontiDati = e.getIn(["data", "fonti"]);
+        const fonti = fontiDati && fontiDati.toJS ? fontiDati.toJS() : [];
+        // note come su Wikipedia: [^id] -> numero, elenco delle fonti in fondo
+        const ordine = [];
+        corpo = corpo.replace(/\[\^([a-z0-9-]+)\](?!:)/g, (_, id) => {
+          if (!ordine.includes(id)) ordine.push(id);
+          return `<sup class="el-nota">[${ordine.indexOf(id) + 1}]</sup>`;
+        });
+        corpo = corpo.replace(/\]\((\.\.\/immagini\/[^)\s]+)\)/g, (_, src) => `](${indirizzoImmagine(this.props, src)})`);
+        const note = ordine.map(id => {
+          const f = fonti.find(x => x.id === id);
+          return h("li", { key: id }, f ? [f.autore ? f.autore + ", " : "", h("em", { key: "t" }, f.titolo || id), f.sito ? ", " + f.sito : ""]
+                                        : h("span", { className: "el-errore" }, `Fonte «${id}» non trovata nella scheda Fonti`));
+        });
         return h("article", { className: "el-anteprima" },
           h("h1", {}, titolo),
           h("div", { dangerouslySetInnerHTML: { __html: rendi(corpo) } }),
+          note.length ? h("section", { className: "el-note" }, h("h2", {}, "Note"), h("ol", {}, note)) : null,
           soluzione ? h("aside", { className: "el-soluzione" },
             h("strong", {}, "Soluzione"),
             h("div", { dangerouslySetInnerHTML: { __html: rendi(soluzione) } })) : null);

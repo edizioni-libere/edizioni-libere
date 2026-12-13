@@ -9,3 +9,8 @@ td, th { border-bottom: 1px solid #d9d3c2; padding: .3rem .6rem; text-align: lef
 .el-mappa-anteprima { border: 1px dashed #1f5f73; padding: 1rem; margin: 1rem 0; background: #f2f5f8; border-radius: 4px; }
 .el-riquadro { border-left: 4px solid #4f7a3a; padding: .5rem 1rem; background: #f2f5f8; margin: 1rem 0; }
 figure img { max-width: 100%; }
+.el-nota { font-size: .75em; color: #1f5f73; }
+.el-note { border-top: 1px solid #cfd8e1; margin-top: 2rem; font-size: .92rem; }
+.el-note h2 { font-size: 1.1rem; }
+.el-errore { color: #c8361f; }
+.el-anteprima img { max-width: 100%; height: auto; }

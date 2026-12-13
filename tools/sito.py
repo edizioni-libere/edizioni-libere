@@ -9,6 +9,7 @@ elenco dei libri, compositore, area docenti. I libri composti sono presi da buil
 from __future__ import annotations
 
 import html
+import json
 import re
 import shutil
 from pathlib import Path
@@ -26,7 +27,7 @@ COLORI = {
     "italiano": "#2f3e8f", "latino": "#6b3f7a", "greco": "#24655f", "filosofia": "#3c4650",
 }
 
-MENU = [("", "Inizio"), ("libri/", "Libri"), ("componi/", "Componi"), ("indicazioni/", "Indicazioni"), ("guida/", "Guida"), ("manifesto/", "Manifesto"), ("admin/", "Area docenti")]
+MENU = [("", "Inizio"), ("catalogo/", "Catalogo"), ("componi/", "Componi"), ("indicazioni/", "Indicazioni"), ("guida/", "Guida"), ("manifesto/", "Manifesto"), ("admin/", "Area docenti")]
 
 e = html.escape
 
@@ -85,7 +86,7 @@ def leggi_libri(indice: dict) -> list[dict]:
         formati = [(n, f"scarica/{p}") for n, p in [("PDF", "libro.pdf"), ("PDF alta leggibilità", "libro-alta-leggibilita.pdf"),
                                                     ("EPUB", "libro.epub"), ("Eserciziario", "eserciziario.pdf")]
                    if (scarica / p).exists()]
-        libri.append({"id": m["id"], "libro": m["libro"], "disciplina": m["disciplina"],
+        libri.append({"id": m["id"], "libro": m["libro"], "disciplina": m["disciplina"], "manifest": m,
                       "nome_disciplina": nomi.get(m["disciplina"], m["disciplina"]),
                       "capitoli": capitoli, "formati": formati, "cartella": cartella})
     return libri
@@ -216,7 +217,126 @@ def elenco_libri(libri: list[dict]) -> str:
 <table class="libri"><thead><tr><th>Libro</th><th>Classe</th><th>Scuola e docente</th><th>Scarica</th></tr></thead>
 <tbody>{"".join(righe)}</tbody></table>
 </div></div>"""
-    return pagina("I libri delle classi — Edizioni Libere", "Elenco dei libri composti con Edizioni Libere.", corpo, "libri/", "../")
+    return pagina("I libri delle classi — Edizioni Libere", "Elenco dei libri composti con Edizioni Libere.", corpo, "catalogo/", "../")
+
+
+PROFILI = {"base": "Base", "semplificato": "Semplificata", "approfondimento": "Approfondimento", "locale": "Locale",
+           "clil": "CLIL", "laboratorio": "Laboratorio"}
+
+
+def capitoli_nei_libri(libri: list[dict]) -> dict[str, list[tuple[dict, str, str]]]:
+    """modulo -> [(libro, variante, indirizzo del capitolo)] per ogni libro che lo contiene."""
+    out: dict[str, list] = {}
+    for b in libri:
+        cap = b["cartella"] / "capitoli"
+        for voce in (v for parte in b["manifest"].get("parti", []) for v in parte.get("moduli", [])):
+            mid = voce.get("modulo")
+            if not mid:
+                continue
+            nome = mid.replace("/", "-")
+            trovati = sorted(cap.glob(f"*-{nome}.html")) if cap.exists() else []
+            if trovati:
+                out.setdefault(mid, []).append((b, voce.get("variante", ""), f"../libri/{b['id']}/capitoli/{trovati[0].name}"))
+    return out
+
+
+def pagina_catalogo(libri: list[dict], indice: dict) -> str:
+    cat = json.loads((ROOT / "compositore" / "catalogo.json").read_text(encoding="utf-8"))
+    nomi_disc = {d["id"]: d["nome"] for d in indice["discipline"]}
+    ordini = indice["ordini"]
+    dove = capitoli_nei_libri(libri)
+    # disciplina -> ordine -> classe -> {"libri": [...], "moduli": [...]}
+    albero: dict = {}
+    for b in libri:
+        m = b["manifest"]
+        albero.setdefault(m["disciplina"], {}).setdefault(m["ordine"], {}).setdefault(m["classe"], {"libri": [], "moduli": []})["libri"].append(b)
+    for mod in cat["moduli"]:
+        posti = set()
+        for v in mod["varianti"]:
+            for c in v.get("classe", []):
+                posti.add((v["ordine"], c))
+        for o, c in posti:
+            albero.setdefault(mod["disciplina"], {}).setdefault(o, {}).setdefault(c, {"libri": [], "moduli": []})["moduli"].append(mod)
+
+    def scheda_modulo(mod: dict, o: str, c: int) -> str:
+        vv = [v for v in mod["varianti"] if v["ordine"] == o and c in v.get("classe", [])]
+        versioni = "".join(f'<li>{e(PROFILI.get(v["profilo"], v["profilo"]))}{" · " + e(v["luogo"]) if v.get("luogo") else ""}'
+                           f'<small>{e(str(v.get("durata_ore", "")))} ore</small></li>' for v in vv)
+        nomi_v = {v["variante"] for v in vv}
+        letto = [x for x in dove.get(mod["id"], []) if x[1] in nomi_v]
+        link = "".join(f'<a href="{e(u)}">Leggilo in «{e(b["libro"]["titolo"])}»</a>' for b, _, u in letto[:2])
+        extra = []
+        if mod.get("esercizi"):
+            n = len(mod["esercizi"]); extra.append(f'{n} esercizi' if n > 1 else '1 esercizio')
+        if mod.get("approfondimenti"):
+            n = len(mod["approfondimenti"]); extra.append(f'{n} approfondimenti' if n > 1 else '1 approfondimento')
+        if mod.get("testi"):
+            n = len(mod["testi"]); extra.append(f'{n} testi d\'autore' if n > 1 else "1 testo d'autore")
+        return (f'<li class="argomento"><h4>{e(mod["titolo"])}</h4><p>{e(mod.get("descrizione", ""))}</p>'
+                f'<ul class="versioni" aria-label="Versioni">{versioni}</ul>'
+                f'<p class="dettagli">{e(", ".join(extra))}</p><p class="azioni">{link}'
+                f'<a href="../componi/">Usalo nel compositore</a></p></li>')
+
+    def scheda_libro(b: dict) -> str:
+        L = b["libro"]
+        return (f'<li class="libro-scheda" style="--colore:{COLORI.get(b["disciplina"], "#1f5f73")}">'
+                f'<a href="../libri/{e(b["id"])}/"><span class="tit">{e(L["titolo"])}</span>'
+                f'<small>{e(L.get("classe", ""))} · {e(L.get("scuola", ""))} · {b["capitoli"]} capitoli</small></a></li>')
+
+    sezioni = []
+    for did in [d["id"] for d in indice["discipline"] if d["id"] in albero]:
+        blocchi = []
+        for o in [x for x in ordini if x["id"] in albero[did]]:
+            for c in sorted(albero[did][o["id"]]):
+                g = albero[did][o["id"]][c]
+                libri_html = f'<h4 class="sotto">Libri composti</h4><ul class="libri-schede">{"".join(scheda_libro(b) for b in g["libri"])}</ul>' if g["libri"] else ""
+                mods = sorted(g["moduli"], key=lambda m: m.get("ordine_suggerito", 99))
+                mod_html = (f'<h4 class="sotto">Argomenti ({len(mods)})</h4><ul class="argomenti">{"".join(scheda_modulo(m, o["id"], c) for m in mods)}</ul>'
+                            if mods else "")
+                blocchi.append(f'<section class="fascia" data-ordine="{o["id"]}" data-classe="{c}">'
+                               f'<h3>{e(o["nome"])}, classe {c}ª</h3>{libri_html}{mod_html}</section>')
+        sezioni.append(f'<section class="disciplina" data-disciplina="{did}" aria-labelledby="d-{did}">'
+                       f'<h2 id="d-{did}"><span class="disc" style="--colore:{COLORI.get(did, "#1f5f73")}" aria-hidden="true"></span>{e(nomi_disc.get(did, did))}</h2>'
+                       + "".join(blocchi) + "</section>")
+    vuote = [d["nome"] for d in indice["discipline"] if d["id"] not in albero]
+    opz_disc = "".join(f'<option value="{did}">{e(nomi_disc[did])}</option>' for did in nomi_disc if did in albero)
+    opz_ord = "".join(f'<option value="{o["id"]}">{e(o["nome"])}</option>' for o in ordini)
+    corpo = f"""<div class="pagina catalogo"><div class="wrap" style="display:block">
+<h1>Catalogo</h1>
+<p class="articolo" style="margin:-12px 0 0">Tutti i libri composti e tutti gli argomenti disponibili, per disciplina, ordine di scuola e classe. Ogni argomento esiste in una o più versioni: con il <a href="../componi/">compositore</a> le scegli e ne fai il libro della tua classe.</p>
+<form class="filtri" aria-label="Filtra il catalogo">
+<label>Disciplina<select id="f-d"><option value="">Tutte</option>{opz_disc}</select></label>
+<label>Ordine di scuola<select id="f-o"><option value="">Tutti</option>{opz_ord}</select></label>
+<label>Classe<select id="f-c"><option value="">Tutte</option>{"".join(f'<option>{i}</option>' for i in range(1, 6))}</select></label>
+</form>
+<p class="nessuno" hidden>Nessun argomento per questa scelta, per ora. <a href="../guida/">Scrivilo con noi</a>.</p>
+{"".join(sezioni)}
+<p class="nota">In preparazione: {e(", ".join(vuote))}. Vedi anche l'<a href="../libri/">elenco dei libri</a> e il <a href="../libri/piano-geografia-medie/">piano del libro di geografia per le medie</a>.</p>
+</div></div>
+<script>
+(function () {{
+  const f = id => document.getElementById(id);
+  function filtra() {{
+    const d = f("f-d").value, o = f("f-o").value, c = f("f-c").value;
+    let visibili = 0;
+    document.querySelectorAll(".disciplina").forEach(s => {{
+      let n = 0;
+      s.querySelectorAll(".fascia").forEach(x => {{
+        const ok = (!o || x.dataset.ordine === o) && (!c || x.dataset.classe === c);
+        x.hidden = !ok; if (ok) n++;
+      }});
+      s.hidden = (d && s.dataset.disciplina !== d) || n === 0;
+      if (!s.hidden) visibili++;
+    }});
+    document.querySelector(".nessuno").hidden = visibili > 0;
+    const q = new URLSearchParams({{d, o, c}}); history.replaceState(null, "", "?" + q.toString().replace(/[^&]+=(&|$)/g, ""));
+  }}
+  const q = new URLSearchParams(location.search);
+  ["d", "o", "c"].forEach(k => {{ if (q.get(k)) f("f-" + k).value = q.get(k); f("f-" + k).addEventListener("change", filtra); }});
+  filtra();
+}})();
+</script>"""
+    return pagina("Catalogo — Edizioni Libere", "Libri e argomenti di Edizioni Libere per disciplina, ordine di scuola e classe.", corpo, "catalogo/", "../")
 
 
 ORDINI_NOMI = {"primaria": "Scuola primaria", "secondaria-1": "Scuola secondaria di primo grado"}
@@ -314,7 +434,7 @@ def main() -> None:
         raise SystemExit("nessun libro composto in build/: lancia prima tools/componi.py libro")
     if SITO.exists():
         shutil.rmtree(SITO)
-    for sotto in ["libri", "manifesto", "componi", "admin", "indicazioni", "guida"]:
+    for sotto in ["libri", "manifesto", "componi", "admin", "indicazioni", "guida", "catalogo"]:
         (SITO / sotto).mkdir(parents=True)
     shutil.copytree(ROOT / "stile", SITO / "stile", ignore=shutil.ignore_patterns("*.ttf", "*.otf", "lettura.*", "slide.css"))
     (SITO / "index.html").write_text(home(libri, indice, md), encoding="utf-8")
@@ -322,12 +442,13 @@ def main() -> None:
     (SITO / "libri" / "piano-geografia-medie").mkdir(parents=True, exist_ok=True)
     piano = (ROOT / "docs" / "libro-geografia-medie.md").read_text(encoding="utf-8")
     (SITO / "libri" / "piano-geografia-medie" / "index.html").write_text(
-        pagina_md(piano, "Piano del libro di geografia per le medie — Edizioni Libere", "Indice dei tre anni del libro di geografia.", "libri/").replace('href="../', 'href="../../').replace('src="../', 'src="../../'),
+        pagina_md(piano, "Piano del libro di geografia per le medie — Edizioni Libere", "Indice dei tre anni del libro di geografia.", "catalogo/").replace('href="../', 'href="../../').replace('src="../', 'src="../../'),
         encoding="utf-8")
     guida = (ROOT / "docs" / "guida-docenti.md").read_text(encoding="utf-8")
     (SITO / "guida" / "index.html").write_text(pagina_md(guida, "Guida per i docenti — Edizioni Libere",
                                                          "Come scrivere e pubblicare su Edizioni Libere senza conoscere Git.", "guida/"), encoding="utf-8")
     (SITO / "libri" / "index.html").write_text(elenco_libri(libri), encoding="utf-8")
+    (SITO / "catalogo" / "index.html").write_text(pagina_catalogo(libri, indice), encoding="utf-8")
     for did, html_ in pagine_indicazioni(indice).items():
         dest = SITO / "indicazioni" / did / "index.html" if did else SITO / "indicazioni" / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
