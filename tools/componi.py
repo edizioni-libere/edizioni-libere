@@ -561,6 +561,49 @@ def opzioni_codici(mappe: dict, disciplina: str) -> list[dict]:
     return out
 
 
+def collezioni_narrativa() -> list[dict]:
+    """Area docenti: le opere di narrativa e, per ognuna, le stesure dei capitoli."""
+    import narrativa as N
+    out = [{
+        "name": "opere", "label": "Opere di narrativa", "label_singular": "opera",
+        "folder": "narrativa", "path": "{{slug}}/opera", "extension": "yaml", "format": "yaml", "create": True,
+        "slug": "{{titolo}}", "identifier_field": "titolo", "summary": "{{titolo}} — {{stato}}",
+        "fields": [
+            {"label": "Titolo", "name": "titolo", "widget": "string"},
+            {"label": "Sottotitolo", "name": "sottotitolo", "widget": "string", "required": False},
+            {"label": "Genere", "name": "genere", "widget": "select", "default": "Romanzo",
+             "options": ["Romanzo", "Racconti", "Romanzo per ragazzi", "Fiaba", "Teatro", "Poesia"]},
+            {"label": "Di che cosa parla", "name": "descrizione", "widget": "text"},
+            {"label": "Curatori", "name": "curatori", "widget": "list", "hint": "Chi sceglie le stesure dell'edizione principale."},
+            {"label": "Stato", "name": "stato", "widget": "select", "default": "in-scrittura",
+             "options": opzioni(list(N.STATI.items()))},
+            {"label": "Lingua", "name": "lingua", "widget": "hidden", "default": "it"},
+        ],
+    }]
+    for oid, o in N.carica_opere().items():
+        out.append({
+            "name": f"narrativa-{oid}", "label": f"Narrativa · {o['titolo']}", "label_singular": "stesura di un capitolo",
+            "folder": f"narrativa/{oid}/capitoli", "extension": "md", "format": "frontmatter", "create": True,
+            "slug": "{{capitolo}}--{{versione}}", "media_folder": "../immagini", "public_folder": "../immagini",
+            "summary": "{{capitolo}}. {{titolo}} — stesura {{versione}}", "sortable_fields": ["capitolo", "versione"],
+            "view_groups": [{"label": "Capitolo", "field": "capitolo"}],
+            "fields": [
+                {"label": "Numero del capitolo", "name": "capitolo", "widget": "string",
+                 "pattern": ["^[0-9]{2}$", "Due cifre: 01, 02, …"], "hint": "Per una nuova stesura di un capitolo esistente usa lo stesso numero."},
+                {"label": "Nome della stesura", "name": "versione", "widget": "string",
+                 "pattern": ["^[a-z0-9-]+$", "Solo minuscole, numeri e trattini (es. il tuo nome)"],
+                 "hint": "Distingue la tua stesura dalle altre dello stesso capitolo: di solito il tuo nome."},
+                {"label": "Titolo del capitolo", "name": "titolo", "widget": "string"},
+                {"label": "Autori", "name": "autori", "widget": "list"},
+                {"label": "Testo", "name": "body", "widget": "markdown"},
+                {"label": "Stesura dell'edizione principale", "name": "principale", "widget": "boolean", "default": False,
+                 "required": False, "hint": "Lo decidono i curatori."},
+                {"label": "Licenza", "name": "licenza", "widget": "hidden", "default": "CC-BY-SA-4.0"},
+            ],
+        })
+    return out
+
+
 def genera_cms(catalogo: dict, mappe: dict, codici: dict) -> Path:
     base = yaml.safe_load((ROOT / "admin" / "config.base.yml").read_text(encoding="utf-8"))
     ordini = opzioni((o["id"], o["nome"]) for o in INDICE["ordini"])
@@ -680,6 +723,9 @@ def genera_cms(catalogo: dict, mappe: dict, codici: dict) -> Path:
         "fields": [
             {"label": "Identificativo (scuola-anno-classe-disciplina)", "name": "id", "widget": "string",
              "pattern": ["^[a-z0-9-]+$", "Solo minuscole, numeri e trattini"]},
+            {"label": "Versione del catalogo", "name": "versione_catalogo", "widget": "string", "required": False,
+             "hint": "La scrive il compositore: il libro resta fermo ai testi di quel giorno. Cancellala per usare sempre i testi più recenti."},
+            {"label": "Assegna un DOI (Zenodo)", "name": "doi", "widget": "boolean", "default": True, "required": False},
             {"label": "Dati del libro", "name": "libro", "widget": "object", "fields": [
                 {"label": "Titolo", "name": "titolo", "widget": "string"},
                 {"label": "Sottotitolo", "name": "sottotitolo", "widget": "string", "required": False},
@@ -714,10 +760,11 @@ def genera_cms(catalogo: dict, mappe: dict, codici: dict) -> Path:
             ]},
         ],
     })
+    collezioni += collezioni_narrativa()
     config = {**base, "collections": collezioni}
     (ROOT / "admin" / "collezioni.js").write_text(
         "// GENERATO da tools/componi.py cms\nwindow.EL_COLLEZIONI = "
-        + json.dumps([c["name"] for c in collezioni if c["name"] != "libri"]) + ";\n", encoding="utf-8")
+        + json.dumps([c["name"] for c in collezioni if c["name"] not in ("libri", "opere")]) + ";\n", encoding="utf-8")
     dest = ROOT / "admin" / "config.yml"
     intestazione = "# GENERATO da tools/componi.py cms — non modificare a mano: modifica admin/config.base.yml\n"
     dest.write_text(intestazione + yaml.safe_dump(config, allow_unicode=True, sort_keys=False, width=200), encoding="utf-8")
@@ -1310,6 +1357,10 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
     if info.get("presentazione"):
         idx.append("\n" + info["presentazione"].strip() + "\n")
     url_libro = f"https://edizionilibere.eu/libri/{nome}/"
+    f_doi = ROOT / "build" / "zenodo" / f"{nome}.json"
+    doi = json.loads(f_doi.read_text()).get("doi") if f_doi.exists() else None
+    if doi:
+        idx.append(f"\n**DOI:** [{doi}](https://doi.org/{doi}) — per citare questa edizione.\n")
     try:
         import qrcode
         import qrcode.image.svg
@@ -1330,8 +1381,14 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
     (out / "index.qmd").write_text("\n".join(idx) + "\n", encoding="utf-8")
 
     colore = connettori.colore_libro(nome, info.get("colore"))
-    (out / "info.json").write_text(json.dumps({"colore": colore, "composto": m_prima, "aggiornato": ultima_libro,
-                                               "versione_catalogo": man.get("versione_catalogo"), "url": url_libro}), encoding="utf-8")
+    autori_libro = []
+    for _, _, a, _, _ in provenienze:
+        autori_libro += [x.strip() for x in a.split(",") if x.strip() and x.strip() not in autori_libro]
+    (out / "info.json").write_text(json.dumps({
+        "id": nome, "tipo": "scolastico", "titolo": info.get("titolo", nome), "sottotitolo": info.get("sottotitolo"),
+        "descrizione": (info.get("presentazione") or "").strip(), "autori": autori_libro, "docente": info.get("docente"),
+        "colore": colore, "composto": m_prima, "aggiornato": ultima_libro, "doi": doi,
+        "versione_catalogo": man.get("versione_catalogo"), "url": url_libro}, ensure_ascii=False), encoding="utf-8")
     (out / "stile" / "colore.html").write_text(f"<style>:root {{ --el-colore: {colore}; }}</style>\n", encoding="utf-8")
     traguardi = {k: v for k, v in (curr or {}).get("codici", {}).items() if v["tipo"] == "traguardo"}
     col = ["# Fonti e licenze {.unnumbered}\n",

@@ -1,6 +1,7 @@
 # Stessi argomenti di prima-padova.yaml, versioni ad alta leggibilità.
 # Utile come materiale parallelo per studenti con BES/DSA nella stessa classe.
 id: esempio-padova-2026-27-1b-geografia-facilitata
+doi: false   # esempio: nessun DOI
 libro:
   titolo: Geografia 1 — Il mondo vicino (versione facilitata)
   classe: 1ª B

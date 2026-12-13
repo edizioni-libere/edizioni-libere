@@ -1,6 +1,7 @@
 # Libro per una terza con CLIL e laboratorio dati.
 # Mostra anche una variante scritta dal docente (voce "file"), fuori dal catalogo.
 id: esempio-padova-2026-27-3a-geografia
+doi: false   # esempio: nessun DOI
 libro:
   titolo: Geografia 3 — Dati, carte e clima
   classe: 3ª A

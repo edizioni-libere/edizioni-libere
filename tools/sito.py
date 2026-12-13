@@ -30,7 +30,7 @@ COLORI = {
     "italiano": "#2f3e8f", "latino": "#6b3f7a", "greco": "#24655f", "filosofia": "#3c4650",
 }
 
-MENU = [("", "Inizio"), ("catalogo/", "Catalogo"), ("componi/", "Componi"), ("indicazioni/", "Indicazioni"), ("guida/", "Guida"), ("manifesto/", "Manifesto"), ("admin/", "Area docenti")]
+MENU = [("", "Inizio"), ("catalogo/", "Catalogo"), ("componi/", "Componi"), ("narrativa/", "Narrativa"), ("indicazioni/", "Indicazioni"), ("guida/", "Guida"), ("manifesto/", "Manifesto"), ("admin/", "Area docenti")]
 
 e = html.escape
 
@@ -223,7 +223,8 @@ def elenco_libri(libri: list[dict]) -> str:
             f'<tr><td><a class="t" href="{e(b["id"])}/">{e(L["titolo"])}</a>'
             f'<small><span class="disc" style="--colore:{b["colore"]}" aria-hidden="true"></span>'
             f'{e(b["nome_disciplina"])}, {b["capitoli"]} capitoli'
-            f'{", aggiornato il " + data_it(b["info"].get("aggiornato")) if b["info"].get("aggiornato") else ""}</small></td>'
+            f'{", aggiornato il " + data_it(b["info"].get("aggiornato")) if b["info"].get("aggiornato") else ""}'
+            f'{f" · DOI <a href=\"https://doi.org/{e(b["info"]["doi"])}\">{e(b["info"]["doi"])}</a>" if b["info"].get("doi") else ""}</small></td>'
             f'<td>{e(L.get("classe", ""))}<small>{e(L.get("anno_scolastico", ""))}</small></td>'
             f'<td>{e(L.get("scuola", ""))}<small>{e(L.get("docente", ""))}</small></td>'
             f'<td class="formati">{formati}</td></tr>')
@@ -490,6 +491,92 @@ def pagine_versioni(indice: dict) -> None:
                        corpo, "catalogo/", "../../../../"), encoding="utf-8")
 
 
+def pagine_narrativa() -> None:
+    """/narrativa/: le opere a più mani. Per ogni opera: l'edizione principale, le altre edizioni e la pagina delle stesure."""
+    import narrativa as N
+    opere = N.carica_opere()
+    radice = SITO / "narrativa"
+    radice.mkdir(parents=True, exist_ok=True)
+    repo = "https://github.com/edizioni-libere/edizioni-libere"
+    schede = []
+    for oid, o in opere.items():
+        eds = N.edizioni(o)
+        info = {}
+        for ed in eds:
+            cart = ROOT / "build" / N.nome_build(oid, ed["id"])
+            if (cart / "_libro").is_dir():
+                dest = radice / oid if ed["id"] == "principale" else radice / oid / ed["id"]
+                shutil.copytree(cart / "_libro", dest, dirs_exist_ok=True)
+                if ed["id"] == "principale" and (cart / "info.json").exists():
+                    info = json.loads((cart / "info.json").read_text())
+        colore = info.get("colore") or connettori.colore_libro(f"narrativa-{oid}", o.get("colore"))
+        n_stesure = sum(len(v) for v in o["_capitoli"].values())
+        schede.append(f'<li class="libro-scheda" style="--colore:{colore}"><a href="{e(oid)}/"><span class="tit">{e(o["titolo"])}</span>'
+                      f'<small>{e(o.get("genere", "Narrativa"))} · {len(o["_capitoli"])} capitoli, {n_stesure} stesure · '
+                      f'{e(N.STATI.get(o["stato"], o["stato"]))}{" · aggiornato il " + data_it(info.get("aggiornato")) if info.get("aggiornato") else ""}</small></a></li>')
+        # pagina delle stesure
+        righe = []
+        for num in sorted(o["_capitoli"]):
+            st = []
+            for vid, m in sorted(o["_capitoli"][num].items()):
+                prev = ROOT / "build" / "anteprime-narrativa" / oid / m["_file"].stem
+                if not (prev / "corpo.html").exists():
+                    continue
+                pi = json.loads((prev / "info.json").read_text())
+                dest = radice / oid / "stesure" / m["_file"].stem
+                dest.mkdir(parents=True, exist_ok=True)
+                corpo = f"""<div class="pagina versione-pag"><div class="wrap versione">
+<aside class="versione-lato" aria-label="La stesura">
+  <p class="disc-nome"><a href="../">{e(o["titolo"])}</a></p>
+  <h1>{int(num)}. {e(m["titolo"])}</h1>
+  <dl><dt>Stesura</dt><dd>{e(vid)}{" (principale)" if m.get("principale") else ""}</dd>
+  <dt>Autori</dt><dd>{e(", ".join(m["autori"]))}</dd>
+  <dt>Date</dt><dd>Scritta il {e(data_it(pi["scritto"]))}{", aggiornata il " + e(data_it(pi["aggiornato"])) if pi["aggiornato"] != pi["scritto"] else ""}</dd></dl>
+  <p class="piccolo"><a href="{repo}/commits/main/{e(pi["file"])}">Storia delle modifiche</a> · <a href="{repo}/blob/main/{e(pi["file"])}">Sorgente</a></p>
+</aside>
+<article class="versione-testo articolo">{(prev / "corpo.html").read_text(encoding="utf-8")}
+<p class="piccolo">Testo con licenza CC BY-SA 4.0.</p></article></div></div>"""
+                (dest / "index.html").write_text(pagina(f'{m["titolo"]} ({vid}) — {o["titolo"]}', o["descrizione"], corpo, "narrativa/", "../../../../"), encoding="utf-8")
+                st.append(f'<li><a href="{e(m["_file"].stem)}/">{e(vid)}{" ★" if m.get("principale") else ""}</a>'
+                          f'<small>{e(", ".join(m["autori"]))} · agg. {e(data_it(pi["aggiornato"]))}</small></li>')
+            titoli = {m["titolo"] for m in o["_capitoli"][num].values()}
+            righe.append(f'<li class="argomento" id="c{e(num)}"><h4>{int(num)}. {e(" / ".join(sorted(titoli)))}</h4>'
+                         f'<ul class="versioni" aria-label="Stesure">{"".join(st)}</ul></li>')
+        link_eds = "".join(f'<li><a href="../{"" if ed["id"] == "principale" else e(ed["id"]) + "/"}">{e(ed.get("titolo", ed["id"]))}</a></li>' for ed in eds)
+        corpo = f"""<div class="pagina"><div class="wrap" style="display:block">
+<h1>{e(o["titolo"])}: le stesure</h1>
+<div class="articolo" style="margin-top:-12px">
+<p>{e(o["descrizione"])}</p>
+<p>Ogni capitolo può avere più stesure, scritte da autori diversi. L'edizione principale usa quella segnata con ★; un'edizione può sceglierne altre. A cura di {e(", ".join(o["curatori"]))}.</p>
+<p><a class="bottone" href="../../../admin/#/collections/narrativa-{e(oid)}">Scrivi una stesura</a></p>
+<h2>Edizioni</h2><ul>{link_eds}</ul>
+<h2>Capitoli</h2>
+</div>
+<ul class="argomenti">{"".join(righe)}</ul>
+</div></div>"""
+        (radice / oid / "stesure").mkdir(parents=True, exist_ok=True)
+        (radice / oid / "stesure" / "index.html").write_text(pagina(f'{o["titolo"]}: le stesure — Edizioni Libere', o["descrizione"], corpo, "narrativa/", "../../../"), encoding="utf-8")
+
+    elenco = f'<ul class="libri-schede">{"".join(schede)}</ul>' if schede else (
+        '<p class="articolo"><strong>Non c\'è ancora nessuna opera.</strong> Proponi la tua: bastano un titolo, '
+        'un\'idea e il primo capitolo.</p>')
+    corpo = f"""<div class="pagina"><div class="wrap" style="display:block">
+<h1>Narrativa a più mani</h1>
+<div class="articolo" style="margin-top:-12px">
+<p>Romanzi e racconti scritti insieme da più autori, con lo stesso sistema dei libri di scuola. Ogni capitolo può avere più stesure; i curatori scelgono quella dell'edizione principale, ma tutte restano leggibili. Ogni edizione si legge online, si scarica in PDF ed EPUB e ha un indirizzo fisso.</p>
+<p>Tutti i testi sono in CC BY-SA 4.0: si possono leggere in classe, stampare e adattare citando gli autori.</p>
+</div>
+{elenco}
+<div class="articolo"><h2>Come proporre un'opera o un capitolo</h2>
+<ol><li>Entra nell'<a href="../admin/">area docenti</a> con un account GitHub.</li>
+<li>Per un'opera nuova scegli <b>Opere di narrativa</b> e compila titolo, descrizione e curatori.</li>
+<li>Per un capitolo scegli l'opera e scrivi una stesura: numero del capitolo, un nome per la stesura (di solito il tuo), titolo e testo.</li>
+<li>La proposta arriva ai curatori dell'opera, che la accettano o chiedono modifiche.</li></ol></div>
+</div></div>"""
+    (radice / "index.html").write_text(pagina("Narrativa a più mani — Edizioni Libere",
+                                              "Romanzi e racconti scritti a più mani, con licenza libera.", corpo, "narrativa/", "../"), encoding="utf-8")
+
+
 def main() -> None:
     indice = yaml.safe_load((ROOT / "curricoli" / "indice.yaml").read_text(encoding="utf-8"))
     md = (ROOT / "MANIFESTO.md").read_text(encoding="utf-8")
@@ -514,6 +601,7 @@ def main() -> None:
     (SITO / "libri" / "index.html").write_text(elenco_libri(libri), encoding="utf-8")
     (SITO / "catalogo" / "index.html").write_text(pagina_catalogo(libri, indice), encoding="utf-8")
     pagine_versioni(indice)
+    pagine_narrativa()
     for did, html_ in pagine_indicazioni(indice).items():
         dest = SITO / "indicazioni" / did / "index.html" if did else SITO / "indicazioni" / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)

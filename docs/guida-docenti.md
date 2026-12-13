@@ -67,6 +67,12 @@ I testi di manuali, giornali e siti protetti non si copiano, nemmeno a pezzi: si
 
 **Date.** Ogni capitolo riporta quando è stato scritto e quando è stato aggiornato l'ultima volta; la prima pagina del libro riporta quando è stato composto. Le date vengono dalla storia delle modifiche su GitHub, quindi non vanno scritte a mano.
 
+**DOI.** Ogni libro pubblicato riceve un DOI da Zenodo, l'archivio aperto del CERN finanziato dall'Unione europea: un identificativo permanente per citarlo, con PDF ed EPUB conservati a lungo termine. Se il libro cambia, Zenodo ne registra una nuova versione con un DOI suo. Se non vuoi il DOI, togli la spunta «Assegna un DOI» nel libro.
+
+## Scrivere narrativa a più mani
+
+La sezione [Narrativa](https://edizionilibere.eu/narrativa/) usa lo stesso sistema per romanzi e racconti scritti da più autori, anche con la classe. Nell'area docenti, **Opere di narrativa** apre un'opera nuova; ogni opera ha poi una sua raccolta in cui scrivere le stesure dei capitoli. Più persone possono scrivere lo stesso capitolo: tutte le stesure restano leggibili e i curatori scelgono quella dell'edizione principale.
+
 ## Se qualcosa non funziona
 
 - **La pagina resta bianca o chiede di nuovo l'accesso**: esci, ricarica la pagina e accedi di nuovo.

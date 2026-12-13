@@ -855,6 +855,16 @@ collections:
     pattern:
     - ^[a-z0-9-]+$
     - Solo minuscole, numeri e trattini
+  - label: Versione del catalogo
+    name: versione_catalogo
+    widget: string
+    required: false
+    hint: 'La scrive il compositore: il libro resta fermo ai testi di quel giorno. Cancellala per usare sempre i testi più recenti.'
+  - label: Assegna un DOI (Zenodo)
+    name: doi
+    widget: boolean
+    default: true
+    required: false
   - label: Dati del libro
     name: libro
     widget: object
@@ -1007,3 +1017,55 @@ collections:
         name: nota_docente
         widget: text
         required: false
+- name: opere
+  label: Opere di narrativa
+  label_singular: opera
+  folder: narrativa
+  path: '{{slug}}/opera'
+  extension: yaml
+  format: yaml
+  create: true
+  slug: '{{titolo}}'
+  identifier_field: titolo
+  summary: '{{titolo}} — {{stato}}'
+  fields:
+  - label: Titolo
+    name: titolo
+    widget: string
+  - label: Sottotitolo
+    name: sottotitolo
+    widget: string
+    required: false
+  - label: Genere
+    name: genere
+    widget: select
+    default: Romanzo
+    options:
+    - Romanzo
+    - Racconti
+    - Romanzo per ragazzi
+    - Fiaba
+    - Teatro
+    - Poesia
+  - label: Di che cosa parla
+    name: descrizione
+    widget: text
+  - label: Curatori
+    name: curatori
+    widget: list
+    hint: Chi sceglie le stesure dell'edizione principale.
+  - label: Stato
+    name: stato
+    widget: select
+    default: in-scrittura
+    options:
+    - label: In scrittura
+      value: in-scrittura
+    - label: Completa
+      value: completa
+    - label: Sospesa
+      value: sospesa
+  - label: Lingua
+    name: lingua
+    widget: hidden
+    default: it

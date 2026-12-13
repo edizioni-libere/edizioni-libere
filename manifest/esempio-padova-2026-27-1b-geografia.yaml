@@ -1,6 +1,7 @@
 # Manifest: la "ricetta" del libro di una classe.
 # Il docente sceglie moduli, varianti e ordine; non modifica i testi del catalogo.
 id: esempio-padova-2026-27-1b-geografia
+doi: false   # esempio: nessun DOI
 libro:
   titolo: Geografia 1 — Il mondo vicino
   sottotitolo: Classe 1ª B

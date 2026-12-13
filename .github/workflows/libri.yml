@@ -23,7 +23,9 @@ jobs:
       - run: pip install pyyaml jsonschema cairosvg markdown pillow qrcode
 
       - name: Valida curricoli, moduli, immagini e libri
-        run: python tools/componi.py valida
+        run: |
+          python tools/componi.py valida
+          python tools/narrativa.py valida
 
       - name: Controlla che la configurazione del CMS sia aggiornata
         run: |
@@ -32,8 +34,27 @@ jobs:
 
       - uses: quarto-dev/quarto-actions/setup@v2   # include Typst per i PDF: LaTeX non serve
 
-      - name: Componi i libri
-        run: python tools/componi.py libro manifest/*.yaml
+      # DOI su Zenodo: solo sul ramo principale e solo se il secret ZENODO_TOKEN è impostato
+      - name: Prenota i DOI dei libri nuovi o cambiati
+        if: github.event_name == 'push'
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+          ZENODO_URL: ${{ vars.ZENODO_URL || 'https://zenodo.org' }}
+          ZENODO_COMMUNITY: ${{ vars.ZENODO_COMMUNITY }}
+        run: python tools/zenodo.py prenota
+
+      - name: Componi i libri e la narrativa
+        run: |
+          python tools/componi.py libro manifest/*.yaml
+          python tools/narrativa.py componi
+
+      - name: Deposita su Zenodo i libri nuovi o cambiati
+        if: github.event_name == 'push'
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+          ZENODO_URL: ${{ vars.ZENODO_URL || 'https://zenodo.org' }}
+          ZENODO_COMMUNITY: ${{ vars.ZENODO_COMMUNITY }}
+        run: python tools/zenodo.py pubblica
 
       - name: Prepara il sito
         run: |

@@ -134,3 +134,19 @@ I PDF si generano con Typst, incluso in Quarto: non serve installare LaTeX. La m
 ## Licenze
 
 Testi **CC BY-SA 4.0**, codice **MIT**, caratteri **SIL OFL 1.1**. Dettagli in [LICENSE.md](LICENSE.md).
+
+## DOI con Zenodo
+
+Il workflow deposita su Zenodo i libri nuovi o cambiati e ne prenota il DOI prima di comporli, così il DOI compare nel libro.
+Per attivarlo:
+
+1. crea un account su [zenodo.org](https://zenodo.org) (si entra anche con GitHub) e un token personale con i permessi `deposit:write` e `deposit:actions`;
+2. in GitHub, *Settings → Secrets and variables → Actions*, aggiungi il secret `ZENODO_TOKEN`;
+3. facoltativo: la variabile `ZENODO_COMMUNITY` con l'identificativo di una community Zenodo «Edizioni Libere»; per le prove la variabile `ZENODO_URL=https://sandbox.zenodo.org` (con un token del sandbox).
+
+Senza il secret non succede nulla. I libri con `doi: false` sono esclusi. Lo stato dei depositi è solo su Zenodo.
+
+## Narrativa
+
+`narrativa/` contiene le opere scritte a più mani: vedi [narrativa/README.md](narrativa/README.md). Si compongono con
+`python tools/narrativa.py componi`.
