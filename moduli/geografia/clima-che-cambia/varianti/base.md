@@ -27,24 +27,24 @@ codici:
 prerequisiti:
   - geografia/orientamento-carte
 fonti:
-  - id: ipcc-2023
-    tipo: web
-    autore: IPCC
-    titolo: 'Climate Change 2023: Synthesis Report. Summary for Policymakers'
+  - autore: IPCC
+    lingua: en
+    data: "2023"
+    accesso: 2026-12-13
     url: https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/
     sito: ipcc.ch
+    titolo: "Climate Change 2023: Synthesis Report. Summary for Policymakers"
+    tipo: web
     editore: Intergovernmental Panel on Climate Change
-    data: '2023'
-    accesso: '2026-12-13'
-    lingua: en
+    id: ipcc-2023
 ---
 
 ## Che cosa imparerai
 
-- La differenza tra **tempo atmosferico** e **clima**.
-- Quali fattori influenzano il clima di un luogo.
-- Che cos'è il cambiamento climatico, quali sono le cause e gli effetti in Italia.
-- La differenza tra **mitigazione** e **adattamento**.
+* La differenza tra **tempo atmosferico** e **clima**.
+* Quali fattori influenzano il clima di un luogo.
+* Che cos'è il cambiamento climatico, quali sono le cause e gli effetti in Italia.
+* La differenza tra **mitigazione** e **adattamento**.
 
 ## Tempo e clima
 
@@ -52,20 +52,20 @@ Il **tempo atmosferico** è la situazione dell'atmosfera in un luogo e in un mom
 
 I principali **elementi del clima** sono temperatura, precipitazioni, umidità, pressione e venti. I **fattori** che li influenzano sono soprattutto:
 
-- la **latitudine** (più ci si allontana dall'Equatore, meno energia solare arriva);
-- l'**altitudine** (salendo la temperatura diminuisce);
-- la **distanza dal mare** (il mare rende le temperature più miti);
-- la presenza di **rilievi** che fermano venti e nuvole.
+* la **latitudine** (più ci si allontana dall'Equatore, meno energia solare arriva);
+* l'**altitudine** (salendo la temperatura diminuisce);
+* la **distanza dal mare** (il mare rende le temperature più miti);
+* la presenza di **rilievi** che fermano venti e nuvole.
 
 ## I climi d'Italia
 
 Grazie alla sua forma allungata e ai rilievi, l'Italia ha climi diversi:
 
-| Clima | Dove | Caratteri |
-|---|---|---|
-| **Alpino** | Alpi e Appennini più alti | inverni lunghi e freddi, neve |
-| **Continentale (padano)** | Pianura Padana | inverni freddi e nebbiosi, estati calde e afose |
-| **Mediterraneo** | coste, Sud e isole | inverni miti e piovosi, estati calde e secche |
+| Clima                     | Dove                      | Caratteri                                       |
+| ------------------------- | ------------------------- | ----------------------------------------------- |
+| **Alpino**                | Alpi e Appennini più alti | inverni lunghi e freddi, neve                   |
+| **Continentale (padano)** | Pianura Padana            | inverni freddi e nebbiosi, estati calde e afose |
+| **Mediterraneo**          | coste, Sud e isole        | inverni miti e piovosi, estati calde e secche   |
 
 ## Il cambiamento climatico
 
@@ -75,15 +75,15 @@ Secondo l'**IPCC**, il gruppo di scienziati delle Nazioni Unite che studia il cl
 
 ### Effetti in Italia
 
-- I **ghiacciai alpini** si stanno ritirando.
-- Le **ondate di calore** sono più frequenti e intense, soprattutto nelle città.
-- Periodi di **siccità** si alternano a **piogge intense** concentrate in poco tempo.
-- Il **livello del mare** sale, con rischi per coste basse e lagune.
+* I **ghiacciai alpini** si stanno ritirando.
+* Le **ondate di calore** sono più frequenti e intense, soprattutto nelle città.
+* Periodi di **siccità** si alternano a **piogge intense** concentrate in poco tempo.
+* Il **livello del mare** sale, con rischi per coste basse e lagune.
 
 ## Che cosa possiamo fare
 
-- **Mitigazione**: ridurre le emissioni di gas serra (energia rinnovabile, trasporti pubblici e bicicletta, edifici efficienti, meno sprechi).
-- **Adattamento**: preparare i territori agli effetti che già ci sono (alberi e ombra in città, gestione dell'acqua, protezione dalle piene).
+* **Mitigazione**: ridurre le emissioni di gas serra (energia rinnovabile, trasporti pubblici e bicicletta, edifici efficienti, meno sprechi).
+* **Adattamento**: preparare i territori agli effetti che già ci sono (alberi e ombra in città, gestione dell'acqua, protezione dalle piene).
 
 Entrambe sono necessarie. Il tema è anche uno degli obiettivi dell'**Agenda 2030** delle Nazioni Unite: l'**Obiettivo 13 — Lotta contro il cambiamento climatico**.
 
@@ -92,6 +92,7 @@ Entrambe sono necessarie. Il tema è anche uno degli obiettivi dell'**Agenda 203
 1. Tieni un diario del tempo per due settimane (temperatura, cielo, pioggia). Hai descritto il tempo o il clima? Perché?
 2. Scegli due città italiane con climi diversi e confronta i loro grafici termo-pluviometrici.
 3. Elenca tre azioni di mitigazione e tre di adattamento possibili nella tua scuola.
+4. Controlla i dati del progetto ERA5 di Copernicus e guarda lo storico come cambia nel tempo.
 
 ## Parole chiave
 
