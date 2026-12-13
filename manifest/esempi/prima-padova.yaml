@@ -1,0 +1,26 @@
+# Manifest: la "ricetta" del libro di una classe.
+# Il docente sceglie moduli, varianti e ordine; non modifica i testi del catalogo.
+id: prima-padova
+libro:
+  titolo: "Geografia 1 — Il mondo vicino"
+  sottotitolo: "Classe 1ª B"
+  classe: "1ª B"
+  scuola: "Scuola secondaria di primo grado (esempio), Padova"
+  anno_scolastico: "2026/27"
+  docente: "Prof.ssa Esempio"
+  presentazione: |
+    Questo libro è stato composto per la nostra classe a partire dai moduli del
+    Libro aperto di geografia. Alcuni capitoli parlano del nostro territorio.
+formati: [html, pdf, epub]
+parti:
+  - titolo: "Gli strumenti del geografo"
+    moduli:
+      - modulo: orientamento-carte
+        variante: base
+  - titolo: "Paesaggi e territorio"
+    moduli:
+      - modulo: paesaggio-pianura
+        variante: locale-padova
+        nota_docente: "Uscita sull'argine del Piovego prevista per aprile."
+      - modulo: clima-che-cambia
+        variante: base

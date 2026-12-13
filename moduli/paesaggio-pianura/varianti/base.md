@@ -1,0 +1,65 @@
+---
+modulo: paesaggio-pianura
+variante: base
+titolo: "Il paesaggio di pianura"
+descrizione: "Versione di riferimento del modulo."
+classe: [1]
+lingua: it
+durata_ore: 6
+profilo: base
+autori: ["Federico Gianoli"]
+licenza: CC-BY-SA-4.0
+traguardi: [T2, T3]
+obiettivi: [PAE, REL]
+conoscenze: [K2, K3, K5]
+prerequisiti: [orientamento-carte]
+---
+
+## Che cosa imparerai
+
+- Come si forma una pianura alluvionale.
+- Quali sono le parti della Pianura Padana e perché sono diverse.
+- Come le persone hanno trasformato il paesaggio di pianura nel tempo.
+
+## Che cos'è una pianura
+
+Una **pianura** è un territorio esteso, piatto o con pendenze molto lievi, a bassa altitudine. In Italia le pianure occupano meno di un quarto del territorio, ma ospitano una gran parte della popolazione, delle città e delle attività economiche.
+
+Quasi tutte le pianure italiane sono **pianure alluvionali**: si sono formate in migliaia di anni con i **sedimenti** (ghiaia, sabbia, limo, argilla) trasportati dai fiumi che scendono dalle montagne.
+
+## La Pianura Padana
+
+La **Pianura Padana** (o padano-veneta) è la più estesa d'Italia. Si trova tra le **Alpi**, gli **Appennini** e il **mare Adriatico** ed è stata costruita dai sedimenti del **Po** e dei suoi affluenti, e dei fiumi veneti come Adige, Brenta e Piave.
+
+Da monte a valle la pianura non è tutta uguale:
+
+| Fascia | Terreno | Acqua | Uso tradizionale |
+|---|---|---|---|
+| **Alta pianura** | ghiaioso, permeabile | l'acqua si infiltra nel sottosuolo | prati, vigneti, oggi molti insediamenti |
+| **Fascia delle risorgive** | passaggio a terreni più fini | l'acqua sotterranea riaffiora in superficie | prati irrigui, mulini |
+| **Bassa pianura** | argilloso, poco permeabile | ristagni, paludi (prima delle bonifiche) | seminativi, risaie |
+
+## Le trasformazioni umane
+
+La pianura che vediamo oggi è un **paesaggio costruito** dalle persone.
+
+- **I Romani** divisero la terra in un reticolo regolare di strade e campi, la **centuriazione**, ancora visibile in alcune zone.
+- **Le bonifiche** prosciugarono paludi e acquitrini con canali e idrovore, ricavando terre coltivabili.
+- **L'agricoltura intensiva** ha reso la pianura una delle aree agricole più produttive d'Europa.
+- **Città, industrie, strade** si sono estese soprattutto dal secondo dopoguerra.
+
+Oggi un problema importante è il **consumo di suolo**: terreni agricoli e naturali vengono coperti da edifici, strade e piazzali. Il suolo coperto non assorbe più l'acqua piovana, non produce cibo e si scalda di più d'estate. In Italia l'ISPRA misura il consumo di suolo ogni anno.
+
+::: {.callout-important title="Cittadinanza"}
+L'**articolo 9** della Costituzione dice che la Repubblica tutela il **paesaggio**. Dal 2022 l'articolo tutela anche l'**ambiente**, la **biodiversità** e gli **ecosistemi**, anche nell'interesse delle future generazioni.
+:::
+
+## Attività
+
+1. Su una carta fisica dell'Italia individua i confini della Pianura Padana e i fiumi principali.
+2. Confronta una foto aerea storica e una attuale dello stesso luogo di pianura (per esempio con i servizi delle Regioni o con Google Earth). Che cosa è cambiato?
+3. Discussione: perché le città sono nate soprattutto in pianura? Quali svantaggi ha costruire in pianura vicino ai fiumi?
+
+## Parole chiave
+
+pianura alluvionale · sedimenti · risorgive · bonifica · centuriazione · consumo di suolo

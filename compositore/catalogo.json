@@ -1,0 +1,366 @@
+{
+  "generato": "2026-12-13",
+  "commit": null,
+  "curricolo": {
+    "riferimento": {
+      "norma": "DM 9 dicembre 2025, n. 221",
+      "gazzetta": "GU Serie Generale n. 21 del 27 gennaio 2026",
+      "in_vigore": "2026-02-11",
+      "applicazione": "dalle classi prime, a.s. 2026/27",
+      "concetti_chiave": [
+        "paesaggio",
+        "transcalarità",
+        "territorializzazione"
+      ]
+    },
+    "traguardi": {
+      "T1": "Collocarsi nello spazio come cittadini consapevoli, dalla scala locale a quella mondiale, padroneggiando i dati essenziali di geografia fisica e umana.",
+      "T2": "Leggere e interpretare i paesaggi mediterranei ed europei e il rapporto tra società e ambiente.",
+      "T3": "Analizzare le interazioni tra attività umane e sistema Terra, immaginando anche soluzioni per migliorare i luoghi.",
+      "T4": "Comprendere il ruolo delle strutture politico-amministrative, economiche, sociali e ambientali nell'organizzazione dei territori."
+    },
+    "obiettivi": {
+      "ORI": {
+        "nucleo": "Orientamento",
+        "sintesi": "Usare carte, bussola, coordinate e carte storiche; confrontare rappresentazioni a scale ed epoche diverse; applicare la transcalarità."
+      },
+      "LIN": {
+        "nucleo": "Linguaggio della geograficità",
+        "sintesi": "Usare il lessico geografico di base; interpretare simboli e legende."
+      },
+      "PAE": {
+        "nucleo": "Paesaggio e territorio",
+        "sintesi": "Conoscere gli elementi fisici di Italia, Europa e mondo; riconoscere il valore del paesaggio (art. 9 Cost.); analizzare l'impatto delle attività umane."
+      },
+      "REL": {
+        "nucleo": "Relazioni e dinamiche",
+        "sintesi": "Riflettere sulla tutela dei beni ambientali e culturali; conoscere cambiamento climatico, migrazioni, urbanizzazione, crescita della popolazione."
+      },
+      "ORG": {
+        "nucleo": "Organizzazione territoriale",
+        "sintesi": "Localizzare Stati e città; conoscere l'organizzazione amministrativa italiana, l'Unione europea e i continenti."
+      }
+    },
+    "conoscenze": {
+      "K1": "Dati di geografia fisica e umana (città, regioni, Stati, capitali, continenti, mari, monti, fiumi, laghi).",
+      "K2": "Sistemi naturali e antropici e loro interazioni.",
+      "K3": "Caratteri dei paesaggi: montagna, collina, pianura, coste, isole, aree aride, polari e marine.",
+      "K4": "Linguaggio cartografico, carte tematiche e fonti statistiche.",
+      "K5": "Trasformazione dell'ambiente e uso sostenibile delle risorse.",
+      "K6": "Grandi sfide contemporanee: sostenibilità, migrazioni, urbanizzazione, globalizzazione.",
+      "K7": "Organizzazione dei territori dall'Italia al mondo, comprese le organizzazioni sovranazionali."
+    }
+  },
+  "moduli": [
+    {
+      "id": "orientamento-carte",
+      "titolo": "Orientarsi e leggere le carte",
+      "nucleo": "ORI",
+      "descrizione": "Punti cardinali, scala, coordinate, legenda e tipi di carta, fino alle carte digitali.",
+      "prerequisiti": [],
+      "varianti": [
+        {
+          "modulo": "orientamento-carte",
+          "variante": "base",
+          "titolo": "Orientarsi e leggere le carte",
+          "descrizione": "Versione di riferimento del modulo.",
+          "classe": [
+            1
+          ],
+          "lingua": "it",
+          "durata_ore": 6,
+          "profilo": "base",
+          "autori": [
+            "Federico Gianoli"
+          ],
+          "licenza": "CC-BY-SA-4.0",
+          "traguardi": [
+            "T1"
+          ],
+          "obiettivi": [
+            "ORI",
+            "LIN"
+          ],
+          "conoscenze": [
+            "K4"
+          ]
+        },
+        {
+          "modulo": "orientamento-carte",
+          "variante": "clil-en",
+          "titolo": "Finding your way: reading maps",
+          "descrizione": "Variante CLIL in inglese (livello A2-B1) con glossario bilingue.",
+          "classe": [
+            1
+          ],
+          "lingua": "en",
+          "durata_ore": 4,
+          "profilo": "clil",
+          "autori": [
+            "Federico Gianoli"
+          ],
+          "licenza": "CC-BY-SA-4.0",
+          "traguardi": [
+            "T1"
+          ],
+          "obiettivi": [
+            "ORI",
+            "LIN"
+          ],
+          "conoscenze": [
+            "K4"
+          ],
+          "deriva_da": "orientamento-carte/base"
+        },
+        {
+          "modulo": "orientamento-carte",
+          "variante": "semplificata",
+          "titolo": "Orientarsi e leggere le carte",
+          "descrizione": "Testo ad alta leggibilità per studenti con BES/DSA: frasi brevi, una idea per paragrafo, parole chiave evidenziate.",
+          "classe": [
+            1
+          ],
+          "lingua": "it",
+          "durata_ore": 6,
+          "profilo": "semplificato",
+          "autori": [
+            "Federico Gianoli"
+          ],
+          "licenza": "CC-BY-SA-4.0",
+          "traguardi": [
+            "T1"
+          ],
+          "obiettivi": [
+            "ORI",
+            "LIN"
+          ],
+          "conoscenze": [
+            "K4"
+          ],
+          "deriva_da": "orientamento-carte/base"
+        }
+      ]
+    },
+    {
+      "id": "paesaggio-pianura",
+      "titolo": "Il paesaggio di pianura",
+      "nucleo": "PAE",
+      "descrizione": "Come nasce una pianura alluvionale, la Pianura Padana e le trasformazioni umane del paesaggio.",
+      "prerequisiti": [
+        "orientamento-carte"
+      ],
+      "varianti": [
+        {
+          "modulo": "paesaggio-pianura",
+          "variante": "approfondimento",
+          "titolo": "Il paesaggio di pianura: un problema di scala",
+          "descrizione": "Variante di approfondimento centrata sulla transcalarità e sulle fonti statistiche.",
+          "classe": [
+            1,
+            2
+          ],
+          "lingua": "it",
+          "durata_ore": 8,
+          "profilo": "approfondimento",
+          "autori": [
+            "Federico Gianoli"
+          ],
+          "licenza": "CC-BY-SA-4.0",
+          "traguardi": [
+            "T1",
+            "T2",
+            "T3"
+          ],
+          "obiettivi": [
+            "ORI",
+            "PAE",
+            "REL"
+          ],
+          "conoscenze": [
+            "K2",
+            "K3",
+            "K4",
+            "K5"
+          ],
+          "prerequisiti": [
+            "orientamento-carte"
+          ],
+          "deriva_da": "paesaggio-pianura/base"
+        },
+        {
+          "modulo": "paesaggio-pianura",
+          "variante": "base",
+          "titolo": "Il paesaggio di pianura",
+          "descrizione": "Versione di riferimento del modulo.",
+          "classe": [
+            1
+          ],
+          "lingua": "it",
+          "durata_ore": 6,
+          "profilo": "base",
+          "autori": [
+            "Federico Gianoli"
+          ],
+          "licenza": "CC-BY-SA-4.0",
+          "traguardi": [
+            "T2",
+            "T3"
+          ],
+          "obiettivi": [
+            "PAE",
+            "REL"
+          ],
+          "conoscenze": [
+            "K2",
+            "K3",
+            "K5"
+          ],
+          "prerequisiti": [
+            "orientamento-carte"
+          ]
+        },
+        {
+          "modulo": "paesaggio-pianura",
+          "variante": "locale-padova",
+          "titolo": "Il paesaggio di pianura intorno a Padova",
+          "descrizione": "Variante locale: la pianura padovana come caso di studio, con uscita sul territorio.",
+          "classe": [
+            1
+          ],
+          "lingua": "it",
+          "durata_ore": 8,
+          "profilo": "locale",
+          "luogo": "Padova e provincia",
+          "autori": [
+            "Federico Gianoli"
+          ],
+          "licenza": "CC-BY-SA-4.0",
+          "traguardi": [
+            "T1",
+            "T2",
+            "T3"
+          ],
+          "obiettivi": [
+            "ORI",
+            "PAE",
+            "REL"
+          ],
+          "conoscenze": [
+            "K2",
+            "K3",
+            "K5"
+          ],
+          "prerequisiti": [
+            "orientamento-carte"
+          ],
+          "deriva_da": "paesaggio-pianura/base"
+        }
+      ]
+    },
+    {
+      "id": "clima-che-cambia",
+      "titolo": "Il clima che cambia",
+      "nucleo": "REL",
+      "descrizione": "Tempo e clima, i climi d'Italia, il cambiamento climatico: cause, effetti, mitigazione e adattamento.",
+      "prerequisiti": [
+        "orientamento-carte"
+      ],
+      "varianti": [
+        {
+          "modulo": "clima-che-cambia",
+          "variante": "base",
+          "titolo": "Il clima che cambia",
+          "descrizione": "Versione di riferimento del modulo.",
+          "classe": [
+            1,
+            3
+          ],
+          "lingua": "it",
+          "durata_ore": 6,
+          "profilo": "base",
+          "autori": [
+            "Federico Gianoli"
+          ],
+          "licenza": "CC-BY-SA-4.0",
+          "traguardi": [
+            "T3"
+          ],
+          "obiettivi": [
+            "REL",
+            "PAE"
+          ],
+          "conoscenze": [
+            "K2",
+            "K5",
+            "K6"
+          ],
+          "prerequisiti": [
+            "orientamento-carte"
+          ]
+        },
+        {
+          "modulo": "clima-che-cambia",
+          "variante": "laboratorio-dati",
+          "titolo": "Il clima che cambia: laboratorio con i dati",
+          "descrizione": "Variante laboratoriale: gli studenti calcolano medie e anomalie di temperatura da dati aperti.",
+          "classe": [
+            2,
+            3
+          ],
+          "lingua": "it",
+          "durata_ore": 8,
+          "profilo": "laboratorio",
+          "autori": [
+            "Federico Gianoli"
+          ],
+          "licenza": "CC-BY-SA-4.0",
+          "traguardi": [
+            "T1",
+            "T3"
+          ],
+          "obiettivi": [
+            "REL",
+            "LIN"
+          ],
+          "conoscenze": [
+            "K4",
+            "K5",
+            "K6"
+          ],
+          "prerequisiti": [
+            "orientamento-carte"
+          ],
+          "deriva_da": "clima-che-cambia/base"
+        },
+        {
+          "modulo": "clima-che-cambia",
+          "variante": "semplificata",
+          "titolo": "Il clima che cambia",
+          "descrizione": "Testo ad alta leggibilità per studenti con BES/DSA.",
+          "classe": [
+            1,
+            3
+          ],
+          "lingua": "it",
+          "durata_ore": 5,
+          "profilo": "semplificato",
+          "autori": [
+            "Federico Gianoli"
+          ],
+          "licenza": "CC-BY-SA-4.0",
+          "traguardi": [
+            "T3"
+          ],
+          "obiettivi": [
+            "REL"
+          ],
+          "conoscenze": [
+            "K5",
+            "K6"
+          ],
+          "deriva_da": "clima-che-cambia/base"
+        }
+      ]
+    }
+  ]
+}

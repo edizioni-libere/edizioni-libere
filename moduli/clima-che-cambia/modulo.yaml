@@ -1,0 +1,7 @@
+id: clima-che-cambia
+titolo: "Il clima che cambia"
+nucleo: REL
+ordine_suggerito: 3
+descrizione: "Tempo e clima, i climi d'Italia, il cambiamento climatico: cause, effetti, mitigazione e adattamento."
+varianti: [base, semplificata, laboratorio-dati]
+prerequisiti: [orientamento-carte]

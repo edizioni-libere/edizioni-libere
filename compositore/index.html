@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compositore del libro di geografia</title>
+<meta name="claude:search" content="Compositore web per un libro scolastico di geografia open access e modulare. Il docente sceglie moduli e varianti (base, semplificata, locale, CLIL, laboratorio), li ordina in parti e ottiene il file manifest YAML del proprio libro. Mostra in tempo reale ore totali e copertura dei traguardi delle Indicazioni nazionali.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1e8,#14201c);--card:light-dark(#fffdf7,#1c2b26);--ink:light-dark(#1d2a25,#e9efe9);--mute:light-dark(#5b6a63,#a3b3ab);--line:light-dark(#d9d3c2,#2f433b);--sea:light-dark(#1f5f73,#7cc4d8);--plain:light-dark(#4f7a3a,#9cc883);--acc:light-dark(#c4511f,#ff8a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 14px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select{font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 10px;width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sea);color:#fff;padding:26px 0 22px}
+header h1{font-size:clamp(30px,5vw,48px);font-weight:650}
+header p{margin:8px 0 0;max-width:68ch;opacity:.92}
+</style>
+<header><div class="wrap">
+  <h1>Componi il tuo libro di geografia</h1>
+  <p>Scegli gli argomenti e la variante giusta per la tua classe, mettili in ordine e copia il manifest: da quel file nasce il libro in versione web, PDF ed EPUB.</p>
+</div></header>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;padding:22px 0 40px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.panel h2{font-size:26px;margin-bottom:12px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.filters label{flex:1 1 150px;font-size:14px;color:var(--mute)}
+.mod{border-top:1px solid var(--line);padding:14px 0}
+.mod h3{font-size:21px}
+.mod .d{color:var(--mute);font-size:15px;margin:4px 0 10px}
+.var{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border-radius:12px;background:light-dark(#f1ede1,#22342e);margin-top:8px}
+.var b{flex:1 1 220px}
+.tag{font-size:13px;padding:3px 9px;border-radius:99px;background:var(--plain);color:#fff;white-space:nowrap}
+.tag.x{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.var button{background:var(--acc);color:#fff;border:0;font-weight:700}
+</style>
+<main class="wrap grid">
+<section class="panel" aria-labelledby="cat-t">
+  <h2 id="cat-t">Catalogo</h2>
+  <div class="filters">
+    <label>Classe<select id="f-classe"><option value="">tutte</option><option>1</option><option>2</option><option>3</option></select></label>
+    <label>Profilo<select id="f-profilo"><option value="">tutti</option></select></label>
+  </div>
+  <div id="catalogo"></div>
+</section>
+
+<style>
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.meta label{font-size:14px;color:var(--mute)}
+.meta .full{grid-column:1/-1}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 14px}
+.stats div{font-size:14px;color:var(--mute)}
+.stats strong{display:block;font:650 34px/1 Fraunces,serif;color:var(--ink)}
+.part{border:1px dashed var(--line);border-radius:12px;padding:10px;margin-bottom:12px}
+.part input{font-weight:700}
+.item{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item span{flex:1}
+.item small{display:block;color:var(--mute)}
+.item button{min-width:44px;padding:0}
+.empty{color:var(--mute);font-size:15px;padding:8px 0}
+.warn{color:var(--acc);font-size:14px;margin:4px 0}
+.cov{margin:14px 0}
+.cov h3{font-size:19px;margin-bottom:8px}
+.row{display:grid;grid-template-columns:3em minmax(0,1fr);gap:8px;align-items:start;font-size:14px;padding:4px 0}
+.row b{display:inline-block;text-align:center;border-radius:8px;padding:2px 0;background:var(--line)}
+.row.on b{background:var(--plain);color:#fff}
+.row.off span{color:var(--mute)}
+pre{background:light-dark(#1d2a25,#0d1512);color:#e9efe9;border-radius:12px;padding:14px;font-size:13px;max-height:340px;overflow:auto}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.primary{background:var(--sea);color:#fff;border:0;font-weight:700}
+</style>
+<section class="panel" aria-labelledby="lib-t">
+  <h2 id="lib-t">Il tuo libro</h2>
+  <div class="meta">
+    <label class="full">Titolo<input id="m-titolo" value="Geografia 1 — Il mondo vicino"></label>
+    <label>Classe<input id="m-classe" value="1ª B"></label>
+    <label>Anno scolastico<input id="m-anno" value="2026/27"></label>
+    <label class="full">Docente<input id="m-docente" placeholder="Nome e cognome"></label>
+  </div>
+  <div class="stats">
+    <div><strong id="s-cap">0</strong>capitoli</div>
+    <div><strong id="s-ore">0</strong>ore stimate</div>
+    <div><strong id="s-tr">0/4</strong>traguardi</div>
+  </div>
+  <div id="parti"></div>
+  <div class="actions"><button id="add-part">+ Nuova parte</button><button id="reset">Svuota</button></div>
+  <div id="avvisi"></div>
+  <div class="cov">
+    <h3>Traguardi delle Indicazioni nazionali 2025</h3>
+    <div id="cov-t"></div>
+    <p style="font-size:13px;color:var(--mute);margin:8px 0 0" id="rif"></p>
+  </div>
+  <h3 style="font-size:19px;margin:6px 0 8px">Manifest</h3>
+  <pre id="yaml"></pre>
+  <div class="actions"><button class="primary" id="copy">Copia il manifest</button><span id="copied" style="align-self:center;color:var(--mute)" aria-live="polite"></span></div>
+</section>
+</main>
+
+<!-- CATALOGO:INIZIO -->
+<script type="application/json" id="catalogo-dati">{}</script>
+<!-- CATALOGO:FINE -->
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PROFILI = {base:'base',semplificato:'semplificata',approfondimento:'approfondimento',locale:'locale',clil:'CLIL',laboratorio:'laboratorio'};
+let CAT = JSON.parse($('catalogo-dati').textContent || '{}');
+let stato = {parti:[{titolo:'Parte prima', voci:[]}]};
+try { const s = JSON.parse(localStorage.getItem('compositore-geo') || 'null'); if (s && s.parti) stato = s; } catch (e) {}
+
+const variante = (m, v) => CAT.moduli.find(x => x.id === m)?.varianti.find(x => x.variante === v);
+const salva = () => { try { localStorage.setItem('compositore-geo', JSON.stringify(stato)); } catch (e) {} };
+
+function disegnaCatalogo() {
+  const fc = $('f-classe').value, fp = $('f-profilo').value;
+  $('catalogo').innerHTML = CAT.moduli.map(m => {
+    const vs = m.varianti.filter(v => (!fc || v.classe.includes(+fc)) && (!fp || v.profilo === fp));
+    if (!vs.length) return '';
+    return `<div class="mod"><h3>${esc(m.titolo)}</h3><p class="d">${esc(m.descrizione)}</p>` +
+      vs.map(v => `<div class="var"><b>${esc(v.titolo)}</b>
+        <span class="tag">${esc(PROFILI[v.profilo] || v.profilo)}</span>
+        <span class="tag x">${esc(v.lingua.toUpperCase())}</span>
+        <span class="tag x">classe ${esc(v.classe.join('ª, '))}ª</span>
+        <span class="tag x">${esc(v.durata_ore)} h</span>
+        <span class="tag x">${esc(v.traguardi.join(' '))}</span>
+        <button data-m="${esc(m.id)}" data-v="${esc(v.variante)}" aria-label="Aggiungi ${esc(v.titolo)}, variante ${esc(v.variante)}">Aggiungi</button></div>`).join('') + '</div>';
+  }).join('') || '<p class="empty">Nessuna variante per questi filtri.</p>';
+}
+
+function disegnaLibro() {
+  $('parti').innerHTML = stato.parti.map((p, pi) => `<div class="part">
+    <input data-pt="${pi}" value="${esc(p.titolo)}" aria-label="Titolo della parte">
+    ${p.voci.length ? p.voci.map((x, i) => {
+      const v = variante(x.modulo, x.variante);
+      return `<div class="item"><span>${esc(v ? v.titolo : x.modulo)}<small>${esc(x.modulo)} / ${esc(x.variante)}</small></span>
+        <button data-op="su" data-p="${pi}" data-i="${i}" aria-label="Sposta su">↑</button>
+        <button data-op="giu" data-p="${pi}" data-i="${i}" aria-label="Sposta giù">↓</button>
+        <button data-op="via" data-p="${pi}" data-i="${i}" aria-label="Rimuovi">✕</button></div>`;
+    }).join('') : '<p class="empty">Aggiungi capitoli dal catalogo: finiscono nell\'ultima parte.</p>'}
+  </div>`).join('');
+
+  const voci = stato.parti.flatMap(p => p.voci);
+  const vs = voci.map(x => variante(x.modulo, x.variante)).filter(Boolean);
+  const tr = new Set(vs.flatMap(v => v.traguardi));
+  $('s-cap').textContent = voci.length;
+  $('s-ore').textContent = vs.reduce((a, v) => a + v.durata_ore, 0);
+  $('s-tr').textContent = `${tr.size}/4`;
+  $('cov-t').innerHTML = Object.entries(CAT.curricolo.traguardi).map(([k, t]) =>
+    `<div class="row ${tr.has(k) ? 'on' : 'off'}"><b>${esc(k)}</b><span>${esc(t)}</span></div>`).join('');
+
+  const avvisi = [], visti = new Set();
+  voci.forEach(x => {
+    const m = CAT.moduli.find(y => y.id === x.modulo);
+    (m?.prerequisiti || []).forEach(p => { if (!visti.has(p)) avvisi.push(`«${m.titolo}» presuppone «${CAT.moduli.find(y => y.id === p)?.titolo || p}», che non lo precede.`); });
+    visti.add(x.modulo);
+  });
+  $('avvisi').innerHTML = avvisi.map(a => `<p class="warn">⚠ ${esc(a)}</p>`).join('');
+  $('yaml').textContent = yaml();
+  salva();
+}
+
+function q(s) { return '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"'; }
+function yaml() {
+  const L = [`# Generato dal compositore — catalogo ${CAT.commit || CAT.generato || ''}`, 'libro:'];
+  [['titolo','m-titolo'],['classe','m-classe'],['anno_scolastico','m-anno'],['docente','m-docente']].forEach(([k, id]) => {
+    const v = $(id).value.trim(); if (v) L.push(`  ${k}: ${q(v)}`);
+  });
+  L.push('formati: [html, pdf, epub]', 'parti:');
+  stato.parti.forEach(p => {
+    L.push(`  - titolo: ${q(p.titolo)}`, '    moduli:');
+    if (!p.voci.length) L.push('      []');
+    p.voci.forEach(x => L.push(`      - modulo: ${x.modulo}`, `        variante: ${x.variante}`));
+  });
+  return L.join('\n');
+}
+
+$('catalogo').addEventListener('click', e => {
+  const b = e.target.closest('button[data-m]'); if (!b) return;
+  stato.parti[stato.parti.length - 1].voci.push({modulo: b.dataset.m, variante: b.dataset.v});
+  disegnaLibro();
+});
+$('parti').addEventListener('click', e => {
+  const b = e.target.closest('button[data-op]'); if (!b) return;
+  const p = stato.parti[+b.dataset.p].voci, i = +b.dataset.i;
+  if (b.dataset.op === 'via') p.splice(i, 1);
+  if (b.dataset.op === 'su' && i > 0) [p[i - 1], p[i]] = [p[i], p[i - 1]];
+  if (b.dataset.op === 'giu' && i < p.length - 1) [p[i + 1], p[i]] = [p[i], p[i + 1]];
+  disegnaLibro();
+});
+$('parti').addEventListener('change', e => {
+  if (e.target.dataset.pt !== undefined) { stato.parti[+e.target.dataset.pt].titolo = e.target.value; disegnaLibro(); }
+});
+$('add-part').addEventListener('click', () => { stato.parti.push({titolo: `Parte ${stato.parti.length + 1}`, voci: []}); disegnaLibro(); });
+$('reset').addEventListener('click', () => { stato = {parti: [{titolo: 'Parte prima', voci: []}]}; disegnaLibro(); });
+['m-titolo','m-classe','m-anno','m-docente'].forEach(id => $(id).addEventListener('input', () => $('yaml').textContent = yaml()));
+['f-classe','f-profilo'].forEach(id => $(id).addEventListener('change', disegnaCatalogo));
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(yaml()); $('copied').textContent = 'Copiato.'; }
+  catch (e) { $('copied').textContent = 'Copia non consentita: seleziona il testo qui sopra.'; }
+});
+
+async function avvia() {
+  if (!CAT.moduli) {
+    try { CAT = await (await fetch('catalogo.json')).json(); }
+    catch (e) { $('catalogo').innerHTML = '<p class="empty">Catalogo non trovato: esegui «python tools/componi.py catalogo».</p>'; return; }
+  }
+  const profili = [...new Set(CAT.moduli.flatMap(m => m.varianti.map(v => v.profilo)))];
+  $('f-profilo').innerHTML += profili.map(p => `<option value="${esc(p)}">${esc(PROFILI[p] || p)}</option>`).join('');
+  const r = CAT.curricolo.riferimento;
+  $('rif').textContent = `${r.norma}, ${r.gazzetta}. Sintesi del progetto, non testo ufficiale.`;
+  if (!stato.parti.some(p => p.voci.length)) {
+    stato = {parti: [
+      {titolo: 'Gli strumenti del geografo', voci: [{modulo: 'orientamento-carte', variante: 'base'}]},
+      {titolo: 'Paesaggi e territorio', voci: [{modulo: 'paesaggio-pianura', variante: 'locale-padova'}, {modulo: 'clima-che-cambia', variante: 'base'}]}]};
+  }
+  disegnaCatalogo(); disegnaLibro();
+}
+avvia();
+}
+</script>
+</body>
+</html>

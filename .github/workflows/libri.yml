@@ -1,0 +1,49 @@
+name: Valida e componi i libri
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  libri:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # serve per scrivere il commit nella pagina Fonti e licenze
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml jsonschema
+      - name: Valida il catalogo
+        run: python tools/componi.py valida
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          tinytex: true
+      - name: Componi i libri
+        run: python tools/componi.py libro manifest/esempi/*.yaml
+      - name: Raccogli i libri e il compositore
+        run: |
+          python tools/componi.py catalogo
+          mkdir -p sito/libri
+          cp -r compositore/* sito/
+          for d in build/*/; do cp -r "$d/_libro" "sito/libri/$(basename "$d")"; done
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: sito
+
+  pubblica:
+    if: github.ref == 'refs/heads/main'
+    needs: libri
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4

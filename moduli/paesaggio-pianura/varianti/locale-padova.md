@@ -1,0 +1,58 @@
+---
+modulo: paesaggio-pianura
+variante: locale-padova
+titolo: "Il paesaggio di pianura intorno a Padova"
+descrizione: "Variante locale: la pianura padovana come caso di studio, con uscita sul territorio."
+classe: [1]
+lingua: it
+durata_ore: 8
+profilo: locale
+luogo: "Padova e provincia"
+autori: ["Federico Gianoli"]
+licenza: CC-BY-SA-4.0
+traguardi: [T1, T2, T3]
+obiettivi: [ORI, PAE, REL]
+conoscenze: [K2, K3, K5]
+prerequisiti: [orientamento-carte]
+deriva_da: paesaggio-pianura/base
+---
+
+## La nostra pianura
+
+Padova sorge nella **pianura veneta**, una parte della grande Pianura Padana. Intorno alla città scorrono fiumi e canali che ne hanno segnato la storia: il **Bacchiglione** attraversa la città, il **Brenta** scorre poco più a nord, e una rete di canali, come il **Piovego**, collegava Padova ai fiumi e alla laguna di Venezia.
+
+A sud-ovest, in mezzo alla pianura, si alzano i **Colli Euganei**, di origine vulcanica: un buon esempio di come un paesaggio diverso possa trovarsi proprio accanto alla pianura.
+
+## Tre paesaggi a pochi chilometri
+
+| Zona | Che cosa vediamo | Perché |
+|---|---|---|
+| **Graticolato romano** (a nord-est di Padova) | strade e campi allineati in un reticolo regolare | centuriazione romana, conservata per più di duemila anni |
+| **Bassa padovana** | campi grandi, canali rettilinei, idrovore | bonifiche di antiche paludi |
+| **Cintura urbana** | capannoni, centri commerciali, tangenziali, case sparse | espansione urbana dal secondo dopoguerra |
+
+## Il fiume e la città
+
+I fiumi hanno portato a Padova acqua, trasporti ed energia per i mulini, ma anche **piene**. Nel tempo sono stati costruiti argini, canali scolmatori e opere di regolazione. Ancora oggi la gestione del rischio idraulico è una delle questioni più importanti per il territorio.
+
+## Uscita sul territorio
+
+**Percorso proposto**: un tratto di argine del Bacchiglione o del Piovego, a piedi o in bicicletta.
+
+Prima dell'uscita:
+
+1. Prepara una carta del percorso con un'app di mappe o con OpenStreetMap.
+2. Stabilisci la scala e la legenda dei simboli che userai.
+
+Durante l'uscita:
+
+3. Segna sulla carta tre elementi naturali e tre elementi costruiti dall'uomo.
+4. Fotografa un punto in cui si vede bene il rapporto tra fiume e città.
+
+Dopo l'uscita:
+
+5. Confronta la tua foto con una carta storica della stessa zona. Che cosa è cambiato?
+
+::: {.callout-note title="Per il docente"}
+Questa variante è pensata come modello: per adattarla a un altro territorio basta copiarla (per esempio `locale-vicenza.md`), cambiare `luogo` nei metadati e sostituire i tre paesaggi e il percorso.
+:::

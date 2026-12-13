@@ -1,0 +1,20 @@
+# Stessi argomenti di prima-padova.yaml, versioni ad alta leggibilità.
+# Utile come materiale parallelo per studenti con BES/DSA nella stessa classe.
+id: prima-inclusiva
+libro:
+  titolo: "Geografia 1 — Il mondo vicino (versione facilitata)"
+  classe: "1ª B"
+  anno_scolastico: "2026/27"
+  docente: "Prof.ssa Esempio"
+formati: [html, pdf]
+parti:
+  - titolo: "Gli strumenti del geografo"
+    moduli:
+      - modulo: orientamento-carte
+        variante: semplificata
+  - titolo: "Paesaggi e territorio"
+    moduli:
+      - modulo: paesaggio-pianura
+        variante: base
+      - modulo: clima-che-cambia
+        variante: semplificata
