@@ -157,3 +157,19 @@ a:hover { text-decoration-thickness: 2px }
   .libri td { border: 0; padding: 4px 0 }
   .libri tr { border-bottom: 1px solid var(--riga); padding: 12px 0 }
 }
+
+/* --- indicazioni nazionali */
+.nota { color: var(--grafite); font-size: 16px }
+.indicazioni h2 { font-size: 34px; margin-top: 48px; padding-top: 12px; border-top: 2px solid var(--inchiostro) }
+.indicazioni h3 { font-size: 22px; margin: 32px 0 10px; font-stretch: 92% }
+.indicazioni h4 { font: 650 18px/1.3 var(--titoli); margin: 20px 0 6px }
+.voci li { margin: 8px 0 }
+.codice { display: inline-block; font: 600 13px/1.4 var(--testo); color: var(--lavagna); background: var(--foglio); border: 1px solid var(--riga); border-radius: 3px; padding: 0 5px; margin-right: 4px; vertical-align: 1px; white-space: nowrap }
+.indicazioni-elenco { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 56px; margin-top: 40px }
+.indicazioni-elenco h2 { font-size: 26px; margin-bottom: 12px }
+.discipline, .riferimenti { list-style: none; margin: 0; padding: 0 }
+.discipline li, .riferimenti li { border-top: 1px solid var(--riga); padding: 12px 0 }
+.discipline a { font: 650 21px/1.2 var(--titoli) }
+.discipline small, .riferimenti small { display: block; color: var(--grafite); font-size: 15px; margin-top: 2px }
+.riferimenti p { margin: 6px 0 0; font-size: 16px }
+@media (max-width: 900px) { .indicazioni-elenco { grid-template-columns: minmax(0, 1fr) } }

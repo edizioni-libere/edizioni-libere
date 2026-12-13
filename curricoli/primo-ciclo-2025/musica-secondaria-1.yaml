@@ -1,0 +1,87 @@
+# Mappa curricolare — Musica, secondaria 1
+# Testo ufficiale del DM 9 dicembre 2025, n. 221 (GU n. 21 del 27 gennaio 2026), ricavato
+# automaticamente da curricoli/fonti/dm-221-2025.txt con tools/indicazioni.py: non modificare a mano.
+
+id: primo-ciclo-2025/musica-secondaria-1
+disciplina: musica
+ordine: secondaria-1
+classi:
+- 1
+- 2
+- 3
+prefisso: MUS-S1
+testo_ufficiale: true
+riferimento:
+  norma: DM 9 dicembre 2025, n. 221
+  gazzetta: GU Serie Generale n. 21 del 27 gennaio 2026
+  url: https://www.gazzettaufficiale.it/eli/id/2026/01/27/26G00021/sg
+  in_vigore: '2026-02-11'
+  applicazione: dalle classi prime di primaria e secondaria di primo grado, a.s. 2026/27
+codici:
+  MUS-S1.T1:
+    tipo: traguardo
+    testo: 'Creatività ed espressione musicale: ideare e improvvisare sequenze musicali semplici, individualmente
+      e in gruppo. Dimostrare l''acquisizione di competenze esecutive e interpretative attraverso la voce, il corpo
+      e gli strumenti.'
+  MUS-S1.T2:
+    tipo: traguardo
+    testo: 'Collaborazione in ensemble musicali: partecipare attivamente a performance musicali di gruppo, dimostrando
+      capacità di collaborazione e rispetto dei ruoli.'
+  MUS-S1.T3:
+    tipo: traguardo
+    testo: 'Comprensione della grammatica musicale: leggere e interpretare brani musicali, riconoscendo i principali
+      simboli della notazione e gli elementi ritmici, melodici e formali di base.'
+  MUS-S1.T4:
+    tipo: traguardo
+    testo: 'Sviluppo del pensiero critico e conoscenza storico-culturale della musica: attribuire significato alle
+      musiche ascoltate, comprenderne i significati espressivi e descrivere l''evoluzione storica della musica e
+      la sua relazione con il contesto sociale, culturale e artistico.'
+  MUS-S1.T5:
+    tipo: traguardo
+    testo: 'Sviluppo delle competenze digitali: utilizzare i mezzi informatici in modo creativo, interagendo in
+      modo trasversale con le altre discipline.'
+  MUS-S1.PER:
+    tipo: obiettivo
+    testo: Percezione, ascolto e analisi
+    voci:
+    - Analizzare le caratteristiche principali delle musiche ascoltate.
+    - Ascoltare musiche provenienti da diversi contesti storici e geografici e comprenderne la relazione con la
+      storia e la cultura.
+    - Riconoscere gli strumenti impiegati nelle musiche ascoltate.
+    - Percepire e comunicare la dimensione espressiva e affettiva delle musiche ascoltate.
+  MUS-S1.ALF:
+    tipo: obiettivo
+    testo: Alfabetizzazione e grammatica musicale
+    voci:
+    - Leggere semplici frasi musicali con la voce o lo strumento.
+    - Identificare i principali simboli del codice della scrittura musicale.
+  MUS-S1.CRE:
+    tipo: obiettivo
+    testo: Creatività, esecuzione e interpretazione
+    voci:
+    - Eseguire brani musicali semplici con voce, corpo e strumenti, rispettando ritmo e dinamiche.
+    - Partecipare attivamente a performance musicali collettive, mostrando autonomia e capacità di collaborare.
+  MUS-S1.RIT:
+    tipo: obiettivo
+    testo: Ritmo, movimento ed espressione corporea
+    voci:
+    - Creare brevi sequenze ritmiche e melodiche attraverso l'improvvisazione, sia individualmente che in gruppo.
+  MUS-S1.CON:
+    tipo: obiettivo
+    testo: Conoscenza storico-culturale della musica
+    voci:
+    - Descrivere le caratteristiche salienti dell'evoluzione storica della musica, mettendo in relazione autori,
+      opere e interpreti con il contesto storico e socio-culturale di riferimento.
+  MUS-S1.COM:
+    tipo: obiettivo
+    testo: Competenze digitali
+    voci:
+    - Saper utilizzare strumenti tecnologici per la creazione di progetti multimediali.
+  MUS-S1.K1:
+    tipo: conoscenza
+    testo: 'Apparato fonatorio e voce: anatomia e fisiologia della voce. Strumenti musicali: tecniche, storia, classificazione.
+      Elementi di grammatica musicale: durata, altezza, ritmi semplici e notazione. Forme musicali: struttura e
+      analisi delle forme musicali. Evoluzione storica della musica: principali compositori e opere, relazione fra
+      storia della musica e cultura. Fondamenti di antropologia della musica: musica e cultura. Conoscenza dei software
+      per la produzione musicale digitale, strumenti per la creazione e l''editing di podcast e piattaforme di video
+      editing.'

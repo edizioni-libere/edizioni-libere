@@ -1,0 +1,145 @@
+# Mappa curricolare — Lingua inglese, primaria
+# Testo ufficiale del DM 9 dicembre 2025, n. 221 (GU n. 21 del 27 gennaio 2026), ricavato
+# automaticamente da curricoli/fonti/dm-221-2025.txt con tools/indicazioni.py: non modificare a mano.
+
+id: primo-ciclo-2025/inglese-primaria
+disciplina: inglese
+ordine: primaria
+classi:
+- 1
+- 2
+- 3
+- 4
+- 5
+prefisso: ING-P
+testo_ufficiale: true
+riferimento:
+  norma: DM 9 dicembre 2025, n. 221
+  gazzetta: GU Serie Generale n. 21 del 27 gennaio 2026
+  url: https://www.gazzettaufficiale.it/eli/id/2026/01/27/26G00021/sg
+  in_vigore: '2026-02-11'
+  applicazione: dalle classi prime di primaria e secondaria di primo grado, a.s. 2026/27
+codici:
+  ING-P.T1:
+    tipo: traguardo
+    testo: Comprendere e rispondere a stimoli orali e scritti. Utilizzare strategie di ascolto e lettura per comprendere
+      e rispondere a messaggi relativi a contesti quotidiani, personali e familiari.
+  ING-P.T2:
+    tipo: traguardo
+    testo: Utilizzare il lessico e le strutture linguistiche di base per la comunicazione quotidiana. Impiegare
+      un repertorio lessicale e strutture linguistiche di base per esprimere bisogni, desideri e informazioni in
+      situazioni comuni.
+  ING-P.T3:
+    tipo: traguardo
+    testo: Interagire in contesti sociali. Partecipare attivamente a giochi e attività di gruppo utilizzando espressioni
+      in lingua inglese appropriate al contesto.
+  ING-P.T4:
+    tipo: traguardo
+    testo: Riconoscere e comprendere elementi culturali. Identificare e confrontare aspetti culturali dei paesi
+      anglofoni, ivi compresa la loro natura multietnica, comprendendone le differenze e le similitudini con la
+      propria cultura.
+  ING-P.T5:
+    tipo: traguardo
+    testo: Utilizzare una corretta pronuncia e intonazione. Sviluppare un adeguato sistema fonologico e l'uso di
+      elementi prosodici dell'inglese, tali da consentire di esprimersi in modo chiaro e comprensibile.
+  ING-P3.ASC:
+    tipo: obiettivo
+    testo: Ascolto (comprensione orale)
+    voci:
+    - Individuare e produrre suoni.
+    - Abbinare suoni e parole (fonemi-grafemi).
+    - Conoscere e comprendere vocaboli, istruzioni, espressioni e frasi di uso quotidiano, relativi a sé stessi,
+      ai compagni, alla famiglia.
+    - Individuare, numerare e classificare gli oggetti.
+    entro_classe: 3
+  ING-P3.PAR:
+    tipo: obiettivo
+    testo: Parlato (produzione e interazione orale)
+    voci:
+    - Produrre frasi riferite ad oggetti, luoghi, persone, situazioni note.
+    - Interagire con un compagno per presentarsi e/o giocare, utilizzando espressioni e frasi memorizzate adatte
+      alla situazione
+    entro_classe: 3
+  ING-P3.LET:
+    tipo: obiettivo
+    testo: Lettura (comprensione scritta)
+    voci:
+    - Comprendere testi di cartoline, biglietti e brevi messaggi, accompagnati preferibilmente da supporti visivi
+      o sonori, cogliendo parole e frasi già acquisite a livello orale.
+    - Individuare, numerare e classificare gli oggetti.
+    entro_classe: 3
+  ING-P3.SCR:
+    tipo: obiettivo
+    testo: Scrittura (produzione scritta)
+    voci:
+    - Scrivere parole e semplici frasi di uso quotidiano attinenti alle attività svolte in classe e a interessi
+      personali e del gruppo.
+    - Individuare, numerare e classificare gli oggetti.
+    entro_classe: 3
+  ING-P5.ASC:
+    tipo: obiettivo
+    testo: Ascolto (comprensione orale)
+    voci:
+    - Comprendere brevi dialoghi, istruzioni, espressioni e frasi di uso quotidiano, se pronunciate chiaramente,
+      e identificare il tema generale di un discorso in cui si parla di argomenti conosciuti.
+    - Comprendere brevi testi multimediali identificandone parole chiave e il senso generale.
+    entro_classe: 5
+  ING-P5.PAR:
+    tipo: obiettivo
+    testo: Parlato (produzione e interazione orale)
+    voci:
+    - Descrivere persone, luoghi e oggetti familiari utilizzando parole e frasi già incontrate ascoltando e/o leggendo.
+    - Comunicare semplici informazioni afferenti alla sfera personale, integrando il significato di ciò che si dice
+      con mimica e gesti.
+    - Interagire con un compagno o un adulto, utilizzando espressioni e frasi adatte alla situazione.
+    entro_classe: 5
+  ING-P5.LET:
+    tipo: obiettivo
+    testo: Lettura (comprensione scritta)
+    voci:
+    - Leggere e comprendere brevi e semplici testi, accompagnati preferibilmente da supporti visivi, cogliendo il
+      loro significato globale e identificando parole e frasi familiari.
+    entro_classe: 5
+  ING-P5.SCR:
+    tipo: obiettivo
+    testo: Scrittura (produzione scritta)
+    voci:
+    - Scrivere messaggi semplici e brevi per presentarsi, per fare gli auguri, per ringraziare o invitare qualcuno,
+      per chiedere o dare notizie, per fornire brevi descrizioni di persone, luoghi e avvenimenti, ecc.
+    entro_classe: 5
+  ING-P5.RIF:
+    tipo: obiettivo
+    testo: Riflessione-metacognizione sulla lingua e sull'apprendimento
+    voci:
+    - Osservare coppie di parole simili come suono, distinguendone il significato.
+    - Osservare parole ed espressioni nei contesti d'uso, cogliendone i rapporti di significato.
+    - Osservare la struttura delle frasi, mettendo in relazione costrutti e intenzioni comunicative.
+    - Riconoscere che cosa si e' appreso e cosa si dovrà apprendere.
+    - Acquisire consapevolezza che esistono lingue e culture diverse.
+    entro_classe: 5
+  ING-P.K1:
+    tipo: conoscenza
+    testo: La conoscenza della fonologia e della scrittura prevede l'apprendimento dell'alfabeto, dei principali
+      fonemi della lingua inglese e dell'associazione tra fonemi e grafemi. Gli studenti imparano a riconoscere
+      e riprodurre suoni, parole e semplici strutture linguistiche, sviluppando gradualmente la capacità di leggere
+      e scrivere testi brevi e di uso quotidiano. L'area delle funzioni comunicative e interazioni di base comprende
+      espressioni e formule di saluto, presentazione e scambio di informazioni personali, richieste e risposte in
+      contesti quotidiani. Gli studenti acquisiscono la capacità di comprendere e seguire istruzioni semplici, partecipare
+      a conversazioni di base, chiedere e dare permessi, esprimere gusti e preferenze, e descrivere persone, luoghi
+      e oggetti.
+  ING-P.K2:
+    tipo: conoscenza
+    testo: Il lessico si sviluppa gradualmente, includendo inizialmente parole legate ai colori, ai numeri, agli
+      oggetti di uso comune e agli ambienti familiari e scolastici. Successivamente, si amplia per comprendere termini
+      relativi al tempo atmosferico, agli orari, ai giorni, ai mesi, alle stagioni, alla descrizione di persone
+      e luoghi, fino ad arrivare a concetti più articolati come il sistema monetario inglese e americano e il vocabolario
+      legato all'alimentazione e alla vita quotidiana. L'apprendimento delle strutture grammaticali si concentra
+      sulle basi della lingua, includendo l'uso del Present Simple dei verbi principali (to be, to have, can), i
+      verbi di uso comune al Present Simple e Present Continuous, i pronomi personali soggetto e gli aggettivi possessivi,
+      dimostrativi e interrogativi (per la selezione completa delle strutture lessico-grammaticali si rimanda a
+      QCER e al QCERVC). Questi elementi permettono agli studenti di formulare frasi semplici e comunicare in modo
+      efficace. L'area della cultura, civiltà e lifestyle introduce gli studenti alle principali festività, tradizioni
+      e caratteristiche culturali dei Paesi anglofoni, tenendo anche conto della loro realtà multietnica e multiculturale.
+      Attraverso l'uso di materiali autentici, racconti, giochi ed esercizi interattivi, gli studenti acquisiscono
+      una maggiore consapevolezza delle diversità linguistiche e culturali, sviluppando un atteggiamento di apertura
+      e curiosità verso il mondo anglofono.

@@ -14,22 +14,22 @@ durata_ore: 6
 profilo: base
 autori:
   - Federico Gianoli
-licenza: CC-BY-4.0
+licenza: CC-BY-SA-4.0
 codici:
   - GEO-S1.T2
   - GEO-S1.T3
   - GEO-S1.PAE
   - GEO-S1.REL
   - GEO-S1.K2
-  - GEO-S1.K3
   - GEO-S1.K5
+  - GEO-S1.K4
 prerequisiti:
   - geografia/orientamento-carte
 immagini:
   - file: ../immagini/fasce-pianura.svg
     alt: 'Sezione schematica della pianura veneta dalle Alpi al mare: alta pianura ghiaiosa, risorgive, bassa pianura argillosa.'
     autore: Federico Gianoli
-    licenza: propria-CC-BY-4.0
+    licenza: propria-CC-BY-SA-4.0
     fonte: Disegno originale del progetto Edizioni Libere
 fonti:
   - id: ispra-consumo-suolo

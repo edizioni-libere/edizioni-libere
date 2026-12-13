@@ -15,7 +15,7 @@ classe:
 lingua: it
 autori:
   - Federico Gianoli
-licenza: CC-BY-4.0
+licenza: CC-BY-SA-4.0
 collocazione: fine
 codici:
   - GEO-S1.ORI

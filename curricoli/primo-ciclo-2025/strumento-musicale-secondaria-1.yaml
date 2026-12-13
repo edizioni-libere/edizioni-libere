@@ -1,0 +1,171 @@
+# Mappa curricolare — Strumento musicale (percorsi a indirizzo musicale), secondaria 1
+# Testo ufficiale del DM 9 dicembre 2025, n. 221 (GU n. 21 del 27 gennaio 2026), ricavato
+# automaticamente da curricoli/fonti/dm-221-2025.txt con tools/indicazioni.py: non modificare a mano.
+
+id: primo-ciclo-2025/strumento-musicale-secondaria-1
+disciplina: strumento-musicale
+ordine: secondaria-1
+classi:
+- 1
+- 2
+- 3
+prefisso: STM-S1
+testo_ufficiale: true
+riferimento:
+  norma: DM 9 dicembre 2025, n. 221
+  gazzetta: GU Serie Generale n. 21 del 27 gennaio 2026
+  url: https://www.gazzettaufficiale.it/eli/id/2026/01/27/26G00021/sg
+  in_vigore: '2026-02-11'
+  applicazione: dalle classi prime di primaria e secondaria di primo grado, a.s. 2026/27
+codici:
+  STM-S1.T1:
+    tipo: traguardo
+    testo: 'Percezione e analisi: Comprendere gli elementi costitutivi del linguaggio musicale e le loro relazioni
+      strutturali all''ascolto (andamento metrico, cellule ritmiche, profili melodici e strutture intervallari,
+      identificando inoltre le fondamentali relazioni armoniche e la loro funzione strutturale).'
+    nucleo: Al termine della classe terza, l'allievo sarà in grado di
+  STM-S1.T2:
+    tipo: traguardo
+    testo: 'Decodifica e applicazione: Decodificare la notazione musicale convenzionale e applicarla nella pratica
+      esecutiva in modo espressivo e coerente con il contesto musicale del brano.'
+    nucleo: Al termine della classe terza, l'allievo sarà in grado di
+  STM-S1.T3:
+    tipo: traguardo
+    testo: 'Esecuzione e interpretazione: Eseguire e interpretare brani musicali con consapevolezza tecnica ed espressiva,
+      comprendendone la struttura e il contesto.'
+    nucleo: Al termine della classe terza, l'allievo sarà in grado di
+  STM-S1.T4:
+    tipo: traguardo
+    testo: 'Collaborazione, esplorazione, interazione: Interagire musicalmente in contesti collettivi, contribuendo
+      alla realizzazione di performance efficaci, anche attraverso l''esplorazione delle possibilità espressive
+      dello strumento e lo sviluppo di idee musicali creative basato su semplici principi improvvisativi e compositivi.'
+    nucleo: Al termine della classe terza, l'allievo sarà in grado di
+  STM-S1.PER:
+    tipo: obiettivo
+    testo: Percezione e analisi
+    voci:
+    - 'Discriminare attraverso l''ascolto le caratteristiche del suono: altezza, intensità, timbro, durata.'
+    - Riconoscere e discriminare all'ascolto cellule ritmiche, profili melodici e frasi musicali, identificando
+      andamenti metrici semplici.
+    - Individuare all'ascolto basilari strutture armoniche e semplici progressioni.
+    - Descrivere all'ascolto brani musicali individuando elementi formali di base, strumenti musicali, andamento
+      ritmico e melodico, e riconoscendo idee tematiche.
+  STM-S1.DEC:
+    tipo: obiettivo
+    testo: Decodifica della notazione
+    voci:
+    - Leggere la musica interpretando la notazione convenzionale e i basilari segni di intonazione, ritmo, durata,
+      dinamica, articolazione, espressione.
+    - Utilizzare la notazione convenzionale per trascrivere semplici elementi musicali ascoltati (cellule ritmiche
+      e brevi melodie).
+  STM-S1.ESE:
+    tipo: obiettivo
+    testo: Esecuzione e interpretazione
+    voci:
+    - Esplorare le possibilità espressive dello strumento attraverso la sperimentazione di diverse sonorità e tecniche
+      di produzione del suono.
+    - Eseguire correttamente i simboli del codice di scrittura musicale relativi a intonazione, ritmo, durata, dinamica,
+      articolazione ed espressione.
+    - Eseguire studi e brani di epoche, generi e stili differenti, dimostrando controllo tecnico di base e consapevolezza
+      interpretativa.
+    - Partecipare attivamente all'esecuzione collettiva di brani vocali e strumentali di epoche, generi e stili
+      differenti, dimostrando coordinazione ritmica e intonazione, e contribuendo all'equilibrio sonoro dell'ensemble.
+  STM-S1.COL:
+    tipo: obiettivo
+    testo: Collaborazione, esplorazione, interazione
+    voci:
+    - Ascoltare attivamente gli altri esecutori in contesti di musica d'insieme.
+    - Coordinare la propria esecuzione con quella degli altri, rispettando ruoli e dinamiche di gruppo.
+    - Contribuire alla realizzazione di performance musicali efficaci, comunicando musicalmente con gli altri membri
+      dell'ensemble.
+    - Creare semplici variazioni ritmico-melodiche su materiali dati.
+    - Realizzare semplici improvvisazioni su strutture armoniche di base, esprimendo idee musicali personali.
+    - Comporre brevi brani musicali utilizzando elementi di base del linguaggio musicale.
+  STM-S1.STR:
+    tipo: obiettivo
+    testo: Strumenti ad arco
+    voci:
+    - Descrivere le caratteristiche organologiche basilari dello strumento.
+    - Dimostrare l'acquisizione di una naturale postura del corpo e delle mani, volta alla gestione consapevole
+      della produzione del suono e ad una corretta gestione oculo-manuale.
+    - 'Controllare in modo basilare le articolazioni dell''arto destro: spalla, gomito, polso, dita con movimenti
+      orizzontali e verticali.'
+    - Controllare la condotta dell'arco in funzione dell'intensità e della durata dei suoni.
+    - 'Conoscere e saper riprodurre i principali colpi d''arco: detachè alla metà, punta e tallone; staccato, portato,
+      martellato; legato con passaggi di corda.'
+    - Controllare l'intonazione nell'utilizzo di tutte le disposizioni delle dita della mano sinistra e delle posizioni
+      più semplici.
+    - Eseguire un repertorio di studi e brani di epoche, generi e stili differenti, interpretando segni dinamici,
+      timbrici, di durata e di tempo e dimostrando corretto assetto psico-fisico.
+    - Dimostrare di possedere un basilare metodo di studio basato sull'utilizzo della voce per il miglioramento
+      dell'intonazione e dell'interpretazione, sull'uso attivo del metronomo, sull'ascolto.
+  STM-S1.STR2:
+    tipo: obiettivo
+    testo: Strumenti a fiato
+    voci:
+    - Descrivere le caratteristiche organologiche basilari dello strumento.
+    - Dimostrare l'acquisizione di una naturale postura del corpo e delle mani, volta alla gestione consapevole
+      della produzione del suono e ad una corretta gestione oculo-manuale.
+    - Controllare l'emissione attraverso una posizione naturale delle labbra.
+    - 'Riprodurre le principali tecniche di articolazione e attacco del suono: legato, staccato, tenuto, tratteggiato.'
+    - Controllare l'intonazione nell'utilizzo di tutte le articolazioni, sviluppando un'ampia gamma dinamica e di
+      registro.
+    - Eseguire un repertorio di studi e brani di epoche, generi e stili differenti, interpretando segni dinamici,
+      timbrici, di durata e di tempo e dimostrando corretto assetto psico-fisico.
+    - Dimostrare di possedere un basilare metodo di studio basato sull'utilizzo della voce per il miglioramento
+      dell'intonazione e dell'interpretazione, sull'uso attivo del metronomo, sull'ascolto.
+  STM-S1.STR3:
+    tipo: obiettivo
+    testo: Strumenti a tastiera e percussioni
+    voci:
+    - Descrivere le caratteristiche organologiche basilari dello strumento.
+    - Dimostrare l'acquisizione di una naturale postura del corpo e delle mani, volta alla gestione consapevole
+      della produzione del suono e ad una corretta gestione oculo-manuale.
+    - 'Utilizzare le principali tecniche di produzione del suono:'
+    - per il pianoforte - tecnica delle 5 dita, scale diatoniche e cromatiche, arpeggi, ottave, coordinazione e
+      indipendenza delle mani, controllo dinamico e timbrico.
+    - per la fisarmonica - tecnica dei fondamentali delle tastiere, tra cui scale e arpeggi, coordinazione e indipendenza
+      delle mani, controllo dinamico, uso corretto dei registri in relazione all'altezza del suono, uso del mantice
+      e di entrambe le tastiere, in particolare per la tastiera sinistra sia note singole che bassi e accordi precomposti.
+    - per le percussioni - principali tecniche di produzione del suono per tamburo, drumset, timpani, strumenti
+      a tastiera (vibrafono, xilofono, marimba e glockenspiel), strumenti accessori (grancassa, piatti a due, triangolo,
+      tamburo basco), principali rudiments, scale diatoniche, cromatiche e arpeggi, coordinazione e indipendenza
+      delle mani, controllo dinamico e timbrico.
+    - Dimostrare l'acquisizione di una naturale posizione del corpo durante la produzione del suono.
+    - Eseguire le principali articolazioni (legato, staccato, accentato, marcato), dimostrando l'acquisizione di
+      un'ampia gamma dinamica.
+    - Eseguire un repertorio di studi e brani di epoche, generi e stili differenti, interpretando segni dinamici,
+      timbrici, di durata e di tempo e dimostrando corretto assetto psico-fisico.
+    - Dimostrare di possedere un basilare metodo di studio basato sull'utilizzo della voce per il miglioramento
+      dell'intonazione e dell'interpretazione, sull'uso attivo del metronomo, sull'ascolto.
+  STM-S1.STR4:
+    tipo: obiettivo
+    testo: Strumenti a corde pizzicate
+    voci:
+    - Descrivere le caratteristiche organologiche basilari dello strumento.
+    - Dimostrare l'acquisizione di una naturale postura del corpo e delle mani, volta alla gestione consapevole
+      della produzione del suono e ad una corretta gestione oculo-manuale.
+    - 'Utilizzare le principali tecniche di produzione del suono:'
+    - arpa - impostazione delle mani; orientamento sulla cordiera; controllo e sviluppo tecnico; sviluppo dell'articolazione;
+      gesto esecutivo; arpeggi e scale con applicazione della tecnica della voltata; suoni armonici, strisciati,
+      smorzati.
+    - chitarra - postura e tecniche di impugnatura e movimento delle mani; scale e arpeggi; accordi tipici dello
+      strumento e cadenze; suoni armonici, glissato, pizzicato ed effetti percussivi;
+    - Dimostrare l'acquisizione del controllo delle principali articolazioni, sviluppando così un'ampia gamma dinamica
+      e di registro.
+    - Eseguire un repertorio di studi e brani di epoche, generi e stili differenti, interpretando segni dinamici,
+      timbrici, di durata e di tempo e dimostrando corretto assetto psico-fisico.
+    - Dimostrare di possedere un basilare metodo di studio basato sull'utilizzo della voce per il miglioramento
+      dell'intonazione e dell'interpretazione, sull'uso attivo del metronomo, sull'ascolto.
+  STM-S1.K1:
+    tipo: conoscenza
+    testo: 'Gli elementi fondamentali del suono: altezza, intensità, timbro, durata. Gli elementi costitutivi del
+      linguaggio musicale: ritmo (cellule ritmiche, andamento metrico, indicazioni di tempo, figure e valori musicali,
+      pause, accenti), melodia (profili melodici, intervalli di base, frasi musicali), armonia (fondamentali relazioni
+      armoniche), dinamica ed espressione (segni dinamici, agogici, di espressione e di articolazione), forma (semplici
+      strutture formali e segni di ripetizione). Principi di base della notazione musicale convenzionale: il pentagramma,
+      le chiavi, le note e le alterazioni; le figure e le pause; le indicazioni di tempo e la misura; i segni dinamici,
+      di articolazione e di espressione. Caratteristiche organologiche basilari dello strumento e principi di produzione
+      del suono. Principi fondamentali dell''esecuzione e interpretazione musicale: postura, impostazione, controllo
+      del gesto, tecnica strumentale, importanza dell''ascolto e dell''interazione nella musica d''insieme, sviluppo
+      del ritmo collettivo e della comunicazione non verbale.'

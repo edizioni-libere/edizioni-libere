@@ -1,0 +1,193 @@
+# Mappa curricolare — Italiano, secondaria 1
+# Testo ufficiale del DM 9 dicembre 2025, n. 221 (GU n. 21 del 27 gennaio 2026), ricavato
+# automaticamente da curricoli/fonti/dm-221-2025.txt con tools/indicazioni.py: non modificare a mano.
+
+id: primo-ciclo-2025/italiano-secondaria-1
+disciplina: italiano
+ordine: secondaria-1
+classi:
+- 1
+- 2
+- 3
+prefisso: ITA-S1
+testo_ufficiale: true
+riferimento:
+  norma: DM 9 dicembre 2025, n. 221
+  gazzetta: GU Serie Generale n. 21 del 27 gennaio 2026
+  url: https://www.gazzettaufficiale.it/eli/id/2026/01/27/26G00021/sg
+  in_vigore: '2026-02-11'
+  applicazione: dalle classi prime di primaria e secondaria di primo grado, a.s. 2026/27
+codici:
+  ITA-S1.T1:
+    tipo: traguardo
+    testo: Comprendere. Possedere la lingua in maniera tale da comprendere testi anche complessi; essere in grado
+      di gerarchizzare le informazioni che essi trasmettono e di cogliere l'intenzione dell'emittente.
+    nucleo: Lingua e letteratura
+  ITA-S1.T2:
+    tipo: traguardo
+    testo: Ordinare le conoscenze. Confrontare informazioni ricavabili da più fonti, selezionando quelle ritenute
+      più significative; riformulare in modo sintetico le informazioni selezionate e riorganizzarle in modo personale
+      (liste di argomenti, riassunti, schemi, mappe, tabelle).
+    nucleo: Lingua e letteratura
+  ITA-S1.T3:
+    tipo: traguardo
+    testo: Riconoscere i tipi testuali. Imparare a riconoscere le caratteristiche dei principali tipi testuali (narrativi,
+      poetici, drammatici, descrittivi, regolativi, espositivi, argomentativi).
+    nucleo: Lingua e letteratura
+  ITA-S1.T4:
+    tipo: traguardo
+    testo: 'Leggere e interpretare. Leggere autonomamente testi complessi, anche in forma integrale, comprendendo
+      ciò che essi vogliono comunicare: raccontare una storia; descrivere una situazione, un carattere, un oggetto;
+      comunicare un sentimento; dare un''informazione; articolare un''argomentazione.'
+    nucleo: Lingua e letteratura
+  ITA-S1.T5:
+    tipo: traguardo
+    testo: Scrivere, rielaborare, riassumere. Scrivere in maniera corretta testi 'liberì oppure testi che prendano
+      spunto da fonti saggistiche, letterarie, figurative, musicali, audiovisive; descrivere una situazione, un
+      carattere, un oggetto, un luogo in maniera appropriata; saper riassumere un testo producendo un elaborato
+      adeguato alla situazione, all'argomento, allo scopo, al destinatario, e curato nella veste grafica. Saper
+      parlare con gli altri di un testo dopo averlo letto, non solo mettendolo in relazione con la propria esperienza
+      di vita ma anche apprezzandone l'apertura nei confronti del mondo, delle esperienze altrui, delle culture
+      diverse dalla propria.
+    nucleo: Lingua e letteratura
+  ITA-S1.LIN:
+    tipo: obiettivo
+    testo: Lingua e letteratura
+    voci:
+    - Lessico. Riconoscere le principali relazioni fra i significati delle parole (sinonimi e contrari; iponimi
+      e iperonimi); organizzare il lessico in famiglie lessicali; consultare in modo consapevole il vocabolario
+      della lingua italiana.
+    - L'analisi logica. Esaminare e conoscere struttura e funzioni delle varie parti di una frase complessa. Riconoscere
+      errori e fallacie logiche. Saper analizzare la struttura semantica di una frase, identificando il soggetto,
+      il predicato, gli oggetti (diretti e indiretti), gli aggettivi attributivi e tutti gli altri elementi che
+      la compongono.
+    - La frase e la sua struttura. Riconoscere l'organizzazione logico-sintattica della frase, inclusa la gerarchia
+      dei costituenti; saper trasformare le frasi in interrogative, dirette e indirette, e il discorso diretto in
+      indiretto (e viceversa); riconoscere le parti del discorso, i connettivi sintattici e testuali, tutti i segni
+      interpuntivi e la loro funzione per l'articolazione informativa del testo (oltre a quelli già indicati per
+      la scuola primaria, anche, i puntini di sospensione, le parentesi tonde e quadre, i trattini, la varietà delle
+      virgolette, virgolette singole, inglesi, angolari "a caporale", da utilizzare per le citazioni, per il discorso
+      riportato, o anche in funzione metalinguistica); saper riflettere sui propri errori tipici e sugli errori
+      comuni, segnalati dall'insegnante, allo scopo di imparare ad autocorreggerli nella produzione scritta e orale.
+    - 'Esaminare le funzioni degli atti linguistici: funzioni illocutorie (descrittiva, direttiva, interrogativa,
+      espressiva, performativa); funzioni perlocutorie.'
+    - Ascoltare, rielaborare, parlare. Riconoscere, all'ascolto, gli elementi sonori caratteristici dei testi poetici;
+      essere in grado di prendere appunti durante una lezione o una relazione, e di rielaborare poi questi appunti
+      in una forma discorsiva adeguata; saper raccontare oralmente esperienze personali o fatti noti, selezionando
+      informazioni significative in base allo scopo, ordinandole in base a un criterio logico-cronologico, esplicitandole
+      in modo chiaro adoperando un registro adeguato all'argomento e alla situazione; saper intervenire in una discussione
+      rispettando tempi e turni di parola, tenendo conto del destinatario ed eventualmente riformulando il proprio
+      punto di vista alla luce delle reazioni degli interlocutori.
+    - Leggere, interpretare. Leggere ad alta voce in modo espressivo testi noti, adoperando l'intonazione e le pause
+      in maniera tale da permettere a chi ascolta di capire; leggere silenziosamente testi di varia natura e provenienza
+      adottando semplici tecniche di aiuto alla comprensione (sottolineature, note a margine, appunti); ricavare
+      informazioni da un testo per documentarsi su uno specifico argomento; confrontare, su un medesimo argomento,
+      informazioni ricavabili da più fonti, selezionando quelle ritenute più significative; comprendere testi letterari
+      di vario tipo e forma (racconti, novelle, romanzi, poesie, testi teatrali), letti per brani ma anche integralmente,
+      e riflettere sulle caratteristiche dei vari personaggi, sull'ambientazione spaziale e temporale, sul genere
+      cui appartiene il testo e sulle tecniche impiegate dall'autore, senza però eccessi analitici e nomenclatori.
+    - Scrivere. Organizzare le informazioni su un dato argomento in liste, mappe, scalette; rispettare le convenzioni
+      grafiche correnti nella redazione di testi scritti (rispetto dei margini, dell'impaginazione, dei titoli);
+      scrivere testi argomentativi e creativi in maniera corretta sotto il profilo ortografico, morfosintattico
+      e lessicale, adoperando sia carta e penna sia i programmi di videoscrittura; riassumere per iscritto un testo,
+      per esempio un articolo di giornale o un paragrafo di un libro; adoperare, nei propri testi, parti di testi
+      prodotti da altri sotto forma di citazione esplicita o di parafrasi.
+  ITA-S1.K1:
+    tipo: conoscenza
+    testo: 'Non andrà trascurata l''oralità. L''allievo saprà ascoltare testi prodotti da altri, anche trasmessi
+      dai media, riconoscendone scopo, argomento, informazioni principali e punto di vista dell''emittente; dovrà
+      essere in grado di intervenire in una conversazione o in una discussione rispettando tempi e turni di parola
+      e fornendo un contributo, applicando anche tecniche di supporto alla comprensione (prendere appunti, costruire
+      brevi frasi riassuntive, adoperare segni convenzionali). La lettura, con pause e intonazioni adatte a evidenziare
+      lo sviluppo del testo, dovrà essere ormai un''abilità acquisita. Nella scuola, la lettura ad alta voce e''
+      pratica prevalente, ma non si deve trascurare l''importanza della lettura mentale o silenziosa finalizzata
+      alla comprensione profonda del testo proposto. Sempre più importanza acquisisce la capacità di leggere grafici
+      o pagine web con dati e statistiche, rispondendo a test e a batterie di domande utilizzando un tempo prestabilito.
+      Nella scrittura, l''allievo imparerà: ad applicare le procedure di ideazione, pianificazione, stesura e revisione
+      del testo; a servirsi di strumenti per l''organizzazione delle idee (mappe, scalette); a utilizzare strumenti
+      per la revisione in vista della stesura definitiva; a rispettare le convenzioni grafiche. La scrittura manuale
+      dovrà essere favorita e utilizzata, senza imporre un modello grafico troppo vincolante, ma richiamando alle
+      esigenze di necessaria chiarezza, anche nell''uso del corsivo. Potrà essere usata la scrittura da tastiera,
+      illustrando anzi le sue varietà e possibilità, la ricchezza dei caratteri offerti, la comodità di certi automatismi,
+      ma non dovrà mai essere abbandonata la scrittura manuale corsiva, come già richiamato in premessa generale.
+      La funzione delle sillabe nell''uso metrico-poetico; l''accento tonico e le parole piane, tronche o sdrucciole;
+      le parole atone; l''elisione e il troncamento; i segni di punteggiatura o paragrafematici e il loro funzionamento
+      come indicatori sintattici e logici, e come aiuto per la lettura.'
+  ITA-S1.K2:
+    tipo: conoscenza
+    testo: 'Nella scuola secondaria di primo grado l''impegno principale seguita ad essere quello che era nella
+      scuola primaria: affinare le capacità di lettura e di scrittura; in più, imparare a valutare la qualità di
+      un testo, e a distinguere tra testi letterari e non letterari. Sarà opportuno leggere insieme agli studenti,
+      in classe, ad alta voce, e far leggere loro a casa testi di buona qualità, sia che si tratti di testi argomentativi
+      sia che si tratti di testi creativi. La lettura di brani di opere quali l''epica classica (Omero più di Virgilio),
+      la mitologia greca, le saghe nordiche; ma anche i romanzi cavallereschi medievali e rinascimentali, dal ciclo
+      di re Artù all'' Orlando Furioso di Ariosto, incoraggiando sempre il confronto con la loro resa teatrale,
+      cinematografica, televisiva, fumettistica. Il confronto con le loro trasposizioni teatrali, cinematografiche
+      e fumettistiche aiuta inoltre a sviluppare un approccio comparativo e critico ai diversi linguaggi espressivi.'
+  ITA-S1.K3:
+    tipo: conoscenza
+    testo: 'Oltre che nelle antologie scolastiche, non e'' difficile trovare in biblioteca o in rete testi adatti
+      al pubblico degli adolescenti, anche prelevandoli dal repertorio del graphic novel e della letteratura giovanile.
+      Ma i classici moderni, letti integralmente in classe o a casa, sono sempre una buona opzione: per esempio
+      il Pinocchio di Collodi, i romanzi di Verne, Stevenson, H.G. Wells, Agatha Christie, Calvino, Buzzati, Saint-Exupery,
+      Orwell, Asimov, Stephen King, Benni, Neil Gaiman, J.K. Rowling; senza sottovalutare le potenzialità del racconto
+      breve di autori italiani come Sciascia, Bilenchi, Ortese, Fenoglio, Primo Levi. Si tratta solo di esempi:
+      l''insegnante potrà assecondare le inclinazioni della classe selezionando classici e nuovi classici nei generi
+      preferiti, includendo il poliziesco, la fantascienza, il fantasy e l''urban fantasy, la narrativa di avventura.
+      Non e'' necessario fissare un ''canone italianò, bensì scegliere buoni libri che da un lato possano suscitare
+      discussioni e approfondimenti su temi interessanti, e dall''altro avviare all''analisi del testo narrativo
+      (per esempio, leggere con attenzione un racconto poliziesco significa capire come si costruisce una trama,
+      quali funzioni hanno i personaggi, come si genera la suspense; il racconto di fantascienza stimola ad immaginare
+      mondi possibili, e così via). In un periodo della formazione delicato com''e'' quello della preadolescenza,
+      queste indicazioni - si ribadisce, meramente esemplificative - mirano sia alla formazione di un immaginario
+      (e dunque alla lettura come piacere, il piacere che può dare la scoperta di mondi d''invenzione) sia a trasmettere
+      agli studenti una prima consapevolezza di ciò che e'' e di come funziona la buona letteratura. Né ovviamente
+      i testi narrativi esauriscono il repertorio delle letture raccomandabili: l''insegnante potrà ricorrere utilmente
+      a brevi saggi, articoli di giornale, brani di biografie o autobiografie, o di testi teatrali (che potranno
+      essere letti o messi in scena dagli studenti), o testi destinati all''intonazione musicale (inni, melodramma,
+      canzoni pop). Per far sì che gli studenti capiscano che la letteratura (e in generale la buona scrittura)
+      non e'' solo una disciplina scolastica ma una pratica viva e vitale, può essere utile organizzare incontri
+      con autori e autrici di libri adatti alla loro età, incontri gestiti dagli studenti stessi secondo la modalità
+      della presentazione e dell''intervista. Naturalmente, a fronte di una materia virtualmente sconfinata, occorre
+      che l''insegnante selezioni di anno in anno percorsi che contemplino un numero limitato di testi e autori
+      scelti tra quelli che si suppone possano interessare gli studenti: soprattutto a questo stadio dell''istruzione
+      bisogna evitare il feticcio della ''infarinaturà. L''allenamento alla lettura già avviato alla scuola primaria
+      proseguirà dunque con la lettura integrale di almeno tre libri all''anno, restando fermo il proposito di migliorare
+      la padronanza della lingua scritta e parlata e di abituare lo studente alla lettura di testi di buona qualità.
+      Di questi libri sarà utile parlare in classe, insieme, per esempio chiedendo agli studenti di consigliare
+      o sconsigliare il tale o talaltro libro ai propri compagni, argomentando il proprio parere in maniera chiara
+      ed efficace; oppure incoraggiando racconti alternativi, rielaborazioni, scambi di personaggi e manipolazioni
+      delle trame, o rielaborazioni figurative o in forma di fumetto, anche con strumenti multimediali (ma senza
+      eccessi: la parola, scritta e letta, resta la cosa più importante).'
+  ITA-S1.K4:
+    tipo: conoscenza
+    testo: 'Studiare, esporre. Nella secondaria di primo grado e'' opportuno che gli studenti imparino a studiare,
+      e che quindi qualche ora di lezione venga spesa in vista di questo obiettivo: come si prendono appunti? Come
+      si legge con la dovuta attenzione un testo? Soprattutto: come si organizza un''esposizione orale in classe?
+      Parlare in pubblico di un argomento che si e'' studiato e che quindi si suppone noto, mentre i compagni e
+      l''insegnante ascoltano, e'' un''abilità che manca non solo agli studenti ma anche a molti adulti, e che invece
+      e'' bene cominciare ad acquisire negli anni della formazione. Si può perciò affidare a uno o a più studenti
+      il compito di presentare ai compagni un determinato argomento, o una scheda di approfondimento, anche in forma
+      multimediale, e poi discutere insieme di come l''esposizione possa essere migliorata, arricchita, resa più
+      chiara.'
+  ITA-S1.K5:
+    tipo: conoscenza
+    testo: 'Discernere. Altrettanto importante e'' cominciare a ragionare sull''attendibilità delle fonti, cioè,
+      distinguere le fonti attendibili da quelle che non lo sono. Sarà perciò opportuno che gli studenti imparino
+      a distinguere tra siti più o meno attendibili, tra voci più o meno informate, e che imparino a valutare la
+      qualità delle risposte date dall''IA ai loro quesiti. A questo scopo, una lezione utile e'' una visita alla
+      biblioteca scolastica, o a quella del quartiere: si gira tra gli scaffali, si prendono in mano i libri, si
+      acquisisce familiarità con i dizionari, le enciclopedie, si prende confidenza con il metodo di catalogazione
+      dei libri. Molti studenti non sono mai entrati in una biblioteca, hanno paura di entrarci, non hanno una tessera,
+      non sanno che in biblioteca possono trovare non solo libri ma anche periodici, giornali, fumetti: e'' bene
+      che l''insegnante li aiuti a prendere confidenza con questo fondamentale ambiente di apprendimento.'
+  ITA-S1.K6:
+    tipo: conoscenza
+    testo: Usare bene la rete. Ancora più importante e' imparare a usare bene la rete. Bene, vale a dire in modo
+      da sfruttarla con intelligenza per ricavarne informazioni attendibili e contenuti interessanti. È un compito
+      difficile, perché naturalmente gli studenti usano la rete a tutt'altro scopo, ma e' un tentativo che va fatto,
+      e che può avere successo. Dal momento che gli alunni per lo più ignorano i giornali di carta, vanno indirizzati
+      ai siti dei giornali più autorevoli (dato che imparano almeno una lingua straniera, anche a quelli scritti
+      in quella lingua), e poi guidati nell'uso di applicazioni come RaiPlay o RaiPlayRadio, che contengono moltissimo
+      materiale relativo alla letteratura (interviste agli scrittori, programmi culturali eccetera), o ai data-base
+      più ricchi e interessanti, nonché ai siti che permettono di scaricare audiolibri.

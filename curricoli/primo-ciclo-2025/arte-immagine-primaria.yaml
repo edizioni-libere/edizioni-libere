@@ -1,0 +1,178 @@
+# Mappa curricolare — Arte e immagine, primaria
+# Testo ufficiale del DM 9 dicembre 2025, n. 221 (GU n. 21 del 27 gennaio 2026), ricavato
+# automaticamente da curricoli/fonti/dm-221-2025.txt con tools/indicazioni.py: non modificare a mano.
+
+id: primo-ciclo-2025/arte-immagine-primaria
+disciplina: arte-immagine
+ordine: primaria
+classi:
+- 1
+- 2
+- 3
+- 4
+- 5
+prefisso: ART-P
+testo_ufficiale: true
+riferimento:
+  norma: DM 9 dicembre 2025, n. 221
+  gazzetta: GU Serie Generale n. 21 del 27 gennaio 2026
+  url: https://www.gazzettaufficiale.it/eli/id/2026/01/27/26G00021/sg
+  in_vigore: '2026-02-11'
+  applicazione: dalle classi prime di primaria e secondaria di primo grado, a.s. 2026/27
+codici:
+  ART-P.T1:
+    tipo: traguardo
+    testo: Espressivita'/Produzione. Esprimere emozioni, idee personali e creatività attraverso la creazione di
+      elaborati (es. disegni, collage ispirati a un dipinto o a un fregio locale) e l'applicazione di tecniche semplici
+      (es. chiaroscuro, prospettiva intuitiva), offrendo risposte personali ai compiti proposti in laboratori inclusivi
+      che accolgano diversi stili di apprendimento, valutandone poi l'efficacia comunicativa.
+  ART-P.T2:
+    tipo: traguardo
+    testo: Comunicazione. Esprimere il proprio mondo e la propria identità attraverso un linguaggio visivo che sappia
+      integrare forme simboliche e metaforiche, arricchito dalla conoscenza dell'arte tradizionale e contemporanea,
+      per promuovere la consapevolezza di sé attraverso l'espressione personale.
+  ART-P.T3:
+    tipo: traguardo
+    testo: Osservazione/Lettura. Osservare e commentare testi visivi, sia propriamente artistici sia appartenenti
+      alla cultura visiva quotidiana (es. dipinti, video), individuandone significati di base (es. emozioni) e aspetti
+      formali (es. equilibrio, ritmo), usando il codice comunicativo (es. colori caldi per emozioni, inquadrature
+      per narrazione); esplorare semplici contesti delle opere (es. chi le ha create, in che periodo), collegandole
+      al proprio vissuto attraverso riflessioni personali.
+  ART-P.T4:
+    tipo: traguardo
+    testo: Analisi/Interpretazione/Comprensione. Riconoscere il contesto storico-culturale, collegandolo al proprio
+      vissuto, osservando opere, in particolare locali (es. un monumento o una scultura); confrontare opere artistiche
+      di culture diverse (es. un dipinto italiano e un mandala orientale) per sviluppare il rispetto e la valorizzazione
+      della diversità culturale, applicando semplici criteri di analisi critica; riconoscere il valore dei beni
+      artistici e l'importanza di rispettarli, sviluppando un approccio consapevole alla loro tutela.
+  ART-P3.ESP:
+    tipo: obiettivo
+    testo: Espressivita'/Produzione
+    voci:
+    - Sperimentare la calligrafia di base (es. corsivo italiano) attraverso esercizi di motricità fine (es. tracciamento
+      di lettere singole con pennarelli a punta calligrafica), per sviluppare un segno fluido e leggibile, integrando
+      semplici motivi decorativi ispirati al patrimonio locale o a tradizioni diverse.
+    - Sperimentare tecniche di base (es. pastelli, tempera, collage) e materiali plastici (es. pasta di sale, plastiline)
+      per creare piccoli elaborati.
+    - Disegnare forme semplici umane, animali, vegetali ed architettoniche (es. archi, colonne), anche fantastiche,
+      per rappresentare oggetti o storie, con tratti definiti.
+    - Esercitare abilità manuali di base, come l'impugnatura della matita, per tracciare segni chiari e leggibili,
+      in contesti inclusivi.
+    - Creare elaborati ispirandosi a opere artistiche locali, per coltivare la propria originalità attraverso tecniche
+      semplici promuovendo consapevolezza storica ed identitaria.
+    - Assemblare o integrare negli elaborati piccoli oggetti, anche personali, per realizzare composizioni estetiche
+      o narrative, descrittive o fantastiche.
+    - Utilizzare app di disegno accessibili o fotocamere di tablet per creare immagini statiche, animazioni in stop-motion
+      o brevi video, integrando materiali analogici (es. disegni, modellazioni) per progetti narrativi che reinterpretano
+      opere d'arte o patrimoni locali.
+    - Comunicazione
+    - Usare colori, linee, forme e materiali per esprimere emozioni, idee personali e racconti, anche ispirandosi
+      a immagini e registri espressivi desunti dall'arte, promuovendo così l'originalità dell'espressione personale.
+    entro_classe: 3
+  ART-P3.OSS:
+    tipo: obiettivo
+    testo: Osservazione/Lettura
+    voci:
+    - Riconoscere semplici testi visivi e audiovisivi (es. dipinti, illustrazioni, cartoni animati), descrivendone
+      gli elementi compositivi e formali principali (es. colori, forme, effetti di luce e ombra) e il contesto di
+      base (es. cosa rappresentano, chi li ha creati), individuandone il codice comunicativo essenziale (es. colori
+      per emozioni, forme per azioni).
+    - Osservare un semplice oggetto illuminato da una singola fonte di luce (es. lampadina, sole) individuandone
+      le principali ombre proprie e portate (riferendosi ad esempio al sole presente nel disegno spontaneo per introdurre
+      alla percezione visiva del chiaroscuro).
+    - Analizzare un dipinto, un'illustrazione o un cartone animato per descriverne elementi, colori e forme, individuandone
+      il contesto espressivo e narrativo.
+    entro_classe: 3
+  ART-P3.ANA:
+    tipo: obiettivo
+    testo: Analisi/Interpretazione/Comprensione
+    voci:
+    - Identificare opere o oggetti artistici e artigianali del proprio ambiente o di altre culture, nominandone
+      le caratteristiche principali.
+    entro_classe: 3
+  ART-P5.ESP:
+    tipo: obiettivo
+    testo: Espressivita'/Produzione
+    voci:
+    - Creare brevi testi in corsivo italiano (es. poesie, proverbi) con accenti estetici, utilizzando tecniche miste
+      (es. acquerello, collage) e strumenti digitali (es. app di disegno), per esprimere narrazioni ed emozioni,
+      valorizzando il confronto con calligrafie di altre culture.
+    - Usare il disegno (es. schizzi a matita per rappresentare un oggetto reale), la modellazione (es. creare una
+      forma con argilla, seguendo un modello semplice) e la fotografia (es. scattare una foto con tablet e modificarla
+      con un'app gratuita) per rappresentare il reale o il fantastico in modo personale (realistico o simbolico);
+      utilizzare strumenti digitali accessibili (es. app per foto e video) per creare immagini statiche o in movimento,
+      anche riutilizzando o assemblando materiali figurativi esistenti.
+    - Applicare tecniche grafiche, pittoriche, plastiche e l'uso di strumenti digitali accessibili per elaborati
+      creativi usando il chiaroscuro per rappresentare ombre proprie e portate, definendo la linea del contorno
+      nel disegno e applicando il colore degradante nella pittura, dimostrando consapevolezza formale.
+    - Introdurre prospettiva semplice (es. piani di profondità, sovrapposizioni) e chiaroscuro di base per volumi.
+    - Sperimentare motivi decorativi (es. ispirati a Kandinsky, Depero) per dettagli strutturati negli elaborati,
+      in laboratori inclusivi.
+    - Creare elaborati (es. un disegno, un collage o una composizione plastica o oggettuale) ispirato a opere locali
+      (es. un dipinto o un fregio decorativo locale) per esprimere emozioni, idee o racconti, anche attraverso tecniche
+      miste.
+    entro_classe: 5
+  ART-P5.COM:
+    tipo: obiettivo
+    testo: Comunicazione
+    voci:
+    - Integrare simboli e metafore nel proprio linguaggio visivo, anche ispirandosi all'arte vista (es. arte surrealista
+      o fantastica), rafforzando narrativamente l'identità personale.
+    entro_classe: 5
+  ART-P5.OSS:
+    tipo: obiettivo
+    testo: Osservazione/Lettura
+    voci:
+    - Osservare e saper commentare testi visivi (es. dipinti, video), individuandone significati di base (es. emozioni)
+      e aspetti formali (es. equilibrio, ritmo), individuando e sapendo usare il codice comunicativo (es. linee
+      morbide per fluidità, inquadrature per narrazione).
+    - Esplorare e comprendere semplici contesti delle opere (es. chi le ha create, in che periodo), collegandone
+      gli elementi al proprio vissuto.
+    - Riconoscere luci e ombre base, nelle immagini osservate; comprendere le regole grammaticali e sintattiche
+      di base del linguaggio audiovisivo (es. inquadrature, montaggio, elementi sonori e musicali).
+    - Commentare un'opera (es. un dipinto rinascimentale o una sequenza filmica) per individuarne il contesto storico-culturale.
+    entro_classe: 5
+  ART-P5.ANA:
+    tipo: obiettivo
+    testo: Analisi/Interpretazione/Comprensione
+    voci:
+    - Collegare opere del proprio territorio a temi di altre culture, con semplici confronti, dimostrando elementari
+      capacità interpretative.
+    entro_classe: 5
+  ART-P.K1:
+    tipo: conoscenza
+    testo: Elementi formali base (es. colori, forme, soggetti) di opere artistiche e altri testi figurativi, costruttivi
+      e audiovisivi (es. disegno, pittura, scultura, architettura, fotografia, cinema, video).
+  ART-P.K2:
+    tipo: conoscenza
+    testo: Basi del disegno (linee, proporzioni, spazi, equilibrio, prospettiva semplice; linee di contorno, campiture
+      di colore, luci e ombre; motivi decorativi e calligrafici).
+  ART-P.K3:
+    tipo: conoscenza
+    testo: Elementi di calligrafia di base (es. corsivo italiano, proporzioni delle lettere, fluidità del segno),
+      con cenni a tradizioni calligrafiche storiche e interculturali (es. manoscritti medievali, calligrafia araba).
+  ART-P.K4:
+    tipo: conoscenza
+    testo: 'Tecniche artistiche semplici: pittura (es. acquerello o tempera su carta), pastelli (es. matite colorate,
+      pastelli a cera per campiture), collage (es. con carta colorata o ritagli di immagini esistenti e colla vinilica).'
+  ART-P.K5:
+    tipo: conoscenza
+    testo: Fotografia base (es. scatti con tablet).
+  ART-P.K6:
+    tipo: conoscenza
+    testo: Assemblaggi (es. con materiali di recupero o piccoli oggetti, anche personali).
+  ART-P.K7:
+    tipo: conoscenza
+    testo: Modellazione (es. argilla o plastilina per forme tridimensionali).
+  ART-P.K8:
+    tipo: conoscenza
+    testo: Ruolo delle immagini nella cultura popolare, antica e contemporanea.
+  ART-P.K9:
+    tipo: conoscenza
+    testo: Principali opere e tradizioni artistiche del proprio territorio (es. opere pittoriche, scultoree o artigianali
+      locali), italiane e di altre culture, antiche e contemporanee (es. mandala orientali, illustrazioni contemporanee).
+  ART-P.K10:
+    tipo: conoscenza
+    testo: Cenni su movimenti artistici locali, nazionali ed internazionali e stili storici antichi (es. gotico,
+      rosoni delle cattedrali), barocchi (es. luce e ombra nei dipinti di Caravaggio) e moderni (es. cubismo, forme
+      geometriche di Severini).

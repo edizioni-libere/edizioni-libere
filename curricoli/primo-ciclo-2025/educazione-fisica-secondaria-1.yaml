@@ -1,0 +1,109 @@
+# Mappa curricolare — Educazione motoria e fisica, secondaria 1
+# Testo ufficiale del DM 9 dicembre 2025, n. 221 (GU n. 21 del 27 gennaio 2026), ricavato
+# automaticamente da curricoli/fonti/dm-221-2025.txt con tools/indicazioni.py: non modificare a mano.
+
+id: primo-ciclo-2025/educazione-fisica-secondaria-1
+disciplina: educazione-fisica
+ordine: secondaria-1
+classi:
+- 1
+- 2
+- 3
+prefisso: EMF-S1
+testo_ufficiale: true
+riferimento:
+  norma: DM 9 dicembre 2025, n. 221
+  gazzetta: GU Serie Generale n. 21 del 27 gennaio 2026
+  url: https://www.gazzettaufficiale.it/eli/id/2026/01/27/26G00021/sg
+  in_vigore: '2026-02-11'
+  applicazione: dalle classi prime di primaria e secondaria di primo grado, a.s. 2026/27
+codici:
+  EMF-S1.T1:
+    tipo: traguardo
+    testo: Al termine della classe terza lo studente e' consapevole della propria corporeità in relazione allo spazio
+      e al tempo e sa utilizzare alcuni linguaggi non verbali. Partecipa al gioco adeguando le abilità motorie,
+      utilizza alcune tattiche, rispetta le regole e il fair play. Agisce in sicurezza per sé, per gli altri e per
+      l'ambiente; conosce i principi di igiene, quelli alimentari e gli stili di vita attivi che possono migliorare
+      il suo benessere psico-fisico.
+  EMF-S1.T2:
+    tipo: traguardo
+    testo: riconoscere i principi relativi al proprio benessere psico-fisico;
+    nucleo: In particolare, e' in grado di
+  EMF-S1.T3:
+    tipo: traguardo
+    testo: agire rispettando i criteri di base di sicurezza per sé e per gli altri, sia nel movimento sia nell'uso
+      degli attrezzi e trasferire tali competenze anche nell'ambiente extrascolastico;
+    nucleo: In particolare, e' in grado di
+  EMF-S1.T4:
+    tipo: traguardo
+    testo: assumersi responsabilità, collaborare e partecipare, interagendo in gruppo, valorizzando le proprie e
+      le altrui risorse;
+    nucleo: In particolare, e' in grado di
+  EMF-S1.T5:
+    tipo: traguardo
+    testo: orientarsi nello spazio e nel tempo in modo autonomo;
+    nucleo: In particolare, e' in grado di
+  EMF-S1.T6:
+    tipo: traguardo
+    testo: impegnarsi nell'ambito motorio valorizzando le proprie potenzialità.
+    nucleo: In particolare, e' in grado di
+  EMF-S1.DIM:
+    tipo: obiettivo
+    testo: Dimensione dei comportamenti e stili di vita attivi e sani
+    voci:
+    - Partecipare attivamente e con continuità alle differenti tipologie di attività proposte.
+    - Utilizzare in modo attivo e costante i tempi scolastici dedicati alla ricreazione, alle pause e alle situazioni
+      in cui e' possibile muoversi anche nel percorso autonomo casa-scuola-casa.
+    - Partecipare ad iniziative sportive, escursioni, uscite attive organizzate dalla scuola.
+    - Conoscere e praticare con continuità significative attività motorie, anche non strutturate, nel tempo libero.
+  EMF-S1.DIM2:
+    tipo: obiettivo
+    testo: Dimensione motoria
+    voci:
+    - Migliorare la padronanza del proprio corpo, in relazione alle personali caratteristiche, consolidando i movimenti
+      fondamentali.
+    - Acquisire varie abilità, tattiche e tecniche motorie praticabili nel gioco, nell'esercizio e nello sport.
+    - Ampliare la gamma delle modalità espressive e comunicative del corpo.
+  EMF-S1.DIM3:
+    tipo: obiettivo
+    testo: Dimensione cognitiva
+    voci:
+    - Comprendere e saper applicare le regole e le tattiche delle attività e degli sport individuali e di squadra
+      proposti.
+    - Riconoscere e risolvere problemi relativi alle situazioni di gioco e sportive.
+    - Strutturare una relazione costruttiva con l'ambiente di apprendimento.
+    - Conoscere i principi di una sana alimentazione in relazione con l'attività motoria e gli stili di vita.
+    - Conoscere le basi dell'anatomia e della fisiologia del corpo in movimento.
+  EMF-S1.DIM4:
+    tipo: obiettivo
+    testo: Dimensione sociale
+    voci:
+    - Interagire attivamente e in maniera rispettosa e inclusiva con i compagni, valorizzando le diversità.
+    - Comprendere e applicare le regole base del fair play.
+  EMF-S1.DIM5:
+    tipo: obiettivo
+    testo: Dimensione emotivo-relazionale
+    voci:
+    - Gestire le proprie emozioni nelle situazioni di gioco e sportive.
+    - Saper reagire attivamente alle eventuali difficoltà negli apprendimenti e aiutare gli altri.
+  EMF-S1.K1:
+    tipo: conoscenza
+    testo: Giochi ed attività sportive incentrate sull'attivazione di competenze cognitive, relazionali e socio-emotive.
+  EMF-S1.K2:
+    tipo: conoscenza
+    testo: Esercizi a corpo libero e con attrezzi.
+  EMF-S1.K3:
+    tipo: conoscenza
+    testo: Movimenti complessi per ritmo e segmenti coinvolti
+  EMF-S1.K4:
+    tipo: conoscenza
+    testo: Percorsi e circuiti.
+  EMF-S1.K5:
+    tipo: conoscenza
+    testo: Giochi di ruolo, attività cooperative e collaborative inclusive.
+  EMF-S1.K6:
+    tipo: conoscenza
+    testo: Attività in ambiente naturale e urbano finalizzate ad apprendimenti motori e alla scoperta del territorio.
+  EMF-S1.K7:
+    tipo: conoscenza
+    testo: 'Comunicazione non verbale: attività espressivo-motorie, drammatizzazioni, gesti arbitrali.'

@@ -1,0 +1,102 @@
+# Mappa curricolare — Musica, primaria
+# Testo ufficiale del DM 9 dicembre 2025, n. 221 (GU n. 21 del 27 gennaio 2026), ricavato
+# automaticamente da curricoli/fonti/dm-221-2025.txt con tools/indicazioni.py: non modificare a mano.
+
+id: primo-ciclo-2025/musica-primaria
+disciplina: musica
+ordine: primaria
+classi:
+- 1
+- 2
+- 3
+- 4
+- 5
+prefisso: MUS-P
+testo_ufficiale: true
+riferimento:
+  norma: DM 9 dicembre 2025, n. 221
+  gazzetta: GU Serie Generale n. 21 del 27 gennaio 2026
+  url: https://www.gazzettaufficiale.it/eli/id/2026/01/27/26G00021/sg
+  in_vigore: '2026-02-11'
+  applicazione: dalle classi prime di primaria e secondaria di primo grado, a.s. 2026/27
+codici:
+  MUS-P.T1:
+    tipo: traguardo
+    testo: 'Ascolto critico e interpretazione del suono: comprendere e interpretare messaggi sonori e musicali.'
+  MUS-P.T2:
+    tipo: traguardo
+    testo: 'Ritmo, movimento ed espressione corporea: coordinare movimento e ritmo in risposta alla musica.'
+  MUS-P.T3:
+    tipo: traguardo
+    testo: 'Alfabetizzazione, creatività, produzione musicale: classificare, conoscere, esplorare strumenti musicali
+      diversi e partecipare attivamente a pratiche corali e di musica d''insieme.'
+  MUS-P.T4:
+    tipo: traguardo
+    testo: 'Sensibilità estetica, analisi critica e contesto culturale: sviluppare la capacità di apprezzare la
+      bellezza e l''espressività della musica, riconoscere le emozioni e i sentimenti espressi attraverso la musica
+      anche in riferimento al contesto storico e culturale in cui sono inscritte e analizzare la struttura e gli
+      elementi musicali.'
+  MUS-P3.PER:
+    tipo: obiettivo
+    testo: Percezione, ascolto e analisi
+    voci:
+    - Ascoltare e riconoscere suoni diversi.
+    - Riconoscere e descrivere le caratteristiche dei suoni (altezza, intensità, durata, timbro).
+    - Ascoltare attivamente brani musicali e riconoscerne le principali proprietà e strutture.
+    entro_classe: 3
+  MUS-P3.ALF:
+    tipo: obiettivo
+    testo: Alfabetizzazione e grammatica musicale
+    voci:
+    - Introdurre prime forme di rappresentazione grafica della musica (partiture grafiche, notazioni analogiche
+      e spontanee).
+    entro_classe: 3
+  MUS-P3.CRE:
+    tipo: obiettivo
+    testo: Creatività, esecuzione e interpretazione
+    voci:
+    - Creare semplici ritmi con voce, corpo e strumenti.
+    - Partecipare al canto corale e a semplici attività di musica d'insieme.
+    entro_classe: 3
+  MUS-P3.RIT:
+    tipo: obiettivo
+    testo: Ritmo, movimento ed espressione corporea
+    voci:
+    - Seguire il ritmo con il movimento del corpo.
+    entro_classe: 3
+  MUS-P5.PER:
+    tipo: obiettivo
+    testo: Percezione, ascolto e analisi
+    voci:
+    - Individuare le proprietà dei paesaggi sonori.
+    - Ascoltare e classificare i parametri musicali.
+    - Analizzare semplici strutture musicali.
+    entro_classe: 5
+  MUS-P5.ALF:
+    tipo: obiettivo
+    testo: Alfabetizzazione e grammatica musicale
+    voci:
+    - Riconoscere, comprendere e applicare i principali simboli della notazione musicale.
+    - Utilizzare un linguaggio appropriato per descrivere le caratteristiche della musica.
+    entro_classe: 5
+  MUS-P5.CRE:
+    tipo: obiettivo
+    testo: Creatività, esecuzione e interpretazione
+    voci:
+    - Creare improvvisazioni e inventare semplici melodie e ritmi.
+    entro_classe: 5
+  MUS-P5.CON:
+    tipo: obiettivo
+    testo: Conoscenza storico-culturale della musica
+    voci:
+    - Conoscere e classificare i principali strumenti musicali delle diverse epoche.
+    - Conoscere i principali musicisti e compositori attraverso l'ascolto guidato delle opere.
+    entro_classe: 5
+  MUS-P.K1:
+    tipo: conoscenza
+    testo: 'Repertorio musicale: ascolto e conoscenza di brani significativi di diverse epoche e stili. Notazione
+      musicale: simboli per ritmi e melodie. Strumenti musicali: classificazione e caratteristiche. Canto corale:
+      brani semplici con accompagnamento ritmico-motorio. Proprietà e qualità principali degli ambienti sonori.
+      Conoscenza dei principali lineamenti della storia della musica. Conoscere e riconoscere i principali assetti
+      formali (AB, ABA, strofa/ritornello, ecc.) e principi costitutivi (monodia, polifonia, imitazione, ostinato,
+      ecc.) della forma musicale.'

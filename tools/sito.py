@@ -26,7 +26,7 @@ COLORI = {
     "italiano": "#2f3e8f", "latino": "#6b3f7a", "greco": "#24655f", "filosofia": "#3c4650",
 }
 
-MENU = [("", "Inizio"), ("libri/", "Libri"), ("componi/", "Componi"), ("manifesto/", "Manifesto"), ("admin/", "Area docenti")]
+MENU = [("", "Inizio"), ("libri/", "Libri"), ("componi/", "Componi"), ("indicazioni/", "Indicazioni"), ("guida/", "Guida"), ("manifesto/", "Manifesto"), ("admin/", "Area docenti")]
 
 e = html.escape
 
@@ -43,7 +43,7 @@ def testata(attiva: str, radice: str) -> str:
 
 def piede(radice: str) -> str:
     return (f'<footer class="piede"><div class="wrap">'
-            f'<div><p>I testi sono in <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>, '
+            f'<div><p>I testi sono in <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA 4.0</a>, '
             f'il codice in licenza MIT, i caratteri in SIL OFL.</p>'
             f'<p>Ogni libro indica autori, fonti e licenze di ogni capitolo e immagine.</p></div>'
             f'<div><p><a href="{radice}manifesto/">Manifesto</a></p><p><a href="{REPO}">Il progetto su GitHub</a></p>'
@@ -130,7 +130,7 @@ def home(libri: list[dict], indice: dict, md: str) -> str:
 <div class="wrap">
 <div class="testo">
 <h1 id="titolo">Libri di scuola liberi, scritti dai docenti.</h1>
-<p class="intro">Ogni classe ha la sua edizione: il docente sceglie gli argomenti e la versione più adatta ai suoi studenti, e il libro si genera per il web, in PDF e in EPUB. Si legge gratis, senza registrazione, e tutto è in CC BY 4.0.</p>
+<p class="intro">Ogni classe ha la sua edizione: il docente sceglie gli argomenti e la versione più adatta ai suoi studenti, e il libro si genera per il web, in PDF e in EPUB. Si legge gratis, senza registrazione, e tutto è in CC BY-SA 4.0, la licenza di Wikipedia.</p>
 <div class="pulsanti"><a class="pulsante pieno" href="componi/">Componi un libro</a><a class="pulsante" href="manifesto/">Leggi il manifesto</a></div>
 </div>
 <div>
@@ -174,24 +174,28 @@ def home(libri: list[dict], indice: dict, md: str) -> str:
 </div>
 </section>"""
     return pagina("Edizioni Libere — libri di scuola liberi",
-                  "Libri di testo open access in CC BY 4.0, scritti e composti dai docenti: ogni classe ha la sua edizione.",
+                  "Libri di testo open access in CC BY-SA 4.0, scritti e composti dai docenti: ogni classe ha la sua edizione.",
                   corpo, "", "")
 
 
-def manifesto(md: str) -> str:
+def pagina_md(md: str, titolo: str, descr: str, attiva: str) -> str:
     conv = markdown.Markdown(extensions=["tables", "toc", "sane_lists"],
                              extension_configs={"toc": {"slugify": lambda t, s: re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")}})
-    corpo_md = re.sub(r"^# .+\n", "", md, count=1)
-    testo = conv.convert(corpo_md)
+    h1 = re.match(r"^# (.+)\n", md).group(1)
+    testo = conv.convert(re.sub(r"^# .+\n", "", md, count=1))
     testo = testo.replace("<table>", '<div class="tabella"><table>').replace("</table>", "</table></div>")
     voci = "".join(f'<li><a href="#{t["id"]}">{e(t["name"])}</a></li>' for t in conv.toc_tokens)
     corpo = f"""<div class="pagina"><div class="wrap">
-<article class="articolo"><h1>Manifesto di Edizioni Libere</h1>
+<article class="articolo"><h1>{e(h1)}</h1>
 {testo}
 </article>
 <nav class="indice" aria-labelledby="ind"><h2 id="ind">In questa pagina</h2><ol>{voci}</ol></nav>
 </div></div>"""
-    return pagina("Manifesto — Edizioni Libere", "Principi, licenze e regole sui contenuti di Edizioni Libere.", corpo, "manifesto/", "../")
+    return pagina(titolo, descr, corpo, attiva, "../")
+
+
+def manifesto(md: str) -> str:
+    return pagina_md(md, "Manifesto — Edizioni Libere", "Principi, licenze e regole sui contenuti di Edizioni Libere.", "manifesto/")
 
 
 def elenco_libri(libri: list[dict]) -> str:
@@ -215,6 +219,88 @@ def elenco_libri(libri: list[dict]) -> str:
     return pagina("I libri delle classi — Edizioni Libere", "Elenco dei libri composti con Edizioni Libere.", corpo, "libri/", "../")
 
 
+ORDINI_NOMI = {"primaria": "Scuola primaria", "secondaria-1": "Scuola secondaria di primo grado"}
+
+
+def mappe_ufficiali() -> dict[str, list[dict]]:
+    per_disc: dict[str, list[dict]] = {}
+    for f in sorted((ROOT / "curricoli" / "primo-ciclo-2025").glob("*.yaml")):
+        m = yaml.safe_load(f.read_text(encoding="utf-8"))
+        if m.get("testo_ufficiale"):
+            per_disc.setdefault(m["disciplina"], []).append(m)
+    for v in per_disc.values():
+        v.sort(key=lambda m: list(ORDINI_NOMI).index(m["ordine"]))
+    return per_disc
+
+
+def html_mappa(m: dict) -> str:
+    c = m["codici"]
+    tr = [(k, v) for k, v in c.items() if v["tipo"] == "traguardo"]
+    ob = [(k, v) for k, v in c.items() if v["tipo"] == "obiettivo"]
+    co = [(k, v) for k, v in c.items() if v["tipo"] == "conoscenza"]
+    out = [f'<h2 id="{m["ordine"]}">{ORDINI_NOMI[m["ordine"]]}</h2>']
+    fine = "quinta" if m["ordine"] == "primaria" else "terza"
+    out.append(f"<h3>Competenze attese al termine della classe {fine}</h3><ol class=\"voci\">")
+    out += [f'<li><span class="codice">{k}</span> {e(v["testo"])}</li>' for k, v in tr]
+    out.append("</ol>")
+    gruppi: dict[str, list] = {}
+    for k, v in ob:
+        gruppi.setdefault(str(v.get("entro_classe", "")), []).append((k, v))
+    for entro, voci in gruppi.items():
+        tit = f"al termine della classe {'terza' if entro == '3' else 'quinta' if entro == '5' else fine}"
+        out.append(f"<h3>Obiettivi di apprendimento {tit}</h3>")
+        for k, v in voci:
+            if v.get("voci"):
+                out.append(f'<h4><span class="codice">{k}</span> {e(v["testo"])}</h4><ul class="voci">'
+                           + "".join(f"<li>{e(x)}</li>" for x in v["voci"]) + "</ul>")
+            else:
+                out.append(f'<p><span class="codice">{k}</span> {e(v["testo"])}</p>')
+    if co:
+        out.append("<h3>Conoscenze</h3><ul class=\"voci\">")
+        out += [f'<li><span class="codice">{k}</span> {e(v["testo"])}</li>' for k, v in co]
+        out.append("</ul>")
+    return "\n".join(out)
+
+
+def pagine_indicazioni(indice: dict) -> dict[str, str]:
+    nomi = {d["id"]: d["nome"] for d in indice["discipline"]}
+    rif = yaml.safe_load((ROOT / "curricoli" / "riferimenti.yml").read_text(encoding="utf-8"))
+    per_disc = mappe_ufficiali()
+    pagine = {}
+    for did, mappe in per_disc.items():
+        nome = nomi.get(did, did)
+        salti = "".join(f'<li><a href="#{m["ordine"]}">{ORDINI_NOMI[m["ordine"]]}</a></li>' for m in mappe)
+        corpo = f"""<div class="pagina"><div class="wrap">
+<article class="articolo indicazioni"><h1>{e(nome)}</h1>
+<p class="nota">Testo ufficiale delle Indicazioni nazionali 2025 (DM 9 dicembre 2025, n. 221, <a href="{RIF_PRIMO}">Gazzetta Ufficiale n. 21 del 27 gennaio 2026</a>). Accanto a ogni voce c'è il codice che i moduli di Edizioni Libere usano per dichiarare cosa sviluppano.</p>
+{"".join(html_mappa(m) for m in mappe)}
+</article>
+<nav class="indice" aria-labelledby="ind"><h2 id="ind">Ordini di scuola</h2><ol>{salti}<li><a href="../">Tutte le discipline</a></li></ol></nav>
+</div></div>"""
+        pagine[did] = pagina(f"{nome}: Indicazioni nazionali — Edizioni Libere", f"Indicazioni nazionali 2025 per {nome}: competenze, obiettivi e conoscenze.", corpo, "indicazioni/", "../../")
+    elenco = "".join(f'<li><a href="{did}/">{e(nomi.get(did, did))}</a><small>{", ".join(ORDINI_NOMI[m["ordine"]] for m in mappe)}</small></li>'
+                     for did, mappe in sorted(per_disc.items(), key=lambda kv: list(nomi).index(kv[0]) if kv[0] in nomi else 99))
+
+    def voce_rif(r: dict) -> str:
+        tit = f'<a href="{e(r["url"])}">{e(r["titolo"])}</a>' if r.get("url") else e(r["titolo"])
+        return (f'<li><strong>{tit}</strong><small>{e(r["atto"])}{", " + e(r["gazzetta"]) if r.get("gazzetta") else ""}</small>'
+                f'<p>{e(r["stato"])}</p></li>')
+    corpo = f"""<div class="pagina"><div class="wrap" style="display:block">
+<h1>Indicazioni e linee guida</h1>
+<p class="articolo" style="margin:-12px 0 0">I testi ufficiali del Ministero a cui rispondono i moduli. Per il primo ciclo il testo integrale delle Indicazioni nazionali 2025 è riportato qui, disciplina per disciplina: gli atti ufficiali dello Stato non sono coperti dal diritto d'autore.</p>
+<div class="indicazioni-elenco">
+<section><h2>Primo ciclo, per disciplina</h2><ul class="discipline">{elenco}</ul></section>
+<section><h2>Riferimenti normativi</h2><ul class="riferimenti">{"".join(voce_rif(r) for r in rif["primo_ciclo"] + rif["secondo_ciclo"])}</ul>
+<p class="nota">Stato verificato il {rif["verificato_il"].strftime("%d/%m/%Y") if hasattr(rif["verificato_il"], "strftime") else rif["verificato_il"]}.</p></section>
+</div>
+</div></div>"""
+    pagine[""] = pagina("Indicazioni e linee guida — Edizioni Libere", "Testi ufficiali delle Indicazioni nazionali e delle linee guida per disciplina.", corpo, "indicazioni/", "../")
+    return pagine
+
+
+RIF_PRIMO = "https://www.gazzettaufficiale.it/eli/id/2026/01/27/26G00021/sg"
+
+
 def compositore() -> str:
     src = (ROOT / "compositore" / "index.html").read_text(encoding="utf-8")
     return src.replace("<!-- TESTATA -->", testata("componi/", "../"), 1).replace("<!-- PIEDE -->", piede("../"), 1)
@@ -228,12 +314,19 @@ def main() -> None:
         raise SystemExit("nessun libro composto in build/: lancia prima tools/componi.py libro")
     if SITO.exists():
         shutil.rmtree(SITO)
-    for sotto in ["libri", "manifesto", "componi", "admin"]:
+    for sotto in ["libri", "manifesto", "componi", "admin", "indicazioni", "guida"]:
         (SITO / sotto).mkdir(parents=True)
     shutil.copytree(ROOT / "stile", SITO / "stile", ignore=shutil.ignore_patterns("*.ttf", "*.otf", "lettura.*", "slide.css"))
     (SITO / "index.html").write_text(home(libri, indice, md), encoding="utf-8")
     (SITO / "manifesto" / "index.html").write_text(manifesto(md), encoding="utf-8")
+    guida = (ROOT / "docs" / "guida-docenti.md").read_text(encoding="utf-8")
+    (SITO / "guida" / "index.html").write_text(pagina_md(guida, "Guida per i docenti — Edizioni Libere",
+                                                         "Come scrivere e pubblicare su Edizioni Libere senza conoscere Git.", "guida/"), encoding="utf-8")
     (SITO / "libri" / "index.html").write_text(elenco_libri(libri), encoding="utf-8")
+    for did, html_ in pagine_indicazioni(indice).items():
+        dest = SITO / "indicazioni" / did / "index.html" if did else SITO / "indicazioni" / "index.html"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(html_, encoding="utf-8")
     (SITO / "componi" / "index.html").write_text(compositore(), encoding="utf-8")
     shutil.copy2(ROOT / "compositore" / "catalogo.json", SITO / "componi" / "catalogo.json")
     for b in libri:

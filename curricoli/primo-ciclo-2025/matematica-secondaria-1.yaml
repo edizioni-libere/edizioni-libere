@@ -1,0 +1,200 @@
+# Mappa curricolare — Matematica, secondaria 1
+# Testo ufficiale del DM 9 dicembre 2025, n. 221 (GU n. 21 del 27 gennaio 2026), ricavato
+# automaticamente da curricoli/fonti/dm-221-2025.txt con tools/indicazioni.py: non modificare a mano.
+
+id: primo-ciclo-2025/matematica-secondaria-1
+disciplina: matematica
+ordine: secondaria-1
+classi:
+- 1
+- 2
+- 3
+prefisso: MAT-S1
+testo_ufficiale: true
+riferimento:
+  norma: DM 9 dicembre 2025, n. 221
+  gazzetta: GU Serie Generale n. 21 del 27 gennaio 2026
+  url: https://www.gazzettaufficiale.it/eli/id/2026/01/27/26G00021/sg
+  in_vigore: '2026-02-11'
+  applicazione: dalle classi prime di primaria e secondaria di primo grado, a.s. 2026/27
+codici:
+  MAT-S1.T1:
+    tipo: traguardo
+    testo: Applicare il ragionamento logico in ambiti diversi e porre e risolvere problemi di diversa complessità
+      in contesti matematici e interdisciplinari, utilizzando le conoscenze acquisite e le strategie appropriate,
+      valutando la coerenza delle informazioni e la correttezza del procedimento seguito; spiegare con chiarezza
+      anche agli altri il procedimento seguito discutendo le soluzioni trovate.
+    nucleo: Al termine della classe terza gli alunni sapranno
+  MAT-S1.T2:
+    tipo: traguardo
+    testo: Utilizzare gli strumenti matematici appresi per affrontare e risolvere situazioni reali, sviluppando
+      un atteggiamento positivo, consapevole e proattivo nei confronti della matematica.
+    nucleo: Al termine della classe terza gli alunni sapranno
+  MAT-S1.T3:
+    tipo: traguardo
+    testo: 'Operare concretamente applicando le conoscenze di base relative ai vari nuclei ossia: padroneggiare
+      i calcoli con sicurezza anche con i numeri razionali nelle loro diverse rappresentazioni; stimare misure di
+      grandezze e risultati di operazioni; comprendere il senso dei diversi sistemi di numerazione; rappresentare
+      le forme del piano e dello spazio, e cogliere le relazioni tra i loro elementi; analizzare e interpretare
+      rappresentazioni di dati per ricavare misure di variabilità e prendere decisioni; valutare la probabilità
+      di eventi nelle situazioni di incertezza (scelte da fare nella vita quotidiana, giochi, ...).'
+    nucleo: Al termine della classe terza gli alunni sapranno
+  MAT-S1.T4:
+    tipo: traguardo
+    testo: Sostenere le proprie idee, portando esempi e controesempi adeguati e utilizzando concatenazioni di affermazioni
+      e accettare di cambiare opinione riconoscendo le conseguenze logiche di una argomentazione corretta. Applicare
+      ragionamenti induttivi e deduttivi via via più complessi, producendo argomentazioni in base alle conoscenze
+      teoriche acquisite (ad esempio, utilizzare i concetti di proprietà caratteristiche e di definizione). Comprendere
+      e comunicare con il linguaggio matematico in modo appropriato e coglierne il rapporto con il linguaggio naturale.
+    nucleo: Al termine della classe terza gli alunni sapranno
+  MAT-S1.T5:
+    tipo: traguardo
+    testo: Comprendere come lo sviluppo delle idee matematiche, nelle diverse culture e tradizioni - dalle grandi
+      civiltà antiche, come Mesopotamia ed Egitto, fino all'epoca moderna e contemporanea - abbia permesso all'uomo
+      di ampliare la propria conoscenza del mondo e di affrontare problemi sia pratici che teorici.
+    nucleo: Al termine della classe terza gli alunni sapranno
+  MAT-S1.T6:
+    tipo: traguardo
+    testo: Riconoscere il ruolo centrale della matematica nella società contemporanea, nelle scienze, nella tecnologia
+      e nella vita quotidiana.
+    nucleo: Al termine della classe terza gli alunni sapranno
+  MAT-S1.T7:
+    tipo: traguardo
+    testo: Utilizzare il linguaggio matematico per rappresentare, descrivere e risolvere situazioni problematiche;
+      riconoscere le connessioni con altri linguaggi formali in particolare con quello informatico.
+    nucleo: Al termine della classe terza gli alunni sapranno
+  MAT-S1.T8:
+    tipo: traguardo
+    testo: Rappresentare informazioni in relazione al compito da svolgere. Comprendere il concetto di variabile
+      e scrivere, con linguaggi di programmazione a scopi didattici, programmi che le usano anche strutturati in
+      componenti modulari, valutandone la correttezza.
+    nucleo: Per Informatica
+  MAT-S1.NUM:
+    tipo: obiettivo
+    testo: Numeri
+    voci:
+    - Eseguire addizioni, sottrazioni, moltiplicazioni, divisioni, ordinamenti e confronti tra i numeri naturali,
+      interi, razionali sotto forma di frazioni e numeri decimali, quando possibile a mente oppure utilizzando gli
+      usuali algoritmi scritti, le calcolatrici e software specifici, valutando quale strumento possa essere più
+      opportuno.
+    - Operare con diversi sistemi di numerazione.
+    - Fornire stime di misure di grandezze e di risultati di operazioni, giustificando le stime effettuate. Rappresentare
+      i numeri naturali, interi e razionali (sotto forma di frazioni e numeri decimali) sulla retta. Utilizzare
+      scale graduate anche in contesti significativi per le scienze e per la tecnica per effettuare misure di grandezze,
+      stimare misure.
+    - Utilizzare il concetto di rapporto fra numeri o misure ed esprimere sia nella forma decimale, sia mediante
+      frazione. Cogliere l'invarianza di rapporti fra numeri o misure. Utilizzare frazioni equivalenti e numeri
+      decimali per denotare uno stesso numero razionale in diversi modi, spiegando vantaggi e svantaggi dell'uso
+      di rappresentazioni diverse.
+    - Calcolare percentuali utilizzando strategie diverse e interpretare una variazione percentuale di una quantità
+      data come una moltiplicazione per un numero razionale. Individuare multipli e divisori di un numero naturale
+      e multipli e divisori comuni a più numeri, in particolare calcolare il multiplo comune più piccolo e il divisore
+      comune più grande.
+    - Utilizzare frazioni, percentuali, rapporti per descrivere situazioni quotidiane.
+    - In casi semplici scomporre numeri naturali in fattori primi e conoscere l'utilità di tale scomposizione per
+      diversi fini.
+    - Utilizzare la notazione usuale per le potenze con esponente intero positivo e le proprietà delle potenze per
+      semplificare calcoli e notazioni.
+    - Riconoscere e utilizzare la radice come operatore inverso dell'elevamento a potenza. Fornire stime di radici
+      utilizzando solo la moltiplicazione.
+    - Comprendere che non esiste alcuna frazione o numero decimale finito o periodico il cui quadrato sia uguale
+      a 2 (o ad altri numeri interi non quadrati), riconoscendo così l'esistenza e la natura dei numeri irrazionali.
+    - Applicare la proprietà associativa e distributiva per raggruppare e semplificare, sia per iscritto che mentalmente,
+      operazioni ed espressioni numeriche. Rappresentare con un'espressione numerica la sequenza di operazioni che
+      fornisce la soluzione di un problema.
+    - Eseguire semplici espressioni di calcolo con i numeri naturali, interi e razionali (sotto forma di frazioni
+      e numeri decimali), tenendo conto della convenzionalità dell'uso delle parentesi e della precedenza delle
+      operazioni. Esprimere misure utilizzando anche le potenze del 10 e le cifre significative.
+  MAT-S1.SPA:
+    tipo: obiettivo
+    testo: Spazio e figure
+    voci:
+    - Costruire figure del piano e dello spazio e disegni geometrici, utilizzando in modo appropriato e con accuratezza
+      opportuni strumenti (carta, spago, corde, riga, squadra, compasso, goniometro, software, ...).
+    - Riprodurre oggetti, figure del piano e dello spazio e disegni geometrici in base a una descrizione fatta da
+      altri, anche con software, e comunicare la costruzione ad altri, in modo che possano riprodurle.
+    - Rappresentare punti, segmenti e figure nel piano cartesiano.
+    - Visualizzare oggetti tridimensionali a partire da rappresentazioni bidimensionali e viceversa. Identificare
+      figure piane simili in vari contesti e riprodurre in scala una figura assegnata.
+    - Descrivere e classificare le principali figure piane (triangoli, quadrilateri, poligoni regolari, cerchio),
+      figure più semplici o complesse. Riconoscere, descrivere e utilizzare le principali trasformazioni geometriche
+      (isometrie, similitudini) e i loro invarianti.
+    - Riconoscere e costruire figure piane isometriche e simili e utilizzare isometrie e similitudini per risolvere
+      situazioni problematiche in contesti interni ed esterni alla matematica.
+    - Determinare l'area di figure piane (es. triangoli, quadrilateri, cerchio, ecc., ma anche figure irregolari)
+      con metodi esatti e approssimati (stima per difetto e per eccesso).
+    - Applicare il teorema di Pitagora in contesti geometrici e reali.
+    - Utilizzare il numero π per risolvere problemi geometrici e reali e riconoscere l'importanza storica di tale
+      costante.
+    - Determinare il volume di figure solide (es. prismi, piramidi, sfera, ecc., ma anche solidi irregolari) con
+      metodi esatti e approssimati (stima per difetto e per eccesso). Risolvere problemi utilizzando le proprietà
+      geometriche delle figure o applicando teoremi (ad esempio il teorema di Pitagora o quelli di Euclide).
+  MAT-S1.REL:
+    tipo: obiettivo
+    testo: Relazioni e funzioni
+    voci:
+    - Estendere e generalizzare sequenze numeriche e geometriche, costruendo rappresentazioni in linguaggio simbolico
+      per esprimere la generalizzazione individuata. Rappresentare relazioni e funzioni in diversi linguaggi (numerico,
+      simbolico, grafico, verbale) e passare da uno all'altro.
+    - Rappresentare relazioni e funzioni attraverso tabelle e grafici nel piano cartesiano a partire dalle loro
+      equazioni (ad esempio, y=ax, y=a/x, y=ax², y=2n ) anche con dati provenienti da contesti esterni alla matematica
+      come quello delle scienze, con strumenti materiali o digitali.
+    - Conoscere il collegamento tra y=ax, y=a/x e il concetto di proporzionalità. Risolvere problemi utilizzando
+      equazioni di primo grado.
+    - Comprendere e utilizzare il concetto di algoritmo come strumento per la risoluzione di problemi.
+  MAT-S1.DAT:
+    tipo: obiettivo
+    testo: Dati e previsioni
+    voci:
+    - Rappresentare insiemi di dati, anche facendo uso di software.
+    - In situazioni significative, confrontare dati al fine di prendere decisioni, utilizzando le distribuzioni
+      delle frequenze e delle frequenze relative.
+    - Conoscere, saper scegliere e utilizzare valori medi (moda, mediana, media aritmetica) adeguati alla tipologia
+      ed alle caratteristiche dei dati a disposizione. Valutare la variabilità di un insieme di dati determinandone,
+      ad esempio, il campo di variazione.
+    - All'interno di contesti di incertezza, individuare gli eventi elementari, assegnare a essi una probabilità;
+      determinare la probabilità di eventi composti, scomponibili in eventi elementari disgiunti. Riconoscere coppie
+      di eventi complementari, incompatibili, indipendenti.
+  MAT-S1.INF:
+    tipo: obiettivo
+    testo: Informatica
+    voci:
+    - Esaminare un algoritmo o un programma per capirne il comportamento, identificarne eventuali difetti e correggerli
+      (debug).
+    - Scrivere semplici programmi con strutture di controllo e condizioni, anche utilizzando variabili. Valutare
+      l'esito di un algoritmo o di un programma seguendone i passi e tenendo traccia del valore delle variabili.
+  MAT-S1.K1:
+    tipo: conoscenza
+    testo: 'Numeri. Numeri naturali, interi, razionali sotto forma di frazioni e decimali e loro rappresentazione
+      sulla retta. Operazioni con i numeri naturali, interi, razionali sotto forma di frazioni e decimali: addizioni,
+      sottrazioni, moltiplicazioni, divisioni, ordinamenti e confronti tra i numeri, e loro proprietà; rapporto
+      fra numeri o misure e loro rappresentazione in forma decimale e mediante frazione; frazioni equivalenti; percentuale
+      e variazione percentuale; numeri primi e scomposizione di numeri naturali in fattori primi; divisibilità:
+      multipli e divisori di un numero naturale, multipli e divisori comuni a più numeri, minimo comune multiplo
+      e massimo comune divisore; potenze, proprietà e operazioni con le potenze; radice quadrata come operatore
+      inverso dell''elevamento al quadrato e problema dell''incommensurabilità; stime della radice quadrata;. impossibilità
+      di trovare una frazione o un numero decimale che elevato al quadrato dia 2, o altri numeri primi; scale graduate
+      in contesti significativi per le scienze e per la tecnica. Sistemi di numerazione.'
+  MAT-S1.K2:
+    tipo: conoscenza
+    testo: 'Spazio e figure. Figure geometriche nel piano e nello spazio; definizioni e proprietà (angoli, assi
+      di simmetria, diagonali, ...) delle principali figure piane (triangoli, quadrilateri, poligoni regolari, cerchio);
+      punti, segmenti e figure nel piano cartesiano; teorema di Pitagora e sue applicazioni; area e perimetro di
+      semplici figure regolari e di figure delimitate anche da linee curve; il numero π e alcuni modi per approssimarlo;
+      area del cerchio e lunghezza della circonferenza; volume di figure solide (es. prismi, piramidi, sfera, ecc.,
+      ma anche solidi irregolari); trasformazioni geometriche (traslazioni, rotazioni e simmetrie) e i loro invarianti
+      (distanza, area, misura degli angoli): isometrie e similitudini.'
+  MAT-S1.K3:
+    tipo: conoscenza
+    testo: Relazioni e funzioni. Proporzionalità. Introduzione al linguaggio algebrico ed equazioni di primo grado;
+      funzioni y=ax, y=a/x, y=ax², y=2n e loro grafici.
+  MAT-S1.K4:
+    tipo: conoscenza
+    testo: Dati e previsioni. Rappresentazione di insiemi di dati; valori medi (moda, mediana, media aritmetica)
+      adeguati alla tipologia ed alle caratteristiche dei dati a disposizione; variabilità di un insieme di dati;
+      probabilità di eventi elementari e di eventi complementari, incompatibili, indipendenti.
+  MAT-S1.K5:
+    tipo: conoscenza
+    testo: 'Informatica. Concetto di algoritmo e sua esecuzione rigorosa; sistema binario; variabili; strutture
+      di controllo; operatori logici elementari; moduli di un programma: funzioni e procedure; analisi del comportamento
+      di un algoritmo o di un programma per correggerne gli eventuali difetti (debug).'

@@ -1,0 +1,91 @@
+# Mappa curricolare — Latino per l'educazione linguistica, secondaria 1
+# Testo ufficiale del DM 9 dicembre 2025, n. 221 (GU n. 21 del 27 gennaio 2026), ricavato
+# automaticamente da curricoli/fonti/dm-221-2025.txt con tools/indicazioni.py: non modificare a mano.
+
+id: primo-ciclo-2025/latino-secondaria-1
+disciplina: latino
+ordine: secondaria-1
+classi:
+- 1
+- 2
+- 3
+prefisso: LAT-S1
+testo_ufficiale: true
+riferimento:
+  norma: DM 9 dicembre 2025, n. 221
+  gazzetta: GU Serie Generale n. 21 del 27 gennaio 2026
+  url: https://www.gazzettaufficiale.it/eli/id/2026/01/27/26G00021/sg
+  in_vigore: '2026-02-11'
+  applicazione: dalle classi prime di primaria e secondaria di primo grado, a.s. 2026/27
+codici:
+  LAT-S1.T1:
+    tipo: traguardo
+    testo: Comprendere l'importanza del latino per raggiungere una piena consapevolezza nella lettura e nella scrittura
+      dell'italiano.
+    nucleo: Educazione linguistica diacronica
+  LAT-S1.T2:
+    tipo: traguardo
+    testo: Riconoscere l'origine latina di parole italiane appartenenti a registri linguistici differenti, dall'italiano
+      parlato fino a quello letterario studiato.
+    nucleo: Educazione linguistica diacronica
+  LAT-S1.T3:
+    tipo: traguardo
+    testo: Comprendere i primi elementi della lingua e della cultura latina e gli elementi di persistenza e variazione
+      del lessico latino nei temi collegabili con l'ambito di cittadinanza. Consapevolezza della centralità del
+      latino nella tradizione culturale italiana
+    nucleo: Educazione linguistica diacronica
+  LAT-S1.T4:
+    tipo: traguardo
+    testo: Comprendere la funzione del latino nella produzione di testi e documenti con valenza storico-letterario-giuridica
+      e nel patrimonio culturale nazionale (artistico, archeologico, epigrafico, museale) riflettendo consapevolmente
+      sul presente alla luce del passato.
+    nucleo: Educazione linguistica diacronica
+  LAT-S1.T5:
+    tipo: traguardo
+    testo: Partire dal latino per stabilire confronti con le strutture basilari di altre lingue flessive note.
+    nucleo: Confronto interlinguistico e interdisciplinare
+  LAT-S1.EDU:
+    tipo: obiettivo
+    testo: Educazione linguistica diacronica
+    voci:
+    - Comprendere l'utilizzazione dell'alfabeto latino per la scrittura di lingue diverse.
+    - Riconoscere e riprodurre con la guida dell'insegnante la pronuncia corretta delle parole oggetto di studio.
+    - Riconoscere i principali elementi morfosintattici, lessicali e semantici di frasi semplici, valorizzando sempre,
+      per analogia o per contrasto, la relazione con l'italiano.
+    - Cogliere la dimensione sincronica e diacronica dell'italiano e accostarsi a quella del latino.
+    - Consapevolezza della centralità del latino nella tradizione culturale italiana
+    - Riconoscere l'origine latina di alcune parole italiane ad alta frequenza, comprendere le parole latine di
+      uso comune e i principali latinismi; individuare inoltre l'origine latina di alcuni termini presenti in documenti
+      fondamentali (es. la Costituzione).
+    - Riconoscere la struttura morfologica di base delle parole latine (parti variabili/invariabili).
+    - Riconoscere il sistema e l'articolazione dei casi e dei generi nella flessione nominale.
+    - Riconoscere le forme verbali più semplici (es. modo indicativo, infinito, imperativo).
+    - Orientarsi nella sintassi della frase semplice, giovandosi di esempi basati sulle prime due declinazioni latine
+      e rilevando analogie e differenze con la lingua italiana e le altre lingue di studio.
+    - Usare in modo consapevole gli strumenti di consultazione come il vocabolario della lingua italiana.
+  LAT-S1.CON:
+    tipo: obiettivo
+    testo: Confronto interlinguistico e interdisciplinare
+    voci:
+    - Istituire semplici confronti, specialmente di natura lessicale, tra l'italiano, il latino e le altre lingue
+      straniere studiate privilegiando l'aspetto semantico rispetto a quello morfologico, mirando, per quanto possibile,
+      a un insegnamento integrato con le altre lingue studiate.
+    - Acquisire una terminologia progressivamente più precisa e consapevole in lingua italiana.
+    - Utilizzare alcuni applicativi informatici (es. vocabolari digitali) per approfondire lo studio dei rapporti
+      etimologici tra lessico latino e italiano.
+    - Con la guida dell'insegnante e in contesto laboratoriale, comprendere il senso globale di frasi elementari
+      e testi latini semplici (es. aforismi e proverbi, formule epigrafiche, brevi narrazioni ...).
+    - Riconoscere la funzione del latino nella redazione di documenti storici, letterari e giuridici e come lingua
+      franca utilizzata per lo scambio intellettuale in Europa almeno fino al XIX secolo.
+  LAT-S1.K1:
+    tipo: conoscenza
+    testo: L'alfabeto latino, l'origine latina di parole italiane ad alta frequenza, i principali latinismi in italiano
+      e la presenza di semplici termini latini in altre lingue straniere moderne, la corretta pronuncia delle parole
+      latine studiate; l'introduzione alla morfologia delle parole latine e al sistema delle parti invariabili e
+      variabili con esplorazione delle articolazioni fondamentali riferite ai casi e ai generi; introduzione alla
+      I e alla II declinazione e alle forme semplici della coniugazione; elementi della sintassi della frase latina,
+      in analogia e/o in contrasto con l'italiano e con le lingue straniere studiate; aforismi, proverbi, formule
+      epigrafiche di uso comune; origine latina dei termini presenti nei documenti studiati in italiano o in storia
+      o nelle lingue straniere; elementi di uso del latino nelle epoche storiche; funzione del latino come strumento
+      linguistico per la redazione di documenti di natura storica, letteraria e giuridica e come lingua franca utilizzata
+      per lo scambio intellettuale in Europa.

@@ -404,9 +404,23 @@ def genera_cms(catalogo: dict, mappe: dict, codici: dict) -> Path:
     tutti_moduli = opzioni((mid, f"{mid} — {m['titolo']}") for mid, m in sorted(catalogo.items()))
     profili = opzioni([("base", "Base"), ("semplificato", "Semplificata (BES/DSA)"), ("approfondimento", "Approfondimento"),
                        ("locale", "Locale"), ("clil", "CLIL"), ("laboratorio", "Laboratorio")])
-    licenze_img = opzioni([("propria-CC-BY-4.0", "Mia, rilasciata in CC BY 4.0"), ("CC0-1.0", "CC0"),
-                           ("pubblico-dominio", "Pubblico dominio"), ("CC-BY-4.0", "CC BY 4.0"),
-                           ("CC-BY-SA-4.0", "CC BY-SA 4.0 (resta CC BY-SA, indicata nei crediti)")])
+    licenze_img = opzioni([("propria-CC-BY-SA-4.0", "Mia, rilasciata in CC BY-SA 4.0"), ("CC0-1.0", "CC0"),
+                           ("pubblico-dominio", "Pubblico dominio"), ("CC-BY-2.0", "CC BY 2.0"), ("CC-BY-2.5", "CC BY 2.5"),
+                           ("CC-BY-3.0", "CC BY 3.0"), ("CC-BY-4.0", "CC BY 4.0"), ("CC-BY-SA-2.0", "CC BY-SA 2.0"),
+                           ("CC-BY-SA-2.5", "CC BY-SA 2.5"), ("CC-BY-SA-3.0", "CC BY-SA 3.0"), ("CC-BY-SA-4.0", "CC BY-SA 4.0")])
+    campo_esterni = {"label": "Testi di altri riusati (es. voci di Wikipedia)", "name": "testi_esterni", "widget": "list", "required": False,
+                     "summary": "{{fields.titolo}}",
+                     "hint": "Se adatti un testo libero di altri (per esempio una voce di Wikipedia), indicalo qui: comparirà nei crediti.",
+                     "fields": [{"label": "Titolo della voce o del testo", "name": "titolo", "widget": "string"},
+                                {"label": "Indirizzo", "name": "url", "widget": "string"},
+                                {"label": "Sito", "name": "sito", "widget": "string", "required": False, "default": "Wikipedia"},
+                                {"label": "Autori", "name": "autori", "widget": "string", "default": "Autori di Wikipedia"},
+                                {"label": "Licenza", "name": "licenza", "widget": "select", "default": "CC-BY-SA-4.0",
+                                 "options": opzioni([("CC-BY-SA-4.0", "CC BY-SA 4.0"), ("CC-BY-SA-3.0", "CC BY-SA 3.0"),
+                                                     ("CC-BY-4.0", "CC BY 4.0"), ("CC0-1.0", "CC0"), ("pubblico-dominio", "Pubblico dominio")])},
+                                {"label": "Link alla versione usata (facoltativo)", "name": "revisione", "widget": "string", "required": False},
+                                {"label": "Cosa hai cambiato", "name": "modifiche", "widget": "string", "required": False,
+                                 "default": "testo ridotto e adattato per la classe"}]}
     campi_fonte = [
         {"label": "Identificativo (da richiamare nel testo con [^identificativo])", "name": "id", "widget": "string",
          "pattern": ["^[a-z0-9-]+$", "Solo minuscole, numeri e trattini (es. ipcc-2023)"]},
@@ -468,9 +482,10 @@ def genera_cms(catalogo: dict, mappe: dict, codici: dict) -> Path:
                 {"label": "Profilo", "name": "profilo", "widget": "select", "options": profili},
                 {"label": "Luogo (solo varianti locali)", "name": "luogo", "widget": "string", "required": False},
                 {"label": "Autori", "name": "autori", "widget": "list", "field": {"label": "Autore", "name": "autore", "widget": "string"}},
-                {"label": "Licenza del testo", "name": "licenza", "widget": "select", "default": "CC-BY-4.0",
-                 "options": opzioni([("CC-BY-4.0", "CC BY 4.0")]),
-                 "hint": "Tutti i testi di Edizioni Libere sono in CC BY 4.0: non inserire brani di testi non liberi."},
+                {"label": "Licenza del testo", "name": "licenza", "widget": "select", "default": "CC-BY-SA-4.0",
+                 "options": opzioni([("CC-BY-SA-4.0", "CC BY-SA 4.0")]),
+                 "hint": "Tutti i testi di Edizioni Libere sono in CC BY-SA 4.0: non inserire brani di testi non liberi."},
+                campo_esterni,
                 {"label": "Codici delle Indicazioni nazionali", "name": "codici", "widget": "select", "multiple": True,
                  "options": codici_d, "hint": "Traguardi (T), obiettivi per nucleo e conoscenze (K) che la variante sviluppa."},
                 {"label": "Prerequisiti", "name": "prerequisiti", "widget": "select", "multiple": True, "required": False, "options": tutti_moduli},
@@ -491,7 +506,7 @@ def genera_cms(catalogo: dict, mappe: dict, codici: dict) -> Path:
                 {"label": "Testo", "name": "body", "widget": "markdown"},
             ],
         })
-        collezioni += collezioni_extra(d, moduli_d, discipline, ordini, codici_d, campi_fonte, licenze_img)
+        collezioni += collezioni_extra(d, moduli_d, discipline, ordini, codici_d, campi_fonte, licenze_img, campo_esterni)
     collezioni.append({
         "name": "libri", "label": "Libri delle classi", "label_singular": "libro",
         "folder": "manifest", "extension": "yaml", "format": "yaml", "create": True,
@@ -544,7 +559,7 @@ def genera_cms(catalogo: dict, mappe: dict, codici: dict) -> Path:
     return dest
 
 
-def collezioni_extra(d, moduli_d, discipline, ordini, codici_d, campi_fonte, licenze_img) -> list[dict]:
+def collezioni_extra(d, moduli_d, discipline, ordini, codici_d, campi_fonte, licenze_img, campo_esterni) -> list[dict]:
     """Raccolte del CMS per approfondimenti, testi d'autore ed esercizi di una disciplina."""
     comuni_testa = [
         {"label": "Modulo", "name": "modulo", "widget": "select", "options": moduli_d},
@@ -558,7 +573,8 @@ def collezioni_extra(d, moduli_d, discipline, ordini, codici_d, campi_fonte, lic
         {"label": "Classi", "name": "classe", "widget": "select", "multiple": True,
          "options": [{"label": f"{i}ª", "value": i} for i in range(1, 6)]},
         {"label": "Autori", "name": "autori", "widget": "list", "field": {"label": "Autore", "name": "autore", "widget": "string"}},
-        {"label": "Licenza", "name": "licenza", "widget": "select", "default": "CC-BY-4.0", "options": [{"label": "CC BY 4.0", "value": "CC-BY-4.0"}]},
+        {"label": "Licenza", "name": "licenza", "widget": "select", "default": "CC-BY-SA-4.0", "options": [{"label": "CC BY-SA 4.0", "value": "CC-BY-SA-4.0"}]},
+        campo_esterni,
         {"label": "Codici delle Indicazioni nazionali", "name": "codici", "widget": "select", "multiple": True,
          "required": False, "options": codici_d},
         {"label": "Fonti", "name": "fonti", "widget": "list", "required": False, "summary": "{{fields.id}} — {{fields.titolo}}",
@@ -696,7 +712,7 @@ def scaletta(testo: str, titolo: str, meta: dict, extra: str = "") -> str:
     if fonti:
         slide.append("\n## Fonti\n\n" + "\n".join(f"- {formatta_fonte(f)}" for f in fonti) + "\n")
     autori = ", ".join(meta.get("autori", []))
-    slide.append(f"\n## Licenza\n\nTesto di {autori}, licenza CC BY 4.0. Da *Edizioni Libere*.\n")
+    slide.append(f"\n## Licenza\n\nTesto di {autori}, licenza CC BY-SA 4.0. Da *Edizioni Libere*.\n")
     return "\n".join(slide)
 
 
@@ -771,12 +787,23 @@ def dividi_testo(testo: str) -> tuple[str, str, str]:
     return parti["originale"], parti["traduzione"], testo.strip()
 
 
+NOMI_LICENZE = {"CC-BY-SA-4.0": "CC BY-SA 4.0", "CC-BY-SA-3.0": "CC BY-SA 3.0", "CC-BY-4.0": "CC BY 4.0",
+                "CC0-1.0": "CC0", "pubblico-dominio": "pubblico dominio"}
+
+
+def credito_esterno(t: dict) -> str:
+    """Attribuzione di un testo di altri, come chiedono le licenze CC e i termini d'uso di Wikimedia."""
+    s = f"«[{t['titolo']}]({t.get('revisione') or t['url']})»" + (f", {t['sito']}" if t.get("sito") else "")
+    s += f", {t['autori']}, {NOMI_LICENZE.get(t['licenza'], t['licenza'])}"
+    return s + (f" ({t['modifiche']})" if t.get("modifiche") else "")
+
+
 def crediti_testo(m: dict) -> str:
     e = m["edizione"]
     s = f"Testo originale: [{e['titolo']}]({e['url']}), in pubblico dominio."
     t = m.get("traduzione")
     if t:
-        s += f" Traduzione di {t['autore']}, licenza CC BY 4.0"
+        s += f" Traduzione di {t['autore']}, licenza CC BY-SA 4.0"
         s += (", realizzata con l'aiuto di strumenti di traduzione automatica e rivista dall'autore." if t.get("assistita_da_ai") else ".")
     return s
 
@@ -952,6 +979,7 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
     soluzioni_html = bool(man.get("soluzioni_nel_libro"))
 
     capitoli_quarto, provenienze, crediti_img, coperti, inclusi, avvisi, n = [], [], [], set(), set(), [], 0
+    esterni: list[tuple[str, dict]] = []
     capitoli, gift_righe, es_stud, es_doc = [], [], [], []
     for parte in man["parti"]:
         voci = []
@@ -1004,9 +1032,10 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
                     corpo_scheda = (aggiungi_note(et.strip(), em) if cart == "approfondimenti"
                                     else testo_senza_riquadro(em, et))
                     autori_e = ", ".join(em.get("autori", []))
-                    corpo_scheda += f"\n\n---\n\n*{em['titolo']} — {autori_e}, licenza CC BY 4.0. Da Edizioni Libere ({mid}/{cart}/{eid}).*\n"
+                    corpo_scheda += f"\n\n---\n\n*{em['titolo']} — {autori_e}, licenza CC BY-SA 4.0. Da Edizioni Libere ({mid}/{cart}/{eid}).*\n"
                     schede.append({"nome": scheda, "titolo": em["titolo"], "corpo": corpo_scheda})
                     crediti_cap += [(em["titolo"], Path(i["file"]).name, i["autore"], i["licenza"], i["fonte"]) for i in em.get("immagini", [])]
+                    esterni += [(em["titolo"], t) for t in em.get("testi_esterni", [])]
                     provenienze.append((f"{'Approfondimento' if cart == 'approfondimenti' else 'Testo'}: {em['titolo']}",
                                         f"{mid}/{cart}/{eid}", autori_e, em.get("licenza", "")))
                     coperti.update(em.get("codici", []))
@@ -1052,7 +1081,10 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
             (out / fname).write_text(f"---\ntitle: {json.dumps(titolo, ensure_ascii=False)}\n---\n\n"
                                      + barra_scarica(base) + corpo, encoding="utf-8")
             autori = ", ".join(meta.get("autori", []))
-            coda = f"\n\n---\n\n*Testo di {autori}, licenza CC BY 4.0. Da Edizioni Libere ({prov}).*"
+            coda = f"\n\n---\n\n*Testo di {autori}, licenza CC BY-SA 4.0. Da Edizioni Libere ({prov}).*"
+            if meta.get("testi_esterni"):
+                coda += "\n\n*Contiene testo adattato da:* " + "; ".join(credito_esterno(t) for t in meta["testi_esterni"]) + "."
+                esterni += [(titolo, t) for t in meta["testi_esterni"]]
             if crediti_cap:
                 coda += "\n\n*Immagini:* " + "; ".join(f"{f} — {a}, {l}, {s}" for _, f, a, l, s in crediti_cap) + "."
             capitoli.append({"base": base, "titolo": titolo, "corpo": corpo, "coda": coda + "\n",
@@ -1083,16 +1115,19 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
     col = ["# Fonti e licenze {.unnumbered}\n",
            f"Libro composto il {date.today().strftime('%d/%m/%Y')} con *Edizioni Libere*"
            + (f", versione del catalogo `{commit}`" if commit else "") + ". "
-           "Tutti i testi sono rilasciati con licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it); "
+           "Tutti i testi sono rilasciati con licenza [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.it); "
            "i testi d'autore riprodotti sono in pubblico dominio e le loro traduzioni sono originali.\n",
            "## Testi\n", "| Capitolo | Provenienza | Autori | Licenza |", "|---|---|---|---|"]
     col += [f"| {t} | {p} | {a} | {l} |" for t, p, a, l in provenienze]
+    if esterni:
+        col += ["\n## Testi di altri adattati\n", "| Capitolo | Testo | Autori | Licenza | Modifiche |", "|---|---|---|---|---|"]
+        col += [f"| {c} | [{t['titolo']}]({t.get('revisione') or t['url']}) ({t.get('sito', '')}) | {t['autori']} | {NOMI_LICENZE.get(t['licenza'], t['licenza'])} | {t.get('modifiche', '')} |" for c, t in esterni]
     if crediti_img:
         col += ["\n## Immagini\n", "| Capitolo | File | Autore | Licenza | Fonte |", "|---|---|---|---|---|"]
         col += [f"| {t} | {f} | {a} | {l} | {s} |" for t, f, a, l, s in crediti_img]
     if curr:
         col.append(f"\n## Copertura dei traguardi ({curr['riferimento']['norma']})\n")
-        col.append("Codici e sintesi del progetto, non testo ufficiale.\n")
+        col.append("Testo ufficiale delle Indicazioni nazionali.\n")
         col += [f"- {'✅' if k in coperti else '⬜'} **{k}** — {v['testo']}" for k, v in traguardi.items()]
     (out / "fonti-e-licenze.qmd").write_text("\n".join(col) + "\n", encoding="utf-8")
 

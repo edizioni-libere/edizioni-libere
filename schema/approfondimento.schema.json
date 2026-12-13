@@ -63,9 +63,9 @@
     },
     "licenza": {
       "enum": [
-        "CC-BY-4.0"
+        "CC-BY-SA-4.0"
       ],
-      "description": "Tutti i testi sono rilasciati in CC BY 4.0"
+      "description": "Tutti i testi sono rilasciati in CC BY-SA 4.0"
     },
     "codici": {
       "type": "array",
@@ -182,10 +182,16 @@
           },
           "licenza": {
             "enum": [
-              "propria-CC-BY-4.0",
+              "propria-CC-BY-SA-4.0",
               "CC0-1.0",
               "pubblico-dominio",
+              "CC-BY-2.0",
+              "CC-BY-2.5",
+              "CC-BY-3.0",
               "CC-BY-4.0",
+              "CC-BY-SA-2.0",
+              "CC-BY-SA-2.5",
+              "CC-BY-SA-3.0",
               "CC-BY-SA-4.0"
             ]
           },
@@ -207,6 +213,54 @@
       "type": "string",
       "pattern": "^(fine|dopo:.+)$",
       "description": "Dove compare nel capitolo: 'fine' oppure 'dopo:<titolo di una sezione ##>'"
+    },
+    "testi_esterni": {
+      "type": "array",
+      "description": "Testi di altri riusati o adattati nella pagina (per esempio voci di Wikipedia), con attribuzione",
+      "items": {
+        "type": "object",
+        "required": [
+          "titolo",
+          "url",
+          "licenza",
+          "autori"
+        ],
+        "properties": {
+          "titolo": {
+            "type": "string",
+            "description": "Titolo della voce o del testo"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://"
+          },
+          "sito": {
+            "type": "string"
+          },
+          "autori": {
+            "type": "string",
+            "description": "Per Wikipedia: Autori di Wikipedia (la cronologia della voce elenca i contributori)"
+          },
+          "licenza": {
+            "enum": [
+              "CC-BY-SA-4.0",
+              "CC-BY-SA-3.0",
+              "CC-BY-4.0",
+              "CC0-1.0",
+              "pubblico-dominio"
+            ]
+          },
+          "revisione": {
+            "type": "string",
+            "description": "Link permanente alla versione usata (oldid)"
+          },
+          "modifiche": {
+            "type": "string",
+            "description": "Cosa è stato cambiato, per esempio: testo ridotto e adattato per la classe prima"
+          }
+        },
+        "additionalProperties": false
+      }
     }
   },
   "additionalProperties": false

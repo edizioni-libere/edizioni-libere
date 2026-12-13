@@ -1,0 +1,170 @@
+# Mappa curricolare — Seconda lingua comunitaria, secondaria 1
+# Testo ufficiale del DM 9 dicembre 2025, n. 221 (GU n. 21 del 27 gennaio 2026), ricavato
+# automaticamente da curricoli/fonti/dm-221-2025.txt con tools/indicazioni.py: non modificare a mano.
+
+id: primo-ciclo-2025/seconda-lingua-secondaria-1
+disciplina: seconda-lingua
+ordine: secondaria-1
+classi:
+- 1
+- 2
+- 3
+prefisso: SLC-S1
+testo_ufficiale: true
+riferimento:
+  norma: DM 9 dicembre 2025, n. 221
+  gazzetta: GU Serie Generale n. 21 del 27 gennaio 2026
+  url: https://www.gazzettaufficiale.it/eli/id/2026/01/27/26G00021/sg
+  in_vigore: '2026-02-11'
+  applicazione: dalle classi prime di primaria e secondaria di primo grado, a.s. 2026/27
+codici:
+  SLC-S1.T1:
+    tipo: traguardo
+    testo: 'Al termine della scuola secondaria di primo grado gli studenti dovranno dimostrare di aver raggiunto
+      un livello di padronanza della seconda lingua comunitaria corrispondente al livello A1, secondo il Quadro
+      Comune Europeo di Riferimento per le lingue (QCER). Questa competenza include:'
+  SLC-S1.T2:
+    tipo: traguardo
+    testo: 'Comprensione e produzione orale: acquisire la capacità di comprendere e produrre frasi ed espressioni
+      di uso frequente su argomenti quotidiani, come presentazioni, istruzioni semplici e descrizioni di sé e del
+      proprio ambiente. Comunicare in modo elementare, utilizzando parole e strutture essenziali per esprimere bisogni
+      immediati.'
+  SLC-S1.T3:
+    tipo: traguardo
+    testo: 'Comprensione e produzione scritta: leggere e comprendere testi brevi e semplici, come messaggi, descrizioni
+      di luoghi e persone o microracconti. Scrivere testi brevi e semplici su argomenti noti, utilizzando un lessico
+      e una sintassi di base.'
+  SLC-S1.T4:
+    tipo: traguardo
+    testo: 'Interazione e scambio comunicativo: partecipare a scambi comunicativi elementari in situazioni quotidiane,
+      come presentarsi, fare domande e rispondere su dati personali, interagire in modo essenziale con interlocutori
+      disposti a collaborare.'
+  SLC-S1.T5:
+    tipo: traguardo
+    testo: 'Riflessione sulla lingua e strategie di apprendimento: sviluppare consapevolezza delle strutture e delle
+      funzioni della lingua studiata, confrontandole con le altre lingue note per migliorarne la comprensione e
+      l''uso. Sperimentare strategie per l''apprendimento autonomo e il consolidamento delle competenze linguistiche.'
+  SLC-S1.T6:
+    tipo: traguardo
+    testo: 'Cultura e interculturalità: conoscere alcuni aspetti della cultura, delle tradizioni e degli stili di
+      vita dei Paesi delle lingue di studio. Riflettere sulla diversità culturale e sulla pluralità linguistica,
+      sviluppando curiosità e apertura verso altre realtà. Avvicinarsi alle culture legate alla lingua di studio
+      attraverso testi, materiali audiovisivi e strumenti digitali. Comprendere il valore del plurilinguismo e dell''interculturalità
+      come opportunità di comunicazione e scambio con altre civiltà e società.'
+  SLC-S1.T7:
+    tipo: traguardo
+    testo: 'Plurilinguismo: comprendere il valore della comunicazione in più lingue come strumento per interagire
+      con persone di diverse culture e tradizioni, riconoscendo l''importanza del plurilinguismo in un mondo globalizzato,
+      anche al di là dei confini europei.'
+  SLC-S1.ASC:
+    tipo: obiettivo
+    testo: Ascolto (comprensione orale)
+    voci:
+    - Conoscere istruzioni, espressioni e frasi di uso quotidiano, se pronunciate chiaramente, e identificare il
+      tema generale di brevi messaggi orali in cui si parla di argomenti conosciuti.
+    - Conoscere brevi documenti multimediali identificandone parole chiave e senso generale.
+  SLC-S1.PAR:
+    tipo: obiettivo
+    testo: Parlato (produzione e interazione orale)
+    voci:
+    - Descrivere persone, luoghi e oggetti familiari utilizzando parole e frasi apprese ascoltando o leggendo.
+    - Riferire semplici informazioni ed esprimere stati d'animo e semplici opinioni afferenti alla sfera personale,
+      integrando il significato di ciò che si dice con mimica e gesti.
+    - Interagire in modo semplice con un interlocutore disposto a collaborare, manifestando bisogni concreti; formulare
+      domande su dati personali e/o argomenti familiari e rispondere alle stesse.
+  SLC-S1.LET:
+    tipo: obiettivo
+    testo: Lettura (comprensione scritta)
+    voci:
+    - Leggere ad alta voce parole, frasi e gradualmente testi semplici, con lessico e contenuti noti e argomento
+      concreto, con crescente consapevolezza delle specificità fonetiche delle lingue comunitarie di insegnamento.
+    - Leggere e comprendere testi semplici di contenuto familiare e di tipo concreto e trovare informazioni esplicite
+      in materiali di uso corrente.
+  SLC-S1.SCR:
+    tipo: obiettivo
+    testo: Scrittura (produzione e interazione scritta)
+    voci:
+    - Scrivere testi brevi e semplici per presentare sé stesso/a, per descrivere persone, luoghi e oggetti familiari,
+      per raccontare le proprie esperienze abituali, per fare gli auguri, ringraziare o invitare qualcuno, anche
+      con errori formali che non compromettano la comprensibilità del messaggio.
+    - Interagire in modo semplice, tramite brevi frasi, espressioni fisse e combinazioni di parole e segni, anche
+      in scambi comunicativi online, nell'ambito delle attività didattiche e sotto la supervisione del docente.
+  SLC-S1.RIF:
+    tipo: obiettivo
+    testo: Riflessione sulla lingua e sull'apprendimento
+    voci:
+    - Conoscere le parole nei contesti d'uso e rilevare le eventuali variazioni di significato.
+    - Conoscere la struttura delle frasi e mettere in relazione costrutti e intenzioni comunicative.
+    - Confrontare parole e strutture relative a codici linguistici diversi.
+    - Riconoscere i propri errori e i propri modi di apprendere le lingue.
+  SLC-S1.K1:
+    tipo: conoscenza
+    testo: 'Funzioni comunicative e interazione linguistica: uso della lingua per scambiare informazioni personali
+      e pratiche, come presentarsi, chiedere e dare informazioni su identità, età, nazionalità, provenienza e residenza.
+      Formulazione di richieste semplici, espressione di bisogni e preferenze, descrizione di persone, luoghi e
+      oggetti. Interazione in situazioni quotidiane, come chiedere indicazioni, fare acquisti, ordinare al ristorante.
+      Espressione di emozioni e opinioni di base, gestione di semplici conversazioni su esperienze personali e contesti
+      familiari.'
+  SLC-S1.K2:
+    tipo: conoscenza
+    testo: 'Lessico: Repertorio lessicale ad alta frequenza relativo all''ambito personale e familiare e utilizzabile
+      in situazioni specifiche e prevedibili che può comprendere, a titolo esemplificativo, espressioni di saluto
+      e di commiato di base, i giorni della settimana, i mesi e le stagioni, i colori, la famiglia, le caratteristiche
+      fisiche e del carattere, la casa, l''abbigliamento, gli stati d''animo.'
+  SLC-S1.K3:
+    tipo: conoscenza
+    testo: 'Pronuncia e fonologia: avvio del processo di acquisizione della competenza fonologica a partire da un
+      repertorio limitato di parole ed espressioni memorizzate, anche con imprecisioni che non impediscano la comprensione
+      da parte dell''interlocutore. Sensibilizzazione alla variabilità della pronuncia in funzione dei contesti
+      e delle regioni geografiche'
+  SLC-S1.K4:
+    tipo: conoscenza
+    testo: 'Grammatica e riflessioni sulla lingua: strutture morfosintattiche di base e regole d''uso finalizzate
+      al raggiungimento della competenza attesa, come articoli, genere e numero dei sostantivi e degli aggettivi,
+      pronomi personali, verbi regolari e irregolari almeno al presente indicativo (con possibili ampliamenti su
+      altri tempi verbali), aggettivi possessivi, avverbi di tempo, di luogo, di quantità, locuzioni interrogative.
+      Conoscenza e applicazione di strutture di base per costruire frasi affermative, negative e interrogative.
+      Costruzione di frasi con connettivi basilari per esprimere congiunzione, causa, conseguenza, opposizione.'
+  SLC-S1.K5:
+    tipo: conoscenza
+    testo: 'Aspetti socio-culturali: Aspetti relativi alla cultura dei paesi delle lingue di studio, con particolare
+      riferimento all''ambito sociale e a tematiche trasversali di particolare interesse. Contenuti relativi a tradizioni,
+      festività, gastronomia, luoghi di interesse artistico, paesaggistico e storico-culturale dei paesi delle lingue
+      di studio, attraverso testi orali, scritti, iconico-grafici, quali documenti di attualità, testi letterari
+      di facile comprensione, film, video, ecc. Introduzione a testi che presentano similarità e diversità tra fenomeni
+      di paesi in cui si parlano lingue diverse (es. cultura della lingua straniera vs cultura lingua italiana).'
+  SLC-S1.K6:
+    tipo: conoscenza
+    testo: sensibilizzazione a diversi usi del francese, tenendo conto anche della variazione linguistica del francese
+      parlato negli spazi francofoni, da sviluppare attraverso le abilità di ricezione, esponendo gli apprendenti
+      a diversi accenti e introducendo alcuni elementi lessicali ove possibile (ad esempio in relazione al vocabolario
+      dell'alimentazione, dei sistemi scolastici, degli usi e costumi locali, delle particolarità della flora e
+      della fauna, ecc.);
+  SLC-S1.K7:
+    tipo: conoscenza
+    testo: introduzione, sul piano socioculturale, di informazioni di base relative alla Francia e ai paesi francofoni,
+      valorizzando anche le comunità, istituzioni, organizzazioni francesi e francofone presenti nel proprio territorio,
+      la comunità francofona presente in ambito nazionale (Valle d'Aosta) e la diffusione del francese al di fuori
+      della Francia (in Europa e in altri continenti).
+  SLC-S1.K8:
+    tipo: conoscenza
+    testo: conoscenza della diffusione della lingua spagnola a livello mondiale e del fatto che, per tale motivo,
+      esistono diverse varietà della lingua. A tal fine, si potranno fornire brevi esempi, anche ricorrendo all'uso
+      di strumenti multimediali, che dimostrino queste differenze, anche in considerazione del fatto che eventuali
+      studenti madrelingua provengano principalmente dal continente americano.
+  SLC-S1.K9:
+    tipo: conoscenza
+    testo: introduzione graduale di aspetti culturali legati alla lingua spagnola (personaggi storici e letterari,
+      musica, gastronomia ecc.) nella sua dimensione mondiale, senza limitarsi al solo contesto iberico.
+  SLC-S1.K10:
+    tipo: conoscenza
+    testo: consapevolezza della diffusione principalmente europea della lingua tedesca nelle sue varianti (cosiddetto
+      DACH) e della presenza di comunità tedescofone e di cultura germanica anche in Italia (Alto Adige, altre comunità
+      in area alpina e prealpina).
+  SLC-S1.K11:
+    tipo: conoscenza
+    testo: 'competenze iniziali sugli aspetti linguistici (singole riconoscibilità lessicali attraverso l''inglese:
+      Deutsch nach Englisch) e socioculturali (elementi di civiltà, cultura materiale e popolare, personalità note
+      del mondo contemporaneo e, se già trattate in altre materie, del passato, scambi italotedeschi artistico-culturali
+      e socio-economici nel tempo) che permettano di incrementare la familiarità e la accessibilità della lingua
+      e dei suoi universi culturali di riferimento.'

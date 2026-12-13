@@ -1,0 +1,202 @@
+# Mappa curricolare — Storia, primaria
+# Testo ufficiale del DM 9 dicembre 2025, n. 221 (GU n. 21 del 27 gennaio 2026), ricavato
+# automaticamente da curricoli/fonti/dm-221-2025.txt con tools/indicazioni.py: non modificare a mano.
+
+id: primo-ciclo-2025/storia-primaria
+disciplina: storia
+ordine: primaria
+classi:
+- 1
+- 2
+- 3
+- 4
+- 5
+prefisso: STO-P
+testo_ufficiale: true
+riferimento:
+  norma: DM 9 dicembre 2025, n. 221
+  gazzetta: GU Serie Generale n. 21 del 27 gennaio 2026
+  url: https://www.gazzettaufficiale.it/eli/id/2026/01/27/26G00021/sg
+  in_vigore: '2026-02-11'
+  applicazione: dalle classi prime di primaria e secondaria di primo grado, a.s. 2026/27
+codici:
+  STO-P.T1:
+    tipo: traguardo
+    testo: Conoscenza storica. Acquisire una conoscenza dei principali fatti, processi e personaggi storici, comprendendo
+      il loro significato nel contesto storico.
+  STO-P.T2:
+    tipo: traguardo
+    testo: Collocazione temporale e spaziale. Collocare correttamente i fatti, i processi e i personaggi storici
+      nella giusta successione cronologica e nel relativo contesto spaziale; riconoscere nel presente aspetti riconducibili
+      al passato.
+  STO-P.T3:
+    tipo: traguardo
+    testo: Capacità di sintesi. Riassumere appropriatamente testi e narrazioni individuandone i tratti essenziali
+      e delineando mappe concettuali.
+  STO-P.T4:
+    tipo: traguardo
+    testo: Comunicazione delle conoscenze. Esporre oralmente o per iscritto le conoscenze storiche acquisite, raccontando
+      in modo logico e coerente eventi e processi storici, utilizzando un linguaggio appropriato.
+  STO-P3.O1:
+    tipo: obiettivo
+    testo: Descrivere il proprio contesto ambientale. Acquisire familiarità con la realtà del proprio paese, della
+      propria città, del proprio quartiere; comprendere il significato della linea del tempo.
+    entro_classe: 3
+  STO-P3.O2:
+    tipo: obiettivo
+    testo: Acquisire familiarità con le caratteristiche della vita pubblica italiana. Enunciare alcuni principi
+      della Costituzione; essere informati circa alcune regole base del governo nazionale e locale.
+    entro_classe: 3
+  STO-P3.O3:
+    tipo: obiettivo
+    testo: Acquisire la consapevolezza della profondità del tempo storico. Conoscere l'inizio della vita dell'uomo
+      sulla terra e le prime forme della cultura umana; conoscere per grandi linee lo sviluppo delle civiltà mediterranee
+      e del vicino Oriente.
+    entro_classe: 3
+  STO-P5.O1:
+    tipo: obiettivo
+    testo: Comprendere e analizzare i principali eventi storici. Conoscere i principali fatti storici, le loro specificità
+      e le loro differenze in relazione alla realtà italiana ed europea.
+    entro_classe: 5
+  STO-P5.O2:
+    tipo: obiettivo
+    testo: Esporre i fatti storici. Collocare sulle relative carte geostoriche gli avvenimenti salienti dei vari
+      periodi, con le loro date.
+    entro_classe: 5
+  STO-P5.O3:
+    tipo: obiettivo
+    testo: Analizzare i documenti storici. Illustrare il valore dei documenti storici proposti dall'insegnante.
+    entro_classe: 5
+  STO-P5.O4:
+    tipo: obiettivo
+    testo: Riconoscere le tracce del passato. Riconoscere i segni del passato nel proprio contesto urbano e paesistico.
+    entro_classe: 5
+  STO-P.K1:
+    tipo: conoscenza
+    testo: 'Gli alunni svilupperanno nei primi due anni della scuola primaria la familiarità con alcuni strumenti,
+      funzionali all''acquisizione delle conoscenze, in grado di favorire la comprensione e l''apprendimento della
+      storia. Tali strumenti riguardano: i concetti di successione e contemporaneità delle azioni, la comprensione
+      della durata delle azioni, la rappresentazione del tempo ciclico (giorno, settimana, mese, stagione, anno...),
+      la periodizzazione e la linea del tempo, la comprensione della relazione di causa-effetto, l''uso delle sequenze
+      temporali (prima, dopo, infine, adesso...); la biografia personale e familiare.'
+  STO-P.K2:
+    tipo: conoscenza
+    testo: L'elenco di argomenti che segue intende semplicemente aiutare l'insegnante fornendogli la traccia di
+      un possibile percorso didattico. Restando egli libero, naturalmente, di apportarvi le integrazioni e le modifiche
+      che riterrà opportune, avvalendosi eventualmente di tutte le fonti documentarie, scritte e non, utili a illuminare
+      aspetti e vicende del passato.
+  STO-P.K3:
+    tipo: conoscenza
+    testo: La mia famiglia.
+  STO-P.K4:
+    tipo: conoscenza
+    testo: 'La mia città, paese, quartiere: i luoghi più importanti (uffici pubblici, luoghi d''arte, monumenti,
+      piazze e loro significato).'
+  STO-P.K5:
+    tipo: conoscenza
+    testo: Personaggi e vicende ricavati da Bibbia, Iliade, Odissea, Eneide (in forma molto semplificata) per conoscere
+      le radici della cultura occidentale.
+  STO-P.K6:
+    tipo: conoscenza
+    testo: 'L''Italia: sua raffigurazione geografica per ricercare sulla carta geografica luoghi conosciuti o sentiti
+      nominare dagli alunni.'
+  STO-P.K7:
+    tipo: conoscenza
+    testo: 'L''Italia: il mare, la montagna, la campagna, nell''esperienza degli alunni.'
+  STO-P.K8:
+    tipo: conoscenza
+    testo: Chi governa il tuo comune e che cosa decide.
+  STO-P.K9:
+    tipo: conoscenza
+    testo: 'Il racconto in breve della nascita dell''Italia: da molti Stati regionali ad una nazione libera e indipendente.'
+  STO-P.K10:
+    tipo: conoscenza
+    testo: Mameli e l'inno nazionale (spiegazione del contenuto), poesie e canti del Risorgimento.
+  STO-P.K11:
+    tipo: conoscenza
+    testo: 'Racconti ricavati dalle vicende del Risorgimento e della Resistenza a scelta degli insegnanti e collegati
+      a riferimenti territoriali e all''esperienza dei bambini (es. di contenuti: Piccola vedetta lombarda, i martiri
+      del Belfiore, le 5 Giornate di Milano, Anita Garibaldi, Salvo d''Acquisto, altri protagonisti di eroismo e
+      di virtù civili nella Resistenza).'
+  STO-P.K12:
+    tipo: conoscenza
+    testo: 'Essere cittadini: nozioni basilari sul significato di Costituzione, diritti, elezioni e tasse.'
+  STO-P.K13:
+    tipo: conoscenza
+    testo: La comparsa dell'uomo sulla terra.
+  STO-P.K14:
+    tipo: conoscenza
+    testo: 'Le fasi iniziali della civilizzazione: dall''età della pietra alla rivoluzione neolitica.'
+  STO-P.K15:
+    tipo: conoscenza
+    testo: La nascita e l'importanza della scrittura.
+  STO-P.K16:
+    tipo: conoscenza
+    testo: Vari tipi di scrittura
+  STO-P.K17:
+    tipo: conoscenza
+    testo: Le civiltà dell'antichità nel Mediterraneo e nel Vicino Oriente.
+  STO-P.K18:
+    tipo: conoscenza
+    testo: 'La polis: Atene e Sparta (democrazia e oligarchia; cittadini ed esclusi).'
+  STO-P.K19:
+    tipo: conoscenza
+    testo: Lo scontro con l'impero persiano (un confronto tra Oriente e Occidente, p. es. attraverso la lettura,
+      semplificata, di brani di Erodoto e dei Persiani di Eschilo).
+  STO-P.K20:
+    tipo: conoscenza
+    testo: I Greci in Italia.
+  STO-P.K21:
+    tipo: conoscenza
+    testo: I popoli italici; le origini di Roma.
+  STO-P.K22:
+    tipo: conoscenza
+    testo: Roma in Italia.
+  STO-P.K23:
+    tipo: conoscenza
+    testo: L'unificazione del mondo mediterraneo sotto Alessandro Magno.
+  STO-P.K24:
+    tipo: conoscenza
+    testo: I sistemi di governo a Roma (monarchia, repubblica); le lotte sociali.
+  STO-P.K25:
+    tipo: conoscenza
+    testo: 'La romanizzazione della Penisola: la "guerra sociale" e la concessione della cittadinanza.'
+  STO-P.K26:
+    tipo: conoscenza
+    testo: La religione del mondo greco e romano.
+  STO-P.K27:
+    tipo: conoscenza
+    testo: 'La famiglia romana: il padre, i figli, le donne.'
+  STO-P.K28:
+    tipo: conoscenza
+    testo: 'Economia e società: liberi e schiavi, cittadini e provinciali.'
+  STO-P.K29:
+    tipo: conoscenza
+    testo: La crisi della Repubblica (Mario e Silla).
+  STO-P.K30:
+    tipo: conoscenza
+    testo: 'L''eredità di Roma: lingua e diritto; urbanizzazione e strutture territoriali.'
+  STO-P.K31:
+    tipo: conoscenza
+    testo: L'impero da Ottaviano a Costantino.
+  STO-P.K32:
+    tipo: conoscenza
+    testo: 'La rivoluzione del cristianesimo: una religione universalista.'
+  STO-P.K33:
+    tipo: conoscenza
+    testo: La crisi dell'impero e le migrazioni dei popoli germanici.
+  STO-P.K34:
+    tipo: conoscenza
+    testo: Crollo dell'impero romano d'Occidente e regni "romano-barbarici".
+  STO-P.K35:
+    tipo: conoscenza
+    testo: Il monachesimo e le biblioteche.
+  STO-P.K36:
+    tipo: conoscenza
+    testo: Costantinopoli e l'impero romano d'Oriente.
+  STO-P.K37:
+    tipo: conoscenza
+    testo: La codificazione di Giustiniano e le radici della civiltà giuridica moderna.
+  STO-P.K38:
+    tipo: conoscenza
+    testo: L'espansione islamica.

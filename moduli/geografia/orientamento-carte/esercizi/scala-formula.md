@@ -9,10 +9,10 @@ classe:
   - 1
 autori:
   - Federico Gianoli
-licenza: CC-BY-4.0
+licenza: CC-BY-SA-4.0
 codici:
   - GEO-S1.ORI
-  - GEO-S1.K4
+  - GEO-S1.K3
 soluzione: $D = 4 \times 25\,000 = 100\,000$ cm. Poiché $1 \text{ km} = 100\,000$ cm, la distanza reale è **1 km**.
 ---
 

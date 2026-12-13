@@ -6,7 +6,7 @@ Ogni argomento è un **modulo** che esiste in più **varianti**: base, semplific
 
 Il primo catalogo è la **geografia della secondaria di primo grado**. Il sito è **[edizionilibere.eu](https://edizionilibere.eu)**, allineato alle Indicazioni nazionali 2025 (DM 9 dicembre 2025, n. 221).
 
-Tutti i testi sono in **CC BY 4.0**. Il codice è **MIT**.
+Tutti i testi sono in **CC BY-SA 4.0**, la licenza di Wikipedia. Il codice è **MIT**.
 
 ---
 
@@ -133,4 +133,4 @@ I PDF si generano con Typst, incluso in Quarto: non serve installare LaTeX. La m
 
 ## Licenze
 
-Testi **CC BY 4.0**, codice **MIT**, caratteri **SIL OFL 1.1**. Dettagli in [LICENSE.md](LICENSE.md).
+Testi **CC BY-SA 4.0**, codice **MIT**, caratteri **SIL OFL 1.1**. Dettagli in [LICENSE.md](LICENSE.md).

@@ -79,20 +79,36 @@ collections:
     widget: select
     multiple: true
     options: &id002
-    - label: Geografia
-      value: geografia
-    - label: Storia
-      value: storia
-    - label: Scienze
-      value: scienze
-    - label: Educazione civica
-      value: educazione-civica
     - label: Italiano
       value: italiano
     - label: Latino
       value: latino
     - label: Greco
       value: greco
+    - label: Lingua inglese
+      value: inglese
+    - label: Seconda lingua comunitaria
+      value: seconda-lingua
+    - label: Storia
+      value: storia
+    - label: Geografia
+      value: geografia
+    - label: Matematica
+      value: matematica
+    - label: Scienze
+      value: scienze
+    - label: Tecnologia
+      value: tecnologia
+    - label: Musica
+      value: musica
+    - label: Strumento musicale
+      value: strumento-musicale
+    - label: Arte e immagine
+      value: arte-immagine
+    - label: Educazione motoria e fisica
+      value: educazione-fisica
+    - label: Educazione civica
+      value: educazione-civica
     - label: Filosofia
       value: filosofia
     default:
@@ -173,47 +189,138 @@ collections:
   - label: Licenza del testo
     name: licenza
     widget: select
-    default: CC-BY-4.0
+    default: CC-BY-SA-4.0
     options:
-    - label: CC BY 4.0
-      value: CC-BY-4.0
-    hint: 'Tutti i testi di Edizioni Libere sono in CC BY 4.0: non inserire brani di testi non liberi.'
+    - label: CC BY-SA 4.0
+      value: CC-BY-SA-4.0
+    hint: 'Tutti i testi di Edizioni Libere sono in CC BY-SA 4.0: non inserire brani di testi non liberi.'
+  - &id004
+    label: Testi di altri riusati (es. voci di Wikipedia)
+    name: testi_esterni
+    widget: list
+    required: false
+    summary: '{{fields.titolo}}'
+    hint: 'Se adatti un testo libero di altri (per esempio una voce di Wikipedia), indicalo qui: comparirà nei crediti.'
+    fields:
+    - label: Titolo della voce o del testo
+      name: titolo
+      widget: string
+    - label: Indirizzo
+      name: url
+      widget: string
+    - label: Sito
+      name: sito
+      widget: string
+      required: false
+      default: Wikipedia
+    - label: Autori
+      name: autori
+      widget: string
+      default: Autori di Wikipedia
+    - label: Licenza
+      name: licenza
+      widget: select
+      default: CC-BY-SA-4.0
+      options:
+      - label: CC BY-SA 4.0
+        value: CC-BY-SA-4.0
+      - label: CC BY-SA 3.0
+        value: CC-BY-SA-3.0
+      - label: CC BY 4.0
+        value: CC-BY-4.0
+      - label: CC0
+        value: CC0-1.0
+      - label: Pubblico dominio
+        value: pubblico-dominio
+    - label: Link alla versione usata (facoltativo)
+      name: revisione
+      widget: string
+      required: false
+    - label: Cosa hai cambiato
+      name: modifiche
+      widget: string
+      required: false
+      default: testo ridotto e adattato per la classe
   - label: Codici delle Indicazioni nazionali
     name: codici
     widget: select
     multiple: true
-    options: &id004
-    - label: GEO-S1.K1 — Dati di geografia fisica e umana (città, regioni, Stati, capitali, continenti, mari, monti
+    options: &id005
+    - label: 'GEO-P.K1 — Lo spazio personale, la funzione e l''uso degli spazi a partire dallo spazio vissuto: lo sp'
+      value: GEO-P.K1
+    - label: 'GEO-P.K2 — Orientamento spaziale attraverso punti di riferimento, percorsi disegnati e verbalizzati, '
+      value: GEO-P.K2
+    - label: GEO-P.K3 — Sistemi naturali (es. morfologia, idrografia, clima, suolo, flora e fauna) e antropici (es
+      value: GEO-P.K3
+    - label: GEO-P.K4 — Linguaggio cartografico (visione zenitale, simbologia, riduzione, scala); cartografia (anc
+      value: GEO-P.K4
+    - label: 'GEO-P.K5 — Approfondimento dell''Italia e del suo territorio: conoscenza dei più significativi element'
+      value: GEO-P.K5
+    - label: 'GEO-P.K6 — Aspetti del territorio: relazioni tra comunità umane ed elementi fisici (es. montagne, fiu'
+      value: GEO-P.K6
+    - label: 'GEO-P.T1 — Esplorare l''ambiente con curiosità: collocarsi nell''ambiente circostante, individuandone g'
+      value: GEO-P.T1
+    - label: GEO-P.T2 — Sapersi orientare nel proprio spazio di vita e cultura quale componente di una reale citta
+      value: GEO-P.T2
+    - label: GEO-P.T3 — Sapersi orientare nello spazio geografico attestando conoscenza degli elementi fondamental
+      value: GEO-P.T3
+    - label: 'GEO-P.T4 — Rappresentare e comunicare gli spazi quotidiani: riconoscere funzioni, valori e criticità '
+      value: GEO-P.T4
+    - label: 'GEO-P.T5 — Leggere e interpretare il paesaggio: partendo dalla lettura e interpretazione di carte geo'
+      value: GEO-P.T5
+    - label: GEO-P3.LIN — Linguaggio
+      value: GEO-P3.LIN
+    - label: GEO-P3.ORG — Organizzazione territoriale
+      value: GEO-P3.ORG
+    - label: GEO-P3.ORI — Orientamento
+      value: GEO-P3.ORI
+    - label: GEO-P3.PAE — Paesaggio e territorio
+      value: GEO-P3.PAE
+    - label: GEO-P3.REL — Relazioni e dinamiche
+      value: GEO-P3.REL
+    - label: GEO-P5.LIN — Linguaggio
+      value: GEO-P5.LIN
+    - label: GEO-P5.ORG — Organizzazione territoriale
+      value: GEO-P5.ORG
+    - label: GEO-P5.ORI — Orientamento
+      value: GEO-P5.ORI
+    - label: GEO-P5.PAE — Paesaggio e territorio
+      value: GEO-P5.PAE
+    - label: GEO-P5.REL — Relazioni e dinamiche
+      value: GEO-P5.REL
+    - label: GEO-S1.K1 — I principali dati della geografia fisica e umana europea e mondiale (città, regioni, stati
       value: GEO-S1.K1
-    - label: GEO-S1.K2 — Sistemi naturali e antropici e loro interazioni.
+    - label: 'GEO-S1.K2 — Sistemi naturali (morfologia, idrografia, clima, suolo, flora e fauna) e antropici (spazi '
       value: GEO-S1.K2
-    - label: 'GEO-S1.K3 — Caratteri dei paesaggi: montagna, collina, pianura, coste, isole, aree aride, polari e mar'
+    - label: GEO-S1.K3 — Le carte geografiche e i punti cardinali; carte tematiche; diverse scale di rappresentazio
       value: GEO-S1.K3
-    - label: GEO-S1.K4 — Linguaggio cartografico, carte tematiche e fonti statistiche.
+    - label: GEO-S1.K4 — Trasformazione dell'ambiente ad opera delle attività umane (agricoltura, urbanizzazione, d
       value: GEO-S1.K4
-    - label: GEO-S1.K5 — Trasformazione dell'ambiente e uso sostenibile delle risorse.
+    - label: GEO-S1.K5 — Evoluzione fisica e storica del paesaggio, interpretazione di paesaggi osservati direttame
       value: GEO-S1.K5
-    - label: 'GEO-S1.K6 — Grandi sfide contemporanee: sostenibilità, migrazioni, urbanizzazione, globalizzazione.'
+    - label: GEO-S1.K6 — Ambiente naturale e territorio; sfruttamento e gestione sostenibile del territorio; distri
       value: GEO-S1.K6
-    - label: GEO-S1.K7 — Organizzazione dei territori dall'Italia al mondo, comprese le organizzazioni sovranaziona
+    - label: GEO-S1.K7 — Principali elementi fisici (morfologia, idrografia, ambienti) e organizzazione territorial
       value: GEO-S1.K7
-    - label: 'GEO-S1.LIN — Linguaggio della geograficità — usare il lessico geografico di base; interpretare simboli '
+    - label: 'GEO-S1.K8 — Organizzazione dei territori, a scale diverse, dall''Italia al Mondo: esempi di analisi di '
+      value: GEO-S1.K8
+    - label: GEO-S1.LIN — Linguaggio
       value: GEO-S1.LIN
-    - label: GEO-S1.ORG — Organizzazione territoriale — localizzare Stati e città; conoscere l'organizzazione ammini
+    - label: GEO-S1.ORG — Organizzazione territoriale
       value: GEO-S1.ORG
-    - label: GEO-S1.ORI — Orientamento — usare carte, bussola, coordinate e carte storiche; confrontare rappresentaz
+    - label: GEO-S1.ORI — Orientamento
       value: GEO-S1.ORI
-    - label: GEO-S1.PAE — Paesaggio e territorio — conoscere gli elementi fisici di Italia, Europa e mondo; riconosc
+    - label: GEO-S1.PAE — Paesaggio e territorio
       value: GEO-S1.PAE
-    - label: GEO-S1.REL — Relazioni e dinamiche — riflettere sulla tutela dei beni ambientali e culturali; conoscere
+    - label: GEO-S1.REL — Relazioni e dinamiche
       value: GEO-S1.REL
-    - label: 'GEO-S1.T1 — Collocarsi nello spazio come cittadini consapevoli, dalla scala locale a quella mondiale, '
+    - label: GEO-S1.T1 — Sapersi collocare spazialmente quale cittadino consapevole, nel proprio contesto locale, n
       value: GEO-S1.T1
-    - label: GEO-S1.T2 — Leggere e interpretare i paesaggi mediterranei ed europei e il rapporto tra società e ambi
+    - label: 'GEO-S1.T2 — Leggere e interpretare il paesaggio: analizzare aspetti fisici e antropici del territorio '
       value: GEO-S1.T2
-    - label: 'GEO-S1.T3 — Analizzare le interazioni tra attività umane e sistema Terra, immaginando anche soluzioni '
+    - label: 'GEO-S1.T3 — Paesaggio e territorio: individuare e interpretare gli esiti delle interazioni tra le atti'
       value: GEO-S1.T3
-    - label: GEO-S1.T4 — Comprendere il ruolo delle strutture politico-amministrative, economiche, sociali e ambien
+    - label: 'GEO-S1.T4 — Organizzazione territoriale, relazioni e dinamiche: comprendere il ruolo delle strutture e'
       value: GEO-S1.T4
     hint: Traguardi (T), obiettivi per nucleo e conoscenze (K) che la variante sviluppa.
   - label: Prerequisiti
@@ -221,7 +328,7 @@ collections:
     widget: select
     multiple: true
     required: false
-    options: &id020
+    options: &id021
     - label: geografia/clima-che-cambia — Il clima che cambia
       value: geografia/clima-che-cambia
     - label: geografia/orientamento-carte — Orientarsi e leggere le carte
@@ -251,16 +358,28 @@ collections:
     - label: Licenza
       name: licenza
       widget: select
-      options: &id006
-      - label: Mia, rilasciata in CC BY 4.0
-        value: propria-CC-BY-4.0
+      options: &id007
+      - label: Mia, rilasciata in CC BY-SA 4.0
+        value: propria-CC-BY-SA-4.0
       - label: CC0
         value: CC0-1.0
       - label: Pubblico dominio
         value: pubblico-dominio
+      - label: CC BY 2.0
+        value: CC-BY-2.0
+      - label: CC BY 2.5
+        value: CC-BY-2.5
+      - label: CC BY 3.0
+        value: CC-BY-3.0
       - label: CC BY 4.0
         value: CC-BY-4.0
-      - label: CC BY-SA 4.0 (resta CC BY-SA, indicata nei crediti)
+      - label: CC BY-SA 2.0
+        value: CC-BY-SA-2.0
+      - label: CC BY-SA 2.5
+        value: CC-BY-SA-2.5
+      - label: CC BY-SA 3.0
+        value: CC-BY-SA-3.0
+      - label: CC BY-SA 4.0
         value: CC-BY-SA-4.0
     - label: Fonte (link o descrizione)
       name: fonte
@@ -271,7 +390,7 @@ collections:
     required: false
     summary: '{{fields.id}} — {{fields.titolo}}'
     hint: Ogni dato o affermazione non ovvia va richiamato nel testo con [^identificativo]. Le note vengono scritte come su Wikipedia.
-    fields: &id005
+    fields: &id006
     - label: Identificativo (da richiamare nel testo con [^identificativo])
       name: id
       widget: string
@@ -378,33 +497,33 @@ collections:
     name: contenuto
     widget: hidden
     default: approfondimento
-  - &id007
+  - &id008
     label: Modulo
     name: modulo
     widget: select
     options: *id001
-  - &id008
+  - &id009
     label: Titolo
     name: titolo
     widget: string
-  - &id009
+  - &id010
     label: Descrizione breve
     name: descrizione
     widget: string
     required: false
-  - &id010
+  - &id011
     label: Temi
     name: tema
     widget: list
     required: false
     hint: Parole chiave per trovarlo tra moduli diversi (es. acqua).
-  - &id011
+  - &id012
     label: Dove compare nel capitolo
     name: collocazione
     widget: string
     default: fine
     hint: «fine» oppure «dopo:» seguito dal titolo di una sezione del capitolo, es. «dopo:La Pianura Padana».
-  - &id012
+  - &id013
     label: Discipline
     name: discipline
     widget: select
@@ -413,12 +532,12 @@ collections:
     default:
     - geografia
     required: false
-  - &id013
+  - &id014
     label: Ordine di scuola
     name: ordine
     widget: select
     options: *id003
-  - &id014
+  - &id015
     label: Classi
     name: classe
     widget: select
@@ -434,7 +553,7 @@ collections:
       value: 4
     - label: 5ª
       value: 5
-  - &id015
+  - &id016
     label: Autori
     name: autori
     widget: list
@@ -442,29 +561,30 @@ collections:
       label: Autore
       name: autore
       widget: string
-  - &id016
+  - &id017
     label: Licenza
     name: licenza
     widget: select
-    default: CC-BY-4.0
+    default: CC-BY-SA-4.0
     options:
-    - label: CC BY 4.0
-      value: CC-BY-4.0
-  - &id017
+    - label: CC BY-SA 4.0
+      value: CC-BY-SA-4.0
+  - *id004
+  - &id018
     label: Codici delle Indicazioni nazionali
     name: codici
     widget: select
     multiple: true
     required: false
-    options: *id004
-  - &id018
+    options: *id005
+  - &id019
     label: Fonti
     name: fonti
     widget: list
     required: false
     summary: '{{fields.id}} — {{fields.titolo}}'
-    fields: *id005
-  - &id019
+    fields: *id006
+  - &id020
     label: Immagini e crediti
     name: immagini
     widget: list
@@ -483,7 +603,7 @@ collections:
     - label: Licenza
       name: licenza
       widget: select
-      options: *id006
+      options: *id007
     - label: Fonte
       name: fonte
       widget: string
@@ -513,11 +633,11 @@ collections:
     name: contenuto
     widget: hidden
     default: testo
-  - *id007
   - *id008
   - *id009
   - *id010
   - *id011
+  - *id012
   - label: Autore del testo originale
     name: autore_opera
     widget: string
@@ -584,14 +704,15 @@ collections:
       name: assistita_da_ai
       widget: boolean
       default: false
-  - *id012
   - *id013
   - *id014
   - *id015
   - *id016
   - *id017
+  - *id004
   - *id018
   - *id019
+  - *id020
   - label: Testo
     name: body
     widget: markdown
@@ -634,9 +755,9 @@ collections:
     name: contenuto
     widget: hidden
     default: esercizio
-  - *id007
   - *id008
   - *id009
+  - *id010
   - label: Tipo
     name: tipo
     widget: select
@@ -689,14 +810,15 @@ collections:
     widget: text
     required: false
     hint: Obbligatoria per risposta aperta e problema. Le formule si scrivono tra $...$.
-  - *id012
   - *id013
   - *id014
   - *id015
   - *id016
   - *id017
+  - *id004
   - *id018
   - *id019
+  - *id020
   - label: Consegna
     name: body
     widget: markdown
@@ -764,8 +886,52 @@ collections:
     name: curricolo
     widget: select
     options:
+    - label: primo-ciclo-2025/arte-immagine-primaria
+      value: primo-ciclo-2025/arte-immagine-primaria
+    - label: primo-ciclo-2025/arte-immagine-secondaria-1
+      value: primo-ciclo-2025/arte-immagine-secondaria-1
+    - label: primo-ciclo-2025/educazione-fisica-primaria
+      value: primo-ciclo-2025/educazione-fisica-primaria
+    - label: primo-ciclo-2025/educazione-fisica-secondaria-1
+      value: primo-ciclo-2025/educazione-fisica-secondaria-1
+    - label: primo-ciclo-2025/geografia-primaria
+      value: primo-ciclo-2025/geografia-primaria
     - label: primo-ciclo-2025/geografia-secondaria-1
       value: primo-ciclo-2025/geografia-secondaria-1
+    - label: primo-ciclo-2025/inglese-primaria
+      value: primo-ciclo-2025/inglese-primaria
+    - label: primo-ciclo-2025/inglese-secondaria-1
+      value: primo-ciclo-2025/inglese-secondaria-1
+    - label: primo-ciclo-2025/italiano-primaria
+      value: primo-ciclo-2025/italiano-primaria
+    - label: primo-ciclo-2025/italiano-secondaria-1
+      value: primo-ciclo-2025/italiano-secondaria-1
+    - label: primo-ciclo-2025/latino-secondaria-1
+      value: primo-ciclo-2025/latino-secondaria-1
+    - label: primo-ciclo-2025/matematica-primaria
+      value: primo-ciclo-2025/matematica-primaria
+    - label: primo-ciclo-2025/matematica-secondaria-1
+      value: primo-ciclo-2025/matematica-secondaria-1
+    - label: primo-ciclo-2025/musica-primaria
+      value: primo-ciclo-2025/musica-primaria
+    - label: primo-ciclo-2025/musica-secondaria-1
+      value: primo-ciclo-2025/musica-secondaria-1
+    - label: primo-ciclo-2025/scienze-primaria
+      value: primo-ciclo-2025/scienze-primaria
+    - label: primo-ciclo-2025/scienze-secondaria-1
+      value: primo-ciclo-2025/scienze-secondaria-1
+    - label: primo-ciclo-2025/seconda-lingua-secondaria-1
+      value: primo-ciclo-2025/seconda-lingua-secondaria-1
+    - label: primo-ciclo-2025/storia-primaria
+      value: primo-ciclo-2025/storia-primaria
+    - label: primo-ciclo-2025/storia-secondaria-1
+      value: primo-ciclo-2025/storia-secondaria-1
+    - label: primo-ciclo-2025/strumento-musicale-secondaria-1
+      value: primo-ciclo-2025/strumento-musicale-secondaria-1
+    - label: primo-ciclo-2025/tecnologia-primaria
+      value: primo-ciclo-2025/tecnologia-primaria
+    - label: primo-ciclo-2025/tecnologia-secondaria-1
+      value: primo-ciclo-2025/tecnologia-secondaria-1
   - label: Formati
     name: formati
     widget: select
@@ -797,7 +963,7 @@ collections:
       - label: Modulo
         name: modulo
         widget: select
-        options: *id020
+        options: *id021
       - label: Variante
         name: variante
         widget: string

@@ -1,0 +1,43 @@
+# Riferimenti normativi per ordine di scuola. Mostrati nella pagina "Indicazioni" del sito.
+# Ogni voce indica lo stato al momento dell'ultima verifica: aggiornarla quando esce un nuovo atto.
+verificato_il: 2026-12-13
+
+primo_ciclo:
+  - titolo: Indicazioni nazionali per il curricolo della scuola dell'infanzia e del primo ciclo d'istruzione
+    atto: DM 9 dicembre 2025, n. 221
+    gazzetta: GU Serie Generale n. 21 del 27 gennaio 2026
+    url: https://www.gazzettaufficiale.it/eli/id/2026/01/27/26G00021/sg
+    stato: >-
+      In vigore dall'11 febbraio 2026. Si applica dall'a.s. 2026/27 a partire dalle classi prime di
+      primaria e secondaria di primo grado; le classi già avviate concludono il ciclo con le Indicazioni 2012.
+    nel_progetto: Testo integrale in curricoli/fonti/, mappe per disciplina in curricoli/primo-ciclo-2025/.
+
+  - titolo: Linee guida per l'insegnamento dell'educazione civica
+    atto: DM 7 settembre 2024, n. 183
+    url: https://usrfvg.regione.fvg.it/it/home/menu/aree/Percorsi-educativi/educazione-civica/index.html
+    stato: In vigore dall'a.s. 2024/25 per primo e secondo ciclo; sostituisce le Linee guida del DM 35/2020.
+    nel_progetto: Mappa da ricavare dal testo ufficiale.
+
+secondo_ciclo:
+  - titolo: Indicazioni nazionali per i licei
+    atto: DM 7 ottobre 2010, n. 211
+    gazzetta: GU Serie Generale n. 291 del 14 dicembre 2010, S.O. n. 275
+    url: https://www.gazzettaufficiale.it/eli/id/2010/12/14/010G0232/sg
+    stato: >-
+      In vigore. Le nuove Indicazioni nazionali per i licei hanno ricevuto il parere del Consiglio di Stato
+      (n. 2070 del 20 novembre 2026) e sono attese dalle classi prime dell'a.s. 2027/28: il testo va
+      aggiornato qui appena pubblicato in Gazzetta.
+    nel_progetto: Da codificare dopo la pubblicazione delle nuove Indicazioni.
+
+  - titolo: Linee guida per gli istituti tecnici
+    atto: Direttiva 15 luglio 2010, n. 57 (primo biennio) e Direttiva 16 gennaio 2012, n. 4 (secondo biennio e quinto anno)
+    url: https://old.usrlazio.it/usrlazio/_file/documenti/2012/secondo_ciclo/tecnici/lineeguida_triennio_tecn.pdf
+    stato: >-
+      Dall'a.s. 2026/27 la riforma degli istituti tecnici (DM 29/2026) si applica alle classi prime;
+      le nuove Linee guida previste dal decreto non sono ancora state pubblicate.
+    nel_progetto: In attesa delle nuove Linee guida.
+
+  - titolo: Linee guida per gli istituti professionali
+    atto: DM 23 agosto 2019, n. 766
+    stato: In vigore (riordino del D.Lgs. 61/2017).
+    nel_progetto: Da codificare.

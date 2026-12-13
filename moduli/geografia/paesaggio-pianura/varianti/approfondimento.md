@@ -15,7 +15,7 @@ durata_ore: 8
 profilo: approfondimento
 autori:
   - Federico Gianoli
-licenza: CC-BY-4.0
+licenza: CC-BY-SA-4.0
 codici:
   - GEO-S1.T1
   - GEO-S1.T2
@@ -24,9 +24,9 @@ codici:
   - GEO-S1.PAE
   - GEO-S1.REL
   - GEO-S1.K2
+  - GEO-S1.K5
   - GEO-S1.K3
   - GEO-S1.K4
-  - GEO-S1.K5
 prerequisiti:
   - geografia/orientamento-carte
 deriva_da: geografia/paesaggio-pianura/base

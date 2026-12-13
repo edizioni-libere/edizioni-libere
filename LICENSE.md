@@ -2,16 +2,22 @@
 
 ## Contenuti
 
-Tutti i testi in `moduli/`, `manifest/`, `curricoli/` e `docs/` sono rilasciati con licenza
-**Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)**.
-Testo legale: https://creativecommons.org/licenses/by/4.0/legalcode.it
+Tutti i testi in `moduli/`, `manifest/` e `docs/` sono rilasciati con licenza
+**Creative Commons Attribuzione - Condividi allo stesso modo 4.0 Internazionale (CC BY-SA 4.0)**.
+Testo legale: https://creativecommons.org/licenses/by-sa/4.0/legalcode.it
 
 Puoi copiare, modificare e ridistribuire i contenuti, anche a fini commerciali, a condizione di
-**attribuire** gli autori e la fonte e di indicare le modifiche fatte. La pagina *Fonti e licenze*
-di ogni libro generato riporta le attribuzioni di tutti i capitoli e di tutte le immagini.
+**attribuire** gli autori e la fonte, di indicare le modifiche fatte e di **ridistribuire le versioni
+modificate con la stessa licenza**. La pagina *Fonti e licenze* di ogni libro generato riporta le
+attribuzioni di tutti i capitoli, di tutte le immagini e dei testi di altri adattati.
 
-Le immagini hanno ciascuna la propria licenza, indicata nei crediti (CC0, pubblico dominio,
-CC BY 4.0 o CC BY-SA 4.0). Un'immagine in CC BY-SA resta in CC BY-SA anche dentro il libro.
+Le immagini hanno ciascuna la propria licenza, indicata nei crediti (CC0, pubblico dominio, CC BY o CC BY-SA).
+I testi di altri adattati, come le voci di Wikipedia, sono indicati con titolo, indirizzo, autori e licenza.
+Le carte ricavate da OpenStreetMap riportano «© OpenStreetMap contributors»: i dati sono disponibili con
+licenza Open Database License (https://www.openstreetmap.org/copyright).
+
+Il testo delle Indicazioni nazionali in `curricoli/` è un atto ufficiale dello Stato e non è coperto dal
+diritto d'autore (art. 5 della legge 633/1941).
 
 ## Caratteri
 

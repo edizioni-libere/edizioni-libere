@@ -1,43 +1,138 @@
-# Mappa curricolare — Geografia, scuola secondaria di primo grado
-# Fonte: DM 9 dicembre 2025, n. 221 (GU Serie Generale n. 21 del 27/01/2026),
-#        Indicazioni nazionali per il curricolo della scuola dell'infanzia e del primo ciclo — sezione Geografia.
-# Le voci sono SINTESI PARAFRASATE con codici del progetto, non il testo ufficiale:
-# per i documenti di programmazione fa fede il testo in Gazzetta Ufficiale.
-#
-# Applicazione: dalla classe prima nell'a.s. 2026/27; le Indicazioni 2012 (DM 254/2012)
-# restano per le classi già avviate e cessano per la secondaria di I grado dall'a.s. 2028/29.
+# Mappa curricolare — Geografia, secondaria 1
+# Testo ufficiale del DM 9 dicembre 2025, n. 221 (GU n. 21 del 27 gennaio 2026), ricavato
+# automaticamente da curricoli/fonti/dm-221-2025.txt con tools/indicazioni.py: non modificare a mano.
 
 id: primo-ciclo-2025/geografia-secondaria-1
 disciplina: geografia
 ordine: secondaria-1
-classi: [1, 2, 3]
+classi:
+- 1
+- 2
+- 3
 prefisso: GEO-S1
+testo_ufficiale: true
 riferimento:
-  norma: "DM 9 dicembre 2025, n. 221"
-  gazzetta: "GU Serie Generale n. 21 del 27 gennaio 2026"
-  in_vigore: "2026-02-11"
-  applicazione: "dalle classi prime, a.s. 2026/27"
-  concetti_chiave: [paesaggio, transcalarità, territorializzazione]
-
+  norma: DM 9 dicembre 2025, n. 221
+  gazzetta: GU Serie Generale n. 21 del 27 gennaio 2026
+  url: https://www.gazzettaufficiale.it/eli/id/2026/01/27/26G00021/sg
+  in_vigore: '2026-02-11'
+  applicazione: dalle classi prime di primaria e secondaria di primo grado, a.s. 2026/27
 codici:
-  # Traguardi: competenze attese al termine della classe terza
-  GEO-S1.T1: { tipo: traguardo, testo: "Collocarsi nello spazio come cittadini consapevoli, dalla scala locale a quella mondiale, padroneggiando i dati essenziali di geografia fisica e umana." }
-  GEO-S1.T2: { tipo: traguardo, testo: "Leggere e interpretare i paesaggi mediterranei ed europei e il rapporto tra società e ambiente." }
-  GEO-S1.T3: { tipo: traguardo, testo: "Analizzare le interazioni tra attività umane e sistema Terra, immaginando anche soluzioni per migliorare i luoghi." }
-  GEO-S1.T4: { tipo: traguardo, testo: "Comprendere il ruolo delle strutture politico-amministrative, economiche, sociali e ambientali nell'organizzazione dei territori." }
-
-  # Obiettivi di apprendimento, per nucleo
-  GEO-S1.ORI: { tipo: obiettivo, testo: "Orientamento — usare carte, bussola, coordinate e carte storiche; confrontare rappresentazioni a scale ed epoche diverse; applicare la transcalarità." }
-  GEO-S1.LIN: { tipo: obiettivo, testo: "Linguaggio della geograficità — usare il lessico geografico di base; interpretare simboli e legende." }
-  GEO-S1.PAE: { tipo: obiettivo, testo: "Paesaggio e territorio — conoscere gli elementi fisici di Italia, Europa e mondo; riconoscere il valore del paesaggio (art. 9 Cost.); analizzare l'impatto delle attività umane." }
-  GEO-S1.REL: { tipo: obiettivo, testo: "Relazioni e dinamiche — riflettere sulla tutela dei beni ambientali e culturali; conoscere cambiamento climatico, migrazioni, urbanizzazione, crescita della popolazione." }
-  GEO-S1.ORG: { tipo: obiettivo, testo: "Organizzazione territoriale — localizzare Stati e città; conoscere l'organizzazione amministrativa italiana, l'Unione europea e i continenti." }
-
-  # Conoscenze
-  GEO-S1.K1: { tipo: conoscenza, testo: "Dati di geografia fisica e umana (città, regioni, Stati, capitali, continenti, mari, monti, fiumi, laghi)." }
-  GEO-S1.K2: { tipo: conoscenza, testo: "Sistemi naturali e antropici e loro interazioni." }
-  GEO-S1.K3: { tipo: conoscenza, testo: "Caratteri dei paesaggi: montagna, collina, pianura, coste, isole, aree aride, polari e marine." }
-  GEO-S1.K4: { tipo: conoscenza, testo: "Linguaggio cartografico, carte tematiche e fonti statistiche." }
-  GEO-S1.K5: { tipo: conoscenza, testo: "Trasformazione dell'ambiente e uso sostenibile delle risorse." }
-  GEO-S1.K6: { tipo: conoscenza, testo: "Grandi sfide contemporanee: sostenibilità, migrazioni, urbanizzazione, globalizzazione." }
-  GEO-S1.K7: { tipo: conoscenza, testo: "Organizzazione dei territori dall'Italia al mondo, comprese le organizzazioni sovranazionali." }
+  GEO-S1.T1:
+    tipo: traguardo
+    testo: Sapersi collocare spazialmente quale cittadino consapevole, nel proprio contesto locale, nazionale, europeo
+      e mondiale, attraverso il dominio dei principali dati della geografia fisica e umana (città, regioni, stati,
+      capitali, continenti, mari, monti, fiumi, laghi etc.).
+  GEO-S1.T2:
+    tipo: traguardo
+    testo: 'Leggere e interpretare il paesaggio: analizzare aspetti fisici e antropici del territorio mediterraneo
+      ed europeo, individuarne gli elementi chiave ed evidenziarne le relazioni tra società e ambiente.'
+  GEO-S1.T3:
+    tipo: traguardo
+    testo: 'Paesaggio e territorio: individuare e interpretare gli esiti delle interazioni tra le attività umane
+      e il sistema-Terra, indagando differenti paesaggi e territori, alle diverse scale geografiche, anche arrivando
+      a immaginare soluzioni e progetti per il miglioramento dei luoghi e delle relazioni tra comunità umane e ambiente.'
+  GEO-S1.T4:
+    tipo: traguardo
+    testo: 'Organizzazione territoriale, relazioni e dinamiche: comprendere il ruolo delle strutture e delle diversità
+      politico-amministrative, economiche, sociali, culturali e ambientali nelle condizioni dei territori e nelle
+      loro relazioni a scala locale, nazionale e mondiale.'
+  GEO-S1.ORI:
+    tipo: obiettivo
+    testo: Orientamento
+    voci:
+    - Conoscere e utilizzare carte geografiche anche digitali, bussole, coordinate e punti cardinali, per orientarsi
+      nello spazio geografico riconoscendo le diversità culturali dei luoghi.
+    - Localizzare luoghi e riconoscere forme della superficie terrestre su una carta geografica.
+    - Conoscere e utilizzare la cartografia storica e le carte tematiche per interpretare fenomeni e leggere paesaggi.
+    - Analizzare rappresentazioni spaziali alle diverse scale ed epoche, comprendendo le relazioni tra locale e
+      globale nel loro divenire.
+    - Conoscere, comprendere e applicare il concetto di transcalarità nella lettura dello spazio geografico.
+  GEO-S1.LIN:
+    tipo: obiettivo
+    testo: Linguaggio
+    voci:
+    - Conoscere e utilizzare il lessico geografico di base relativo ai sistemi naturali e all'interazione umana
+      con l'ambiente.
+    - Interpretare simboli e legende delle carte geografiche.
+    - Impiegare immagini, carte geografiche, dati statistici, testi e audiovisivi per analizzare fenomeni geografici.
+  GEO-S1.PAE:
+    tipo: obiettivo
+    testo: Paesaggio e territorio
+    voci:
+    - Conoscere più approfonditamente i principali elementi della geografia fisica italiana, europea e mondiale
+      (fiumi, mari, monti, laghi,...) e saperli opportunamente localizzare su una carta geografica.
+    - Distinguere e descrivere la varietà del paesaggio nella relazione tra ambiente e attività umane, con riferimento
+      all'art. 9 della Costituzione italiana e all'art. 1 della Convenzione Europea del Paesaggio.
+    - Riconoscere il valore del paesaggio come fattore di valorizzazione del territorio.
+    - Conoscere la differenza tra spazio naturale e territorio modificato dalle comunità umane.
+    - Riconoscere e analizzare l'impatto delle attività umane sull'ambiente, in particolare sulla biosfera e sui
+      beni naturali.
+    - Riconoscere le relazioni tra economia, società, cultura e ambiente.
+  GEO-S1.REL:
+    tipo: obiettivo
+    testo: Relazioni e dinamiche
+    voci:
+    - Riflettere sulla conservazione dei beni ambientali e culturali.
+    - Conoscere i processi di trasformazione del territorio.
+    - Sviluppare consapevolezza della relazione tra cittadinanza e territorio, tra spazio vissuto e sua cura.
+    - Conoscere e comprendere l'impatto a scala italiana e mondiale di processi e fenomeni attuali come il cambiamento
+      climatico, le migrazioni, l'urbanizzazione, la crescita della popolazione mondiale, le diversità economiche
+      e sociali.
+    - Riconoscere il contributo dell'economia allo sviluppo di un territorio.
+    - Riconoscere il ruolo della cultura, della società e delle istituzioni nella caratterizzazione di un territorio
+      a diverse scale geografiche.
+  GEO-S1.ORG:
+    tipo: obiettivo
+    testo: Organizzazione territoriale
+    voci:
+    - Sapere opportunamente collocare su una carta geografica i principali Stati e città mondiali.
+    - Conoscere l'organizzazione politico-amministrativa del territorio italiano e le diversità locali e regionali.
+    - Conoscere il territorio europeo e dell'area del Mediterraneo (tra Europa, Asia e Africa) nelle sue dimensioni
+      e relazioni fisiche, politiche, economiche, sociali e culturali.
+    - Conoscere la composizione e gli scopi dell'Unione europea e il suo ruolo rispetto ai paesi membri come l'Italia
+      e ai nuovi scenari globali.
+    - Identificare le caratteristiche fisiche e culturali dei diversi continenti e approfondire alcuni stati particolarmente
+      rilevanti per il loro ruolo a scala mondiale e per specifici aspetti culturali o relazioni con l'Italia.
+  GEO-S1.K1:
+    tipo: conoscenza
+    testo: I principali dati della geografia fisica e umana europea e mondiale (città, regioni, stati, capitali,
+      continenti, mari, monti, fiumi, laghi etc....).
+  GEO-S1.K2:
+    tipo: conoscenza
+    testo: Sistemi naturali (morfologia, idrografia, clima, suolo, flora e fauna) e antropici (spazi abitati, vie
+      di comunicazione, attività economiche, organizzazione politico-amministrativa dal comune, alla regione, allo
+      stato, alle organizzazioni sovranazionali) e loro interazioni. Esempi di paesaggi e territori europei e mediterranei.
+      I caratteri dei paesaggi italiani, europei e mondiali. I continenti e loro caratteristiche fisiche e politiche
+      (Europa, Asia, Africa, America, Oceania).
+  GEO-S1.K3:
+    tipo: conoscenza
+    testo: Le carte geografiche e i punti cardinali; carte tematiche; diverse scale di rappresentazione; interviste,
+      dati statistici, immagini e altre fonti (es. letterarie) su luoghi e territori. Concetti di paesaggio, territorio,
+      luogo, regione, scala, transcalarità; distanza, interazione umanità-ambiente, movimento. Sistemi naturali
+      (biosfera, idrosfera, litosfera, atmosfera, clima) e antropici (economia, società, cultura, governo del territorio)
+      e loro interazioni; impatti delle attività umane sugli ambienti e sulle risorse naturali.
+  GEO-S1.K4:
+    tipo: conoscenza
+    testo: 'Trasformazione dell''ambiente ad opera delle attività umane (agricoltura, urbanizzazione, deforestazione,
+      risorse naturali). Le grandi sfide contemporanee: questioni climatiche, sostenibilità, crescita della popolazione,
+      migrazioni, urbanizzazione, rapporti geopolitici, globalizzazione, diversità economiche e sociali.'
+  GEO-S1.K5:
+    tipo: conoscenza
+    testo: Evoluzione fisica e storica del paesaggio, interpretazione di paesaggi osservati direttamente e di paesaggi
+      rappresentati. Componenti naturali e umane del paesaggio e loro coevoluzione; caratteristiche ambientali e
+      umane dei territori di montagna, collina, pianura, delle coste e delle isole, di particolari ambienti come
+      le zone aride, i deserti, le aree polari, mari e oceani, anche rispetto allo sfruttamento delle risorse e
+      alla conservazione della biodiversità; tutela e valorizzazione del paesaggio.
+  GEO-S1.K6:
+    tipo: conoscenza
+    testo: Ambiente naturale e territorio; sfruttamento e gestione sostenibile del territorio; distribuzione della
+      popolazione e dinamiche demografiche; relazioni tra territorio e sviluppo economico, sociale e culturale.
+  GEO-S1.K7:
+    tipo: conoscenza
+    testo: Principali elementi fisici (morfologia, idrografia, ambienti) e organizzazione territoriale dell'Italia,
+      dell'Europa e degli altri continenti.
+  GEO-S1.K8:
+    tipo: conoscenza
+    testo: 'Organizzazione dei territori, a scale diverse, dall''Italia al Mondo: esempi di analisi di stati, regioni
+      fisiche, storiche e culturali (es. l''area mediterranea), organizzazioni sovranazionali come l''Unione europea.'

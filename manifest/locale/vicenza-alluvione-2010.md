@@ -13,7 +13,7 @@ profilo: locale
 luogo: Vicenza
 autori:
   - Prof. Esempio
-licenza: CC-BY-4.0
+licenza: CC-BY-SA-4.0
 codici:
   - GEO-S1.T3
   - GEO-S1.T4

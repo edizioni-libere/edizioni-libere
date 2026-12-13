@@ -1,0 +1,162 @@
+# Mappa curricolare — Educazione motoria e fisica, primaria
+# Testo ufficiale del DM 9 dicembre 2025, n. 221 (GU n. 21 del 27 gennaio 2026), ricavato
+# automaticamente da curricoli/fonti/dm-221-2025.txt con tools/indicazioni.py: non modificare a mano.
+
+id: primo-ciclo-2025/educazione-fisica-primaria
+disciplina: educazione-fisica
+ordine: primaria
+classi:
+- 1
+- 2
+- 3
+- 4
+- 5
+prefisso: EMF-P
+testo_ufficiale: true
+riferimento:
+  norma: DM 9 dicembre 2025, n. 221
+  gazzetta: GU Serie Generale n. 21 del 27 gennaio 2026
+  url: https://www.gazzettaufficiale.it/eli/id/2026/01/27/26G00021/sg
+  in_vigore: '2026-02-11'
+  applicazione: dalle classi prime di primaria e secondaria di primo grado, a.s. 2026/27
+codici:
+  EMF-P.T1:
+    tipo: traguardo
+    testo: Al termine della classe quinta lo studente consegue una sufficiente consapevolezza della propria corporeità
+      in relazione allo spazio e al tempo e utilizza semplici linguaggi non verbali. Partecipa al gioco utilizzando
+      le abilità motorie richieste, rispetta semplici regole e alcuni principi del fair play. Mette in pratica alcuni
+      criteri di base di sicurezza per sé, per gli altri e per la tutela dell'ambiente; conosce semplici principi
+      di igiene e alimentari ed e' consapevole che il movimento e il gioco possono migliorare il suo benessere psico-fisico.
+  EMF-P.T2:
+    tipo: traguardo
+    testo: Avere cura e rispetto di sé, degli altri e dell'ambiente come presupposto di uno stile di vita sano.
+    nucleo: In particolare, e' in grado di
+  EMF-P.T3:
+    tipo: traguardo
+    testo: Essere consapevole di sé attraverso la padronanza dei movimenti e la percezione del proprio corpo, delle
+      possibilità motorie e dei suoi linguaggi.
+    nucleo: In particolare, e' in grado di
+  EMF-P.T4:
+    tipo: traguardo
+    testo: Adeguare le modalità esecutive a differenti proposte motorie.
+    nucleo: In particolare, e' in grado di
+  EMF-P.T5:
+    tipo: traguardo
+    testo: Agire rispettando i criteri di base di sicurezza per sé e per gli altri, sia nel movimento che nell'uso
+      degli attrezzi.
+    nucleo: In particolare, e' in grado di
+  EMF-P.T6:
+    tipo: traguardo
+    testo: Esprimersi nell'ambito motorio valorizzando le proprie potenzialità.
+    nucleo: In particolare, e' in grado di
+  EMF-P3.DIM:
+    tipo: obiettivo
+    testo: Dimensione degli stili di vita attivi e sani
+    voci:
+    - Partecipare alle differenti tipologie di attività motoria proposte.
+    - Utilizzare in modo attivo i tempi scolastici dedicati alla ricreazione, alle pause e alle situazioni in cui
+      e' possibile muoversi.
+    entro_classe: 3
+  EMF-P3.DIM2:
+    tipo: obiettivo
+    testo: Dimensione motoria
+    voci:
+    - Acquisire le abilità motorie fondamentali.
+    - Esercitare abilità ed elementari tattiche praticabili nelle attività di gioco.
+    - Assumere progressiva consapevolezza delle modalità espressive e comunicative del corpo.
+    entro_classe: 3
+  EMF-P3.DIM3:
+    tipo: obiettivo
+    testo: Dimensione cognitiva
+    voci:
+    - Comprendere, ricordare e rispettare le regole delle attività proposte.
+    - Strutturare una relazione positiva con l'ambiente di apprendimento.
+    - Mettere in pratica i principi di una sana alimentazione.
+    entro_classe: 3
+  EMF-P3.DIM4:
+    tipo: obiettivo
+    testo: Dimensione sociale
+    voci:
+    - Interagire in maniera collaborativa e rispettosa con tutti i compagni.
+    entro_classe: 3
+  EMF-P3.DIM5:
+    tipo: obiettivo
+    testo: Dimensione emotivo-relazionale
+    voci:
+    - Manifestare e modulare le proprie emozioni.
+    - Mostrare empatia per compagne e compagni.
+    entro_classe: 3
+  EMF-P5.DIM:
+    tipo: obiettivo
+    testo: Dimensione degli stili di vita attivi e sani
+    voci:
+    - Partecipare attivamente alle differenti tipologie di attività motorie e sportive proposte.
+    - Utilizzare in modo attivo e costante i tempi scolastici dedicati alla ricreazione, alle pause e alle situazioni
+      in cui e' possibile muoversi anche nel percorso casa-scuola-casa.
+    entro_classe: 5
+  EMF-P5.DIM2:
+    tipo: obiettivo
+    testo: Dimensione motoria
+    voci:
+    - Organizzare movimenti finalizzati e precisi.
+    - Esercitare specifiche abilità e tattiche motorie praticabili nelle attività di gioco e sportive.
+    - Affinare le modalità espressive e comunicative del corpo.
+    entro_classe: 5
+  EMF-P5.DIM3:
+    tipo: obiettivo
+    testo: Dimensione cognitiva
+    voci:
+    - Comprendere e applicare le regole e le tattiche di base delle attività proposte.
+    - Riconoscere ed essere in grado di affrontare problemi nelle situazioni di gioco.
+    - Strutturare una relazione costruttiva con l'ambiente di apprendimento.
+    - Conoscere gli elementi base della sicurezza e dell'assistenza nel corso delle attività.
+    - Conoscere i principi dell'igiene, di una sana alimentazione e la relazione con l'attività motoria.
+    entro_classe: 5
+  EMF-P5.DIM4:
+    tipo: obiettivo
+    testo: Dimensione sociale
+    voci:
+    - Interagire in maniera collaborativa e rispettosa con tutti i compagni valorizzando le diversità.
+    entro_classe: 5
+  EMF-P5.DIM5:
+    tipo: obiettivo
+    testo: Dimensione emotivo-relazionale
+    voci:
+    - Gestire le proprie emozioni nelle situazioni di gioco.
+    - Affrontare le eventuali difficoltà negli apprendimenti.
+    - Gli strumenti più adeguati alla valutazione e autovalutazione del conseguimento delle competenze sono rappresentati
+      dall'osservazione finalizzata anche attraverso l'uso di griglie, rubriche valutative, integrate da test, questionari,
+      check list, diari prestando particolare attenzione al processo di apprendimento del singolo.
+    entro_classe: 5
+  EMF-P.K1:
+    tipo: conoscenza
+    testo: Giochi di esplorazione, coordinazione, collaborazione, di complessità crescente, con e senza attrezzi.
+  EMF-P.K2:
+    tipo: conoscenza
+    testo: Giochi di regole.
+  EMF-P.K3:
+    tipo: conoscenza
+    testo: Esercizi e percorsi a corpo libero, con piccoli e grandi attrezzi.
+  EMF-P.K4:
+    tipo: conoscenza
+    testo: Esperienze di comunicazione non verbale.
+  EMF-P.K5:
+    tipo: conoscenza
+    testo: Attività legate alla motricità fine.
+  EMF-P.K6:
+    tipo: conoscenza
+    testo: Esercizi che stimolino la lateralità, la coordinazione, l'equilibrio e la destrezza.
+  EMF-P.K7:
+    tipo: conoscenza
+    testo: Attività di percezione corporea, movimenti coreografici, drammatizzazioni con il corpo e parti di esso,
+      posture e azioni mediate dalla musica;
+  EMF-P.K8:
+    tipo: conoscenza
+    testo: Attività in ambiente naturale e urbano finalizzate ad apprendimenti motori.
+  EMF-P.K9:
+    tipo: conoscenza
+    testo: Le attività saranno sempre proposte con specifica attenzione ai bisogni educativi speciali presenti nel
+      gruppo classe. Le abilità motorie fondamentali, intese nei termini di movimenti che forniscono le basi per
+      l'apprendimento di azioni complesse nei diversi contesti dell'attività motoria, richieste per la pratica dei
+      contenuti sono quelle locomotorie, posturali, espressive, relative al rapporto con gli altri, con l'ambiente
+      e con gli oggetti (con particolare riferimento alla coordinazione spaziale e temporale).

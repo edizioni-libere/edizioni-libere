@@ -10,7 +10,7 @@ classe:
   - 3
 autori:
   - Federico Gianoli
-licenza: CC-BY-4.0
+licenza: CC-BY-SA-4.0
 codici:
   - GEO-S1.T3
   - GEO-S1.REL

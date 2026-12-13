@@ -1,0 +1,129 @@
+# Mappa curricolare — Tecnologia, secondaria 1
+# Testo ufficiale del DM 9 dicembre 2025, n. 221 (GU n. 21 del 27 gennaio 2026), ricavato
+# automaticamente da curricoli/fonti/dm-221-2025.txt con tools/indicazioni.py: non modificare a mano.
+
+id: primo-ciclo-2025/tecnologia-secondaria-1
+disciplina: tecnologia
+ordine: secondaria-1
+classi:
+- 1
+- 2
+- 3
+prefisso: TEC-S1
+testo_ufficiale: true
+riferimento:
+  norma: DM 9 dicembre 2025, n. 221
+  gazzetta: GU Serie Generale n. 21 del 27 gennaio 2026
+  url: https://www.gazzettaufficiale.it/eli/id/2026/01/27/26G00021/sg
+  in_vigore: '2026-02-11'
+  applicazione: dalle classi prime di primaria e secondaria di primo grado, a.s. 2026/27
+codici:
+  TEC-S1.T1:
+    tipo: traguardo
+    testo: Riconoscere e descrivere i principali processi di trasformazione di risorse o di produzione di beni,
+      individuando e riconoscendo le diverse forme di energia coinvolte e le relazioni dei sistemi tecnologici con
+      gli esseri viventi e gli elementi naturali.
+  TEC-S1.T2:
+    tipo: traguardo
+    testo: Essere in grado di prevedere le possibili conseguenze di una decisione o di una scelta di tipo tecnologico,
+      riconoscendo in ogni innovazione opportunità e rischi, e saper riconoscere situazioni di rischio nelle attività
+      pratiche e tecnologiche, adottando misure adeguate per operare in modo sicuro.
+  TEC-S1.T3:
+    tipo: traguardo
+    testo: Conoscere e utilizzare oggetti, strumenti e macchine di uso comune ed essere in grado di classificarli
+      e di descriverne la funzione in relazione alla forma, alla struttura e ai materiali e saper utilizzare semplici
+      strumenti seguendo procedure e istruzioni tecniche per eseguire, in maniera metodica e razionale, compiti
+      operativi complessi, anche in collaborazione.
+  TEC-S1.T4:
+    tipo: traguardo
+    testo: Utilizzare adeguate risorse materiali, informative e organizzative per la concezione e realizzazione
+      di semplici prodotti, interpretando testi informativi, tabelle e schede tecniche per raccogliere dati utili
+      alla valutazione di beni o servizi in base a criteri diversi (funzionali, economici, ambientali, etici).
+  TEC-S1.T5:
+    tipo: traguardo
+    testo: Conoscere le proprietà e le caratteristiche dei diversi mezzi di comunicazione ed essere in grado di
+      farne un uso efficace e responsabile rispetto alle proprie necessità di studio e socializzazione.
+  TEC-S1.T6:
+    tipo: traguardo
+    testo: Concepire e realizzare rappresentazioni grafiche o infografiche relative alla struttura e al funzionamento
+      di sistemi materiali o immateriali, utilizzando elementi del disegno tecnico.
+  TEC-S1.T7:
+    tipo: traguardo
+    testo: Comprendere a livello generale l'architettura di principio (fisica e funzionale) di un sistema informatico,
+      le sue principali componenti hardware e software e i meccanismi fondamentali di Internet.
+    nucleo: Informatica
+  TEC-S1.T8:
+    tipo: traguardo
+    testo: Agire in modo consapevole e responsabile nell'uso delle tecnologie informatiche anche online. Selezionare
+      ed utilizzare programmi e servizi software per uno specifico obiettivo e per espressione personale.
+    nucleo: Informatica
+  TEC-S1.VED:
+    tipo: obiettivo
+    testo: Vedere, osservare e sperimentare
+    voci:
+    - Effettuare prove e semplici indagini sulle proprietà fisiche, chimiche, meccaniche e tecnologiche di vari
+      materiali.
+    - Leggere e interpretare semplici disegni tecnici ricavandone informazioni qualitative e quantitative.
+    - Eseguire misurazioni e rilievi grafici o fotografici sull'ambiente scolastico o sulla propria abitazione.
+    - Impiegare gli strumenti e le regole del disegno tecnico nella rappresentazione di oggetti o processi.
+  TEC-S1.PRE:
+    tipo: obiettivo
+    testo: Prevedere, immaginare e progettare
+    voci:
+    - Pianificare le diverse fasi per la realizzazione di un oggetto impiegando materiali di uso quotidiano.
+    - Valutare le conseguenze di scelte progettuali o tecnologiche in relazione a criteri di sostenibilità, sicurezza
+      o funzionalità.
+    - Effettuare stime di grandezze fisiche riferite a materiali e oggetti dell'ambiente scolastico.
+    - Immaginare modifiche di oggetti e prodotti di uso quotidiano in relazione a nuovi bisogni o necessità.
+  TEC-S1.INT:
+    tipo: obiettivo
+    testo: Intervenire, trasformare e produrre
+    voci:
+    - Costruire oggetti con materiali facilmente reperibili a partire da esigenze e bisogni concreti.
+    - Rilevare e disegnare la propria abitazione o altri luoghi, anche avvalendosi di software specifici.
+    - Smontare e rimontare semplici oggetti, apparecchiature elettroniche o altri dispositivi comuni.
+    - Utilizzare semplici procedure per eseguire prove sperimentali nei vari settori della tecnologia.
+    - Eseguire interventi di riparazione e manutenzione sugli oggetti dell'arredo scolastico o casalingo.
+  TEC-S1.INF:
+    tipo: obiettivo
+    testo: Informatica
+    voci:
+    - Comprendere i principi fondamentali dell'architettura e del funzionamento di sistemi e dispositivi informatici,
+      nonché di Internet e del Web.
+    - Utilizzare i più comuni dispositivi informatici per organizzare e gestire le informazioni di proprio interesse.
+    - Connettere dispositivi informatici tra di loro e con periferiche, anche per realizzare semplici esperienze
+      di raccolta ed analisi dati e di controllo di dispositivi esterni.
+    - Comprendere il valore dei dati personali e sensibili, valutare con spirito critico le informazioni reperite
+      in rete e comprendere i rischi sociali connessi alla raccolta sistematica dei dati.
+    - Selezionare e usare i contenuti e gli strumenti digitali più appropriati per i propri obiettivi espressivi,
+      usando ambienti adatti.
+  TEC-S1.K1:
+    tipo: conoscenza
+    testo: Disegno tecnico e rappresentazione grafica. Elementi di base per la comprensione del disegno tecnico;
+      costruzioni grafiche di base con riga e squadra; riduzione e ingrandimento dei disegni in scala; proiezioni
+      ortogonali di segmenti, superfici; assonometria; la sezione dei principali solidi geometrici.
+  TEC-S1.K2:
+    tipo: conoscenza
+    testo: Materiali e loro proprietà. Conoscenze di base sulle proprietà fisiche, chimiche, meccaniche e tecnologiche
+      di vari materiali; la risorsa rifiuti, utilizzo dei rifiuti; sostanze organiche; natura e caratteristiche
+      dei materiali metallici; produzione e lavorazioni dei metalli; il ferro e le sue leghe (altoforno); il rame,
+      l'alluminio e le loro leghe; le fibre tessili e i materiali compositi e la produzione dei tessuti; concetti
+      fondamentali sugli oggetti tecnologici come oggetti compositi e risultanti da un processo organizzato di progetto
+      e produzione inserito in una catena del valore.
+  TEC-S1.K3:
+    tipo: conoscenza
+    testo: Cicli tecnologici. L'applicazione sistematica e organizzata delle tecnologie per le attività produttive
+      per beni e servizi; le risorse materiali e immateriali come materie prime e fattori di trasformazione e produzione;
+      il concetto di ciclo tecnologico; logistica e attività di supporto alla produzione di beni e servizi; impatto
+      sociale e ambientale delle attività produttive e delle attività di supporto; il concetto di ciclo di vita
+      di un bene; esempi.
+  TEC-S1.K4:
+    tipo: conoscenza
+    testo: 'Informatica. Sistema operativo: principali funzioni e servizi di base, concetto di processo in esecuzione,
+      gestione dei processi e della memoria, file system; meccanismi fondamentali di interazione tra sistemi su
+      Internet (protocolli); cifrari per tenere riservati i dati; attacchi informatici e comportamenti sicuri; identità
+      personale in rete; valutazione critica dei dati reperiti su rete e delle informazioni fornite da sistemi di
+      intelligenza artificiale generativa; impatto sociale dei dati digitali, necessità di usare un pensiero critico
+      nella valutazione di iniziative di trasformazione digitale; raccolta dati da sensori; creazione e modifica
+      di contenuti digitali multimediali usando ambienti informatici; importanza dell''usabilità e dell''accessibilità
+      di applicazioni informatiche ai fini dell''inclusione e della più ampia partecipazione.'

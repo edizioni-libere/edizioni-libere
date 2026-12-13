@@ -15,9 +15,9 @@ Il modo più semplice è l'**area docenti** (`/admin` del sito): si accede con u
 
 Le regole complete sono nel [manifesto](MANIFESTO.md). In sintesi:
 
-1. **Licenza**: ogni testo è rilasciato in **CC BY 4.0**. Non si inseriscono brani di testi non liberi, nemmeno brevi: si riformula con parole proprie e si cita la fonte.
-2. **Fonti in stile Wikimedia**: ogni dato o affermazione non ovvia ha una nota. Le fonti si dichiarano nella scheda **Fonti** (campi del template *Cita web*: titolo, url, autore, sito, editore, data, data di consultazione) e si richiamano nel testo con `[^identificativo]`. Wikipedia non si cita: si cita la fonte originale.
-3. **Immagini**: solo CC0, pubblico dominio, CC BY, CC BY-SA (indicata come tale) o opera propria rilasciata in CC BY 4.0, con testo alternativo, autore, licenza e fonte. Massimo 500 KB.
+1. **Licenza**: ogni testo è rilasciato in **CC BY-SA 4.0**. Non si inseriscono brani di testi non liberi, nemmeno brevi: si riformula con parole proprie e si cita la fonte. Si possono invece adattare testi liberi compatibili, come le voci di Wikipedia: si dichiarano nella scheda **Testi di altri riusati** (titolo, indirizzo, autori, licenza, cosa hai cambiato).
+2. **Fonti in stile Wikimedia**: ogni dato o affermazione non ovvia ha una nota. Le fonti si dichiarano nella scheda **Fonti** (campi del template *Cita web*: titolo, url, autore, sito, editore, data, data di consultazione) e si richiamano nel testo con `[^identificativo]`. Un dato non si cita a Wikipedia: si cita la fonte originale che la voce riporta, dopo averla letta.
+3. **Immagini**: solo CC0, pubblico dominio, CC BY, CC BY-SA (indicata come tale) o opera propria rilasciata in CC BY-SA 4.0, con testo alternativo, autore, licenza e fonte. Massimo 500 KB.
 4. **Nome della variante**: minuscole e trattini (`locale-vicenza`). È anche il nome del file.
 5. **Metadati completi**: lo schema è in `schema/variante.schema.json`; i codici curricolari vengono dalle mappe in `curricoli/`.
 6. **Genealogia**: se la variante nasce da un'altra, indica `deriva_da: disciplina/modulo/variante`.

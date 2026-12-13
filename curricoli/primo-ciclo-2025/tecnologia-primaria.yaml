@@ -1,0 +1,144 @@
+# Mappa curricolare — Tecnologia, primaria
+# Testo ufficiale del DM 9 dicembre 2025, n. 221 (GU n. 21 del 27 gennaio 2026), ricavato
+# automaticamente da curricoli/fonti/dm-221-2025.txt con tools/indicazioni.py: non modificare a mano.
+
+id: primo-ciclo-2025/tecnologia-primaria
+disciplina: tecnologia
+ordine: primaria
+classi:
+- 1
+- 2
+- 3
+- 4
+- 5
+prefisso: TEC-P
+testo_ufficiale: true
+riferimento:
+  norma: DM 9 dicembre 2025, n. 221
+  gazzetta: GU Serie Generale n. 21 del 27 gennaio 2026
+  url: https://www.gazzettaufficiale.it/eli/id/2026/01/27/26G00021/sg
+  in_vigore: '2026-02-11'
+  applicazione: dalle classi prime di primaria e secondaria di primo grado, a.s. 2026/27
+codici:
+  TEC-P.T1:
+    tipo: traguardo
+    testo: Comprendere e spiegare il funzionamento di dispositivi tecnologici semplici e alcuni processi di trasformazione
+      di risorse e di consumo di energia e il relativo impatto ambientale e iniziare a riconoscere in modo critico
+      le caratteristiche, le funzioni e i limiti della tecnologia attuale.
+  TEC-P.T2:
+    tipo: traguardo
+    testo: Essere in grado di utilizzare, concepire e realizzare semplici modelli e oggetti funzionali, anche tenendo
+      conto dei principi di sostenibilità e funzionalità, e di produrre semplici rappresentazioni grafiche del proprio
+      operato utilizzando elementi del disegno tecnico o strumenti multimediali.
+  TEC-P.T3:
+    tipo: traguardo
+    testo: Comprendere e saper risolvere problemi tecnici elementari, anche contribuendo attivamente a progetti
+      di gruppo.
+  TEC-P.T4:
+    tipo: traguardo
+    testo: Saper ricavare informazioni utili su proprietà e caratteristiche di beni o servizi leggendo etichette,
+      volantini o altra documentazione tecnica e commerciale.
+  TEC-P.T5:
+    tipo: traguardo
+    testo: Orientarsi tra i diversi mezzi di comunicazione ed essere in grado di farne un uso adeguato a seconda
+      delle diverse situazioni.
+  TEC-P.T6:
+    tipo: traguardo
+    testo: Riconoscere la presenza dei computer nella vita quotidiana e distinguere Internet come rete di comunicazione
+      dai servizi e contenuti forniti.
+    nucleo: Per Informatica
+  TEC-P.T7:
+    tipo: traguardo
+    testo: Comprendere le regole fondamentali per un utilizzo sicuro e socialmente responsabile della tecnologia
+      informatica e usarla per scegliere ed usare contenuti digitali.
+    nucleo: Per Informatica
+  TEC-P.T8:
+    tipo: traguardo
+    testo: Sviluppare un atteggiamento positivo nei confronti delle applicazioni informatiche riconoscendone le
+      potenzialità come strumenti di espressione personale nella vita quotidiana.
+    nucleo: Per Informatica
+  TEC-P3.VED:
+    tipo: obiettivo
+    testo: Vedere e osservare
+    voci:
+    - Osservare e classificare elementi artificiali presenti nell'ambiente scolastico e urbano.
+    - Descrivere e rappresentare (attraverso disegni, schemi o modellini) semplici processi di trasformazione dell'energia
+      e dei materiali, riflettendo sugli effetti ambientali di tali trasformazioni.
+    entro_classe: 3
+  TEC-P3.PRE:
+    tipo: obiettivo
+    testo: Prevedere e immaginare
+    voci:
+    - Ideare e costruire semplici modelli, descrivendo le fasi di realizzazione.
+    - Misurare grandezze ambientali (lunghezze, temperatura, luce) con strumenti semplici e registrare i dati.
+    entro_classe: 3
+  TEC-P3.INT:
+    tipo: obiettivo
+    testo: Intervenire e trasformare
+    voci:
+    - Effettuare prove e esperienze sulle proprietà dei materiali più comuni.
+    - Eseguire interventi di decorazione, riparazione e manutenzione del proprio corredo scolastico.
+    entro_classe: 3
+  TEC-P3.PER:
+    tipo: obiettivo
+    testo: Per Informatica
+    voci:
+    - Riconoscere la presenza delle tecnologie informatiche nella vita comune, comprendendo l'importanza di usarle
+      rispettando gli altri e proteggendo i dati personali, sapendo identificare figure adulte di riferimento a
+      cui rivolgersi in caso di situazioni problematiche.
+    - Creare, selezionare e usare semplici testi o disegni, usando strumenti informatici.
+    entro_classe: 3
+  TEC-P5.VED:
+    tipo: obiettivo
+    testo: Vedere e osservare
+    voci:
+    - Conoscere e spiegare il funzionamento di semplici dispositivi tecnologici.
+    - Leggere e interpretare le informazioni essenziali contenute su etichette, schede tecniche o materiali promozionali
+      relativi a beni e dispositivi tecnologici di uso comune.
+    - Riconoscere e identificare nell'ambiente elementi e fenomeni di tipo artificiale.
+    entro_classe: 5
+  TEC-P5.PRE:
+    tipo: obiettivo
+    testo: Prevedere e immaginare
+    voci:
+    - Pianificare la fabbricazione di un semplice oggetto elencando gli strumenti e i materiali necessari.
+    - Effettuare stime approssimative su pesi o misure di oggetti dell'ambiente scolastico.
+    - Collaborare efficacemente in gruppo, contribuendo attivamente a progetti comuni.
+    entro_classe: 5
+  TEC-P5.INT:
+    tipo: obiettivo
+    testo: Intervenire e trasformare
+    voci:
+    - Produrre semplici modelli o rappresentazioni grafiche del proprio operato utilizzando elementi del disegno
+      tecnico o strumenti multimediali.
+    - Rappresentare i dati dell'osservazione attraverso tabelle, mappe, diagrammi, disegni, testi.
+    - Smontare semplici oggetti e meccanismi, apparecchiature obsolete o altri dispositivi comuni.
+    entro_classe: 5
+  TEC-P5.INF:
+    tipo: obiettivo
+    testo: Informatica
+    voci:
+    - Conoscere le principali componenti hardware e software dei dispositivi usati, distinguendo tra rete di comunicazione
+      e servizi forniti.
+    - Comprendere l'importanza della protezione dei dati personali, saper usare correttamente le tecnologie informatiche
+      in relazione agli altri e sapere a chi rivolgersi in caso di situazioni problematiche online.
+    - Creare semplici contenuti e applicazioni informatiche a fini espressivi usando ambienti adatti e modificando
+      o combinando quanto già disponibile.
+    entro_classe: 5
+  TEC-P.K1:
+    tipo: conoscenza
+    testo: Tecnologia e oggetti di uso comune. I bisogni primari dell'uomo, gli oggetti, gli strumenti e le macchine
+      che li soddisfano; oggetti e utensili di uso comune e loro funzioni; caratteristiche e potenzialità tecnologiche
+      degli strumenti d'uso più comuni; modalità d'uso in sicurezza degli strumenti più comuni.
+  TEC-P.K2:
+    tipo: conoscenza
+    testo: Produzione e sviluppo tecnologico. Produzione e trasformazione; utilizzo e sviluppo di semplici modelli
+      della tecnologia.
+  TEC-P.K3:
+    tipo: conoscenza
+    testo: Informatica. Principali componenti hardware e software e principali funzioni di un dispositivo digitale;
+      notazione binaria; Internet e i suoi servizi; autenticazione e protezione dell'accesso ai dispositivi; valore
+      dei dati e importanza di proteggere i dati personali; "codici segreti" per tutelare la riservatezza; uso responsabile
+      e rispettoso di tecnologie informatiche, dati digitali e servizi su rete, sapendo come riportare agli adulti
+      di riferimento eventuali problematiche; creazione e modifica di semplici contenuti digitali e multimediali
+      usando semplici applicazioni informatiche, per raccontare storie o esperienze personali.

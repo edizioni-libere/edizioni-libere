@@ -16,32 +16,32 @@ Un libro di testo non deve essere un prodotto chiuso da ricomprare ogni anno. È
 6. **Fedeltà al curricolo.** Ogni variante dichiara quali traguardi delle Indicazioni nazionali sviluppa, e ogni libro mostra quali copre.
 7. **Trasparenza.** La storia di ogni testo è pubblica: chi l'ha scritto, quando, da quale testo deriva.
 
-## Licenza: tutto in CC BY 4.0
+## Licenza: tutto in CC BY-SA 4.0
 
-Tutti i testi di Edizioni Libere sono rilasciati con licenza [Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.it). Il codice della piattaforma è rilasciato con licenza MIT.
+Tutti i testi di Edizioni Libere sono rilasciati con licenza [Creative Commons Attribuzione - Condividi allo stesso modo 4.0 Internazionale (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/deed.it), la stessa di Wikipedia. Il codice della piattaforma è rilasciato con licenza MIT.
 
 | Chi | Che cosa può fare | A quale condizione |
 | --- | --- | --- |
 | Studenti e famiglie | leggere, scaricare, stampare | nessuna |
-| Docenti e scuole | copiare, adattare, ridistribuire, anche in classe e in stampa | citare autori e fonte |
-| Chiunque altro | riusare anche a fini commerciali | citare autori e fonte, indicare le modifiche |
+| Docenti e scuole | copiare, adattare, ridistribuire, anche in classe e in stampa | citare autori e fonte; le versioni modificate restano in CC BY-SA 4.0 |
+| Chiunque altro | riusare anche a fini commerciali | citare autori e fonte, indicare le modifiche, ridistribuire con la stessa licenza |
 
-Chi contribuisce resta autore del proprio testo e lo rilascia in CC BY 4.0. L'attribuzione è automatica: ogni libro generato contiene la pagina «Fonti e licenze» con autori e licenza di ogni capitolo e di ogni immagine.
+Chi contribuisce resta autore del proprio testo e lo rilascia in CC BY-SA 4.0. L'attribuzione è automatica: ogni libro generato contiene la pagina «Fonti e licenze» con autori e licenza di ogni capitolo, di ogni immagine e di ogni testo di altri che è stato adattato.
 
-La scelta è consapevole: CC BY non obbliga chi riusa i testi a ridistribuire le proprie modifiche con la stessa licenza. Edizioni Libere preferisce la massima diffusione al vincolo.
+La scelta è consapevole: come la GPL per il software, CC BY-SA obbliga chi modifica i testi a ridistribuirli liberi. Nessuno può prendere un capitolo, cambiarlo e rivenderlo chiuso. In cambio possiamo usare e adattare i testi di Wikipedia e delle altre opere libere con la stessa licenza.
 
 ## Linee guida sui contenuti
 
-Nei libri entrano solo materiali a licenza libera, compatibili con CC BY 4.0. Un testo non libero non si integra, nemmeno in parte: si riformula con parole proprie e si cita la fonte.
+Nei libri entrano solo materiali a licenza libera, compatibili con CC BY-SA 4.0. Un testo non libero non si integra, nemmeno in parte: si riformula con parole proprie e si cita la fonte.
 
 | Materiale | Ammesso | Non ammesso |
 | --- | --- | --- |
-| Testi | scritti dall'autore e rilasciati in CC BY 4.0; testi in pubblico dominio; CC0; CC BY | brani di manuali, articoli o siti protetti, anche brevi; testi CC BY-SA, NC o ND |
-| Immagini | proprie in CC BY 4.0; CC0; pubblico dominio; CC BY; CC BY-SA, indicata come tale nei crediti | immagini senza licenza dichiarata, «trovate su internet», NC o ND |
-| Carte e grafici | generati dal progetto da dati aperti, con la fonte dei dati | riproduzioni di carte protette |
-| Dati | dati aperti, con licenza indicata tra le fonti | dati senza licenza o ad accesso riservato |
+| Testi | scritti dall'autore e rilasciati in CC BY-SA 4.0; testi in pubblico dominio; CC0; CC BY; CC BY-SA, come le voci di Wikipedia, adattati e attribuiti | brani di manuali, articoli o siti protetti, anche brevi; testi NC o ND |
+| Immagini | proprie in CC BY-SA 4.0; CC0; pubblico dominio; CC BY; CC BY-SA, come la maggior parte dei file di Wikimedia Commons | immagini senza licenza dichiarata, «trovate su internet», NC o ND |
+| Carte e grafici | generati dal progetto da dati aperti, con la fonte dei dati; carte da OpenStreetMap con la dicitura «© OpenStreetMap contributors» e il rimando alla licenza ODbL | riproduzioni di carte protette |
+| Dati | dati aperti, con licenza indicata tra le fonti; i dati di Wikidata sono in CC0 | dati senza licenza o ad accesso riservato |
 
-Ogni immagine ha quattro informazioni obbligatorie: testo alternativo, autore, licenza e fonte. I controlli automatici bloccano la pubblicazione se ne manca una.
+Ogni immagine ha quattro informazioni obbligatorie: testo alternativo, autore, licenza e fonte. Ogni testo di altri che viene adattato indica titolo, indirizzo, autori, licenza e che cosa è stato cambiato. I controlli automatici bloccano la pubblicazione se ne manca una.
 
 Nel dubbio su una licenza, il materiale resta fuori finché un curatore non l'ha verificata.
 
@@ -53,7 +53,7 @@ Antologie, classici latini e greci e documenti di filosofia entrano nei libri so
 | --- | --- |
 | Testo originale | autore morto da più di 70 anni; la piattaforma blocca gli altri in base all'anno di morte |
 | Edizione da cui si copia | trascrizione o edizione in pubblico dominio; le edizioni critiche sono protette per 20 anni dalla pubblicazione |
-| Traduzione | fatta da chi scrive la scheda, anche con l'aiuto di strumenti di traduzione automatica o AI, sempre rivista e firmata; rilasciata in CC BY 4.0 |
+| Traduzione | fatta da chi scrive la scheda, anche con l'aiuto di strumenti di traduzione automatica o AI, sempre rivista e firmata; rilasciata in CC BY-SA 4.0 |
 | Traduzioni altrui | non si copiano e non si incollano, nemmeno se trovate in rete: la traduzione è un'opera protetta a sé |
 | Autori del Novecento ancora protetti | niente testo nel libro: analisi, contesto, attività e un rimando a dove leggerli |
 
@@ -67,7 +67,7 @@ Ogni dato, numero, data o affermazione non ovvia ha una fonte in nota, come nell
 2. **Nel testo si richiama la nota** con il suo identificativo, per esempio `[^ipcc-2023]`. La piattaforma numera le note e le scrive nello stesso ordine e con la stessa punteggiatura di Wikipedia.
 3. **Una fonte senza nota, o una nota senza fonte, blocca la pubblicazione.**
 4. **Fonti affidabili e possibilmente aperte**: enti pubblici, istituti di ricerca, pubblicazioni scientifiche, preferendo quelle ad accesso libero.
-5. **Wikipedia aiuta a orientarsi ma non si cita**: si cita la fonte originale che Wikipedia riporta, dopo averla letta.
+5. **Wikipedia si può adattare, ma non è la fonte di un dato**: un testo di Wikipedia rielaborato si dichiara tra i testi adattati, mentre numeri, date e affermazioni si citano con la fonte originale che Wikipedia riporta, dopo averla letta.
 
 Esempio di nota come appare nel libro:
 

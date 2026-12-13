@@ -9,20 +9,24 @@ ordini:
   - { id: secondaria-2, nome: "Scuola secondaria di secondo grado", classi: [1, 2, 3, 4, 5] }
 
 discipline:
-  - { id: geografia,          nome: "Geografia",          sigla: GEO }
-  - { id: storia,             nome: "Storia",             sigla: STO }
-  - { id: scienze,            nome: "Scienze",            sigla: SCI }
-  - { id: educazione-civica,  nome: "Educazione civica",  sigla: CIV }
   - { id: italiano,           nome: "Italiano",           sigla: ITA }
   - { id: latino,             nome: "Latino",             sigla: LAT }
   - { id: greco,              nome: "Greco",              sigla: GRE }
+  - { id: inglese,            nome: "Lingua inglese",     sigla: ING }
+  - { id: seconda-lingua,     nome: "Seconda lingua comunitaria", sigla: SLC }
+  - { id: storia,             nome: "Storia",             sigla: STO }
+  - { id: geografia,          nome: "Geografia",          sigla: GEO }
+  - { id: matematica,         nome: "Matematica",         sigla: MAT }
+  - { id: scienze,            nome: "Scienze",            sigla: SCI }
+  - { id: tecnologia,         nome: "Tecnologia",         sigla: TEC }
+  - { id: musica,             nome: "Musica",             sigla: MUS }
+  - { id: strumento-musicale, nome: "Strumento musicale", sigla: STM }
+  - { id: arte-immagine,      nome: "Arte e immagine",    sigla: ART }
+  - { id: educazione-fisica,  nome: "Educazione motoria e fisica", sigla: EMF }
+  - { id: educazione-civica,  nome: "Educazione civica",  sigla: CIV }
   - { id: filosofia,          nome: "Filosofia",          sigla: FIL }
 
-# Le mappe esistenti sono lette da curricoli/**/*.yaml (escluso questo file).
-# Mappe da preparare (riferimenti da verificare sul testo ufficiale prima di codificarle):
-da_fare:
-  - "primo-ciclo-2025/geografia-primaria — DM 221/2025"
-  - "primo-ciclo-2025/storia-secondaria-1 — DM 221/2025"
-  - "primo-ciclo-2025/scienze-secondaria-1 — DM 221/2025"
-  - "trasversali/educazione-civica — Linee guida vigenti"
-  - "secondo ciclo — licei, istituti tecnici e professionali hanno riferimenti normativi distinti"
+# Le mappe sono lette da curricoli/**/*.yaml (escluso questo file).
+# Primo ciclo: le mappe di curricoli/primo-ciclo-2025/ sono ricavate dal testo ufficiale del DM 221/2025
+# con `python tools/indicazioni.py` (vedi curricoli/fonti/). Riferimenti ufficiali per il secondo ciclo
+# e per l'educazione civica: curricoli/riferimenti.yaml.

@@ -1,0 +1,181 @@
+# Mappa curricolare — Storia, secondaria 1
+# Testo ufficiale del DM 9 dicembre 2025, n. 221 (GU n. 21 del 27 gennaio 2026), ricavato
+# automaticamente da curricoli/fonti/dm-221-2025.txt con tools/indicazioni.py: non modificare a mano.
+
+id: primo-ciclo-2025/storia-secondaria-1
+disciplina: storia
+ordine: secondaria-1
+classi:
+- 1
+- 2
+- 3
+prefisso: STO-S1
+testo_ufficiale: true
+riferimento:
+  norma: DM 9 dicembre 2025, n. 221
+  gazzetta: GU Serie Generale n. 21 del 27 gennaio 2026
+  url: https://www.gazzettaufficiale.it/eli/id/2026/01/27/26G00021/sg
+  in_vigore: '2026-02-11'
+  applicazione: dalle classi prime di primaria e secondaria di primo grado, a.s. 2026/27
+codici:
+  STO-S1.T1:
+    tipo: traguardo
+    testo: Conoscenza storica. Conoscere i principali fatti, processi e personaggi storici, comprendendo il loro
+      ruolo e significato nel contesto storico.
+  STO-S1.T2:
+    tipo: traguardo
+    testo: Comunicazione delle conoscenze storiche. Essere capaci di esporre in forma orale e di organizzare in
+      forma scritta il proprio pensiero, componendo le informazioni acquisite in una narrazione coerente.
+  STO-S1.T3:
+    tipo: traguardo
+    testo: Orientamento nel presente e cittadinanza attiva. Utilizzare le proprie conoscenze del passato per avvicinare
+      i problemi del mondo contemporaneo; avere una prima consapevolezza delle diversità culturali attuali.
+  STO-S1.O1:
+    tipo: obiettivo
+    testo: Comprendere e analizzare i principali fatti ed eventi storici.
+  STO-S1.O2:
+    tipo: obiettivo
+    testo: Evidenziare i nessi interni tra i principali fatti storici; indicare le specificità e le differenze dei
+      principali fatti storici rispetto all'attualità europea e mondiale.
+  STO-S1.O3:
+    tipo: obiettivo
+    testo: Esporre i fatti storici. Collocare sulle relative carte geostoriche gli avvenimenti salienti dei vari
+      periodi, con le loro date.
+  STO-S1.O4:
+    tipo: obiettivo
+    testo: Riconoscere le tracce del passato. Riconoscere e distinguere i segni del passato nel proprio contesto
+      urbano e paesistico, in Italia e non solo.
+  STO-S1.O5:
+    tipo: obiettivo
+    testo: Utilizzare le conoscenze storiche come strumento per comprendere il presente. Evidenziare i tempi, i
+      modi e le forme attraverso i quali il presente si lega al passato.
+  STO-S1.O6:
+    tipo: obiettivo
+    testo: Padroneggiare un'adeguata capacità di esposizione. Sapere esporre oralmente le proprie conoscenze storiche
+      utilizzando linguaggio e terminologia appropriati.
+  STO-S1.K1:
+    tipo: conoscenza
+    testo: Si assegna uno spazio largamente prevalente alla storia europea e a quella americana per una precisa
+      ragione. Pur essendo sempre più venute alla nostra attenzione le vicende dell'intero pianeta, resta il fatto
+      che le finalità indicate sopra possono essere raggiunte solo rinunciando preliminarmente all'ambizione enciclopedica
+      di parlare della storia universale, che vorrebbe dire necessariamente occuparsi un poco, o pochissimo, di
+      ogni cosa. Per contro tali finalità implicano la centralità della storia occidentale, ed europea in particolare,
+      storia che ha rappresentato in misura decisiva il contesto in cui affonda le sue radici la secolare vicenda
+      italiana. Contesto solo intendendo il quale si può capire il processo di formazione della nostra cultura e
+      delle nostre istituzioni democratiche.
+  STO-S1.K2:
+    tipo: conoscenza
+    testo: La nuova situazione geopolitica dell'Europa e del Mediterraneo.
+  STO-S1.K3:
+    tipo: conoscenza
+    testo: I Longobardi.
+  STO-S1.K4:
+    tipo: conoscenza
+    testo: Carlo Magno.
+  STO-S1.K5:
+    tipo: conoscenza
+    testo: Le campagne nel medioevo
+  STO-S1.K6:
+    tipo: conoscenza
+    testo: 'Il feudalesimo: signori e vassalli.'
+  STO-S1.K7:
+    tipo: conoscenza
+    testo: 'L''Italia motore del cambiamento: le città e i mercanti.'
+  STO-S1.K8:
+    tipo: conoscenza
+    testo: Le Repubbliche marinare, le crociate e i commerci internazionali (il viaggio di Marco Polo in Oriente).
+  STO-S1.K9:
+    tipo: conoscenza
+    testo: 'Tre Italie: Comuni, Stato della Chiesa, la monarchia nel Mezzogiorno.'
+  STO-S1.K10:
+    tipo: conoscenza
+    testo: Le grandi monarchie europee.
+  STO-S1.K11:
+    tipo: conoscenza
+    testo: Umanesimo e Rinascimento.
+  STO-S1.K12:
+    tipo: conoscenza
+    testo: L'inizio della dominazione straniera in Italia.
+  STO-S1.K13:
+    tipo: conoscenza
+    testo: 'Tre rivoluzioni: la scoperta dell''America e le altre scoperte geografiche, la Riforma protestante,
+      la nuova scienza.'
+  STO-S1.K14:
+    tipo: conoscenza
+    testo: Le civiltà extraeuropee.
+  STO-S1.K15:
+    tipo: conoscenza
+    testo: La guerra dei trent'anni e la nascita del sistema europeo degli Stati
+  STO-S1.K16:
+    tipo: conoscenza
+    testo: L'assolutismo.
+  STO-S1.K17:
+    tipo: conoscenza
+    testo: L'Illuminismo.
+  STO-S1.K18:
+    tipo: conoscenza
+    testo: La rivoluzione industriale.
+  STO-S1.K19:
+    tipo: conoscenza
+    testo: 'Rivoluzione americana e Rivoluzione francese: due concezioni diverse della libertà.'
+  STO-S1.K20:
+    tipo: conoscenza
+    testo: L'idea di nazione e le rivoluzioni nazionali in Europa.
+  STO-S1.K21:
+    tipo: conoscenza
+    testo: Liberalismo, democrazia, socialismo.
+  STO-S1.K22:
+    tipo: conoscenza
+    testo: 'Il Risorgimento italiano: cospirazioni mazziniane e diplomazia cavouriana.'
+  STO-S1.K23:
+    tipo: conoscenza
+    testo: 'Il Regno d''Italia: come costruire uno Stato nazionale.'
+  STO-S1.K24:
+    tipo: conoscenza
+    testo: Il colonialismo e l'imperialismo europei; l'incontro dell'Occidente con altre civiltà.
+  STO-S1.K25:
+    tipo: conoscenza
+    testo: La seconda rivoluzione industriale e le nuove scoperte scientifiche.
+  STO-S1.K26:
+    tipo: conoscenza
+    testo: La Prima guerra mondiale.
+  STO-S1.K27:
+    tipo: conoscenza
+    testo: L'Italia in guerra.
+  STO-S1.K28:
+    tipo: conoscenza
+    testo: 'La pace di Versailles e la disintegrazione dell''Europa liberale: comunismo, fascismo, nazismo.'
+  STO-S1.K29:
+    tipo: conoscenza
+    testo: 'L''Italia fascista: la conquista del potere, la costruzione del regime, gli oppositori.'
+  STO-S1.K30:
+    tipo: conoscenza
+    testo: La società di massa e il secolo americano.
+  STO-S1.K31:
+    tipo: conoscenza
+    testo: La Seconda guerra mondiale. Lo sterminio degli ebrei.
+  STO-S1.K32:
+    tipo: conoscenza
+    testo: L'Italia dall'entrata in guerra alla Resistenza. La tragedia delle Foibe e l'Esodo giuliano-dalmata.
+  STO-S1.K33:
+    tipo: conoscenza
+    testo: Il mondo della guerra fredda.
+  STO-S1.K34:
+    tipo: conoscenza
+    testo: La decolonizzazione. La Cina comunista e l'India.
+  STO-S1.K35:
+    tipo: conoscenza
+    testo: Lo sviluppo economico dell'Occidente e la società del benessere.
+  STO-S1.K36:
+    tipo: conoscenza
+    testo: Verso l'unità europea e la fine dei regimi comunisti.
+  STO-S1.K37:
+    tipo: conoscenza
+    testo: Lo spostamento degli equilibri mondiali verso l'Asia.
+  STO-S1.K38:
+    tipo: conoscenza
+    testo: L'esperienza politica dell'Italia repubblicana dalla Costituzione del '48 alle inchieste di Mani pulite
+      e alle elezioni del '94 con la nascita di un nuovo sistema politico-partitico.
+  STO-S1.K39:
+    tipo: conoscenza
+    testo: La globalizzazione e la sua crisi.

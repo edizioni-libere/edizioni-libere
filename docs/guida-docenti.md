@@ -1,0 +1,70 @@
+# Guida per i docenti
+
+Per scrivere su Edizioni Libere non serve conoscere Git né installare nulla: basta un browser e un account GitHub gratuito. Questa guida porta dal primo accesso alla pubblicazione di un testo.
+
+## Prima di cominciare: l'account GitHub
+
+GitHub è il sito che conserva i testi di Edizioni Libere e la loro storia. L'account serve per firmare i tuoi contributi.
+
+1. Vai su [github.com/signup](https://github.com/signup).
+2. Scrivi la tua email, una password e un nome utente. Il nome utente compare accanto ai tuoi contributi: va bene nome e cognome, per esempio `mario-rossi`.
+3. Conferma l'indirizzo con il codice che ricevi per email.
+
+## Entrare nell'area docenti
+
+1. Apri [edizionilibere.eu/admin](https://edizionilibere.eu/admin/) e premi **Accedi con GitHub**.
+2. Al primo accesso GitHub chiede di autorizzare l'app *Edizioni Libere — area docenti*: premi **Authorize**. L'app scrive solo nei testi di Edizioni Libere, a tuo nome.
+3. Se non fai ancora parte dei revisori, compare il messaggio *Open Authoring is enabled*: premi **Fork the repo**. Il sito crea nel tuo account una copia di lavoro dei testi: scrivi lì, e le tue proposte arrivano ai revisori. Succede solo la prima volta.
+
+## Scrivere una nuova versione di un argomento
+
+Ogni argomento (un *modulo*) esiste in più versioni: base, semplificata per BES e DSA, di approfondimento, legata a un territorio, CLIL, di laboratorio. Puoi scriverne una nuova o correggere una esistente.
+
+1. Nel menu **Contenuti** scegli la raccolta della tua disciplina, per esempio **Geografia**.
+2. Per correggere apri la voce; per scrivere una versione nuova premi **Aggiungi variante di geografia**.
+3. Compila la scheda a sinistra. A destra vedi l'anteprima.
+   - **Profilo e classi**: a chi è destinata la versione.
+   - **Codici delle Indicazioni nazionali**: i traguardi e gli obiettivi che il testo sviluppa. Il testo ufficiale di ogni codice è nella pagina [Indicazioni](https://edizionilibere.eu/indicazioni/).
+   - **Fonti**: ogni dato, numero o data ha una fonte, come su Wikipedia. Aggiungi la fonte nella scheda e richiamala nel testo con `[^identificativo]`.
+   - **Testo**: scrivi con l'editor. Le formule si scrivono tra due simboli di dollaro, per esempio `$D = d \times S$`.
+4. Premi **Salva**. Il testo resta una **Bozza**: puoi tornarci quando vuoi.
+
+## Immagini e carte
+
+- **Da Wikimedia Commons**: nel campo **Immagine da Commons** incolla l'indirizzo della pagina del file, per esempio `https://commons.wikimedia.org/wiki/File:...`. Autore, licenza e fonte si compilano da soli. Se la licenza non è ammessa (NC o ND), l'immagine viene rifiutata.
+- **Immagini tue**: caricale dal campo **Immagini** e indica che sono tue: verranno rilasciate in CC BY-SA 4.0.
+- **Ogni immagine** ha bisogno di un testo alternativo che la descriva a chi non la vede.
+- **Carte di OpenStreetMap**: nel testo scrivi una riga come questa:
+
+  `::: {.mappa lat=45.4064 lon=11.8768 zoom=13 titolo="Il centro di Padova"}`
+  `:::`
+
+  Nel sito diventa una carta da esplorare, nel PDF una carta stampata, sempre con la dicitura «© OpenStreetMap contributors».
+
+## Usare testi di Wikipedia
+
+I testi di Edizioni Libere hanno la stessa licenza di Wikipedia (CC BY-SA 4.0), quindi puoi partire da una voce e adattarla per la tua classe. Due regole:
+
+1. Dichiara la voce nella scheda **Testi di altri riusati**: titolo, indirizzo, autori (*Autori di Wikipedia*) e che cosa hai cambiato. Comparirà nei crediti del libro.
+2. I dati (numeri, date, affermazioni) si citano con la fonte originale che la voce riporta, dopo averla letta, non con Wikipedia.
+
+I testi di manuali, giornali e siti protetti non si copiano, nemmeno a pezzi: si riformulano con parole proprie e si citano.
+
+## Mandare il testo in revisione
+
+1. Quando il testo è pronto, nella barra in alto imposta lo stato su **In revisione**.
+2. Un revisore della tua disciplina legge la proposta. Se servono modifiche ricevi un'email da GitHub con i suoi commenti: correggi nell'area docenti e premi **Salva**.
+3. Quando il revisore approva, il testo viene pubblicato e i libri si rigenerano da soli in pochi minuti.
+
+## Comporre il libro della tua classe
+
+1. Apri il [compositore](https://edizionilibere.eu/componi/), scegli disciplina e classe e aggiungi gli argomenti nella versione che preferisci. Il compositore mostra quali traguardi copri.
+2. Premi **Proponi il libro su GitHub**. Si apre GitHub con il file del libro già scritto: controlla il nome del file e conferma con il pulsante verde (*Commit changes* o *Propose changes*).
+3. La proposta arriva ai revisori come un testo.
+4. Dopo l'approvazione il libro compare in [Libri](https://edizionilibere.eu/libri/), con PDF, EPUB, slide ed eserciziari.
+
+## Se qualcosa non funziona
+
+- **La pagina resta bianca o chiede di nuovo l'accesso**: esci, ricarica la pagina e accedi di nuovo.
+- **Il salvataggio fallisce**: controlla i campi segnati in rosso. Spesso manca il testo alternativo di un'immagine o una fonte richiamata nel testo.
+- **Il libro non si aggiorna**: dopo l'approvazione servono alcuni minuti. Se dopo un'ora non è cambiato, scrivi ai curatori aprendo una segnalazione su [GitHub](https://github.com/edizioni-libere/edizioni-libere/issues).

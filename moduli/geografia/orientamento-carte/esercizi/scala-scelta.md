@@ -9,10 +9,10 @@ classe:
   - 1
 autori:
   - Federico Gianoli
-licenza: CC-BY-4.0
+licenza: CC-BY-SA-4.0
 codici:
   - GEO-S1.ORI
-  - GEO-S1.K4
+  - GEO-S1.K3
 opzioni:
   - testo: 300 m
   - testo: 3 km
