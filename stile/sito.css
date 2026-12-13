@@ -195,7 +195,34 @@ a:hover { text-decoration-thickness: 2px }
 .argomento p { margin: 4px 0; font-size: 16px }
 .argomento .dettagli { color: var(--grafite); font-size: 14px }
 .versioni { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 6px }
-.versioni li { font-size: 14px; border: 1px solid var(--riga); border-radius: 99px; padding: 2px 10px }
+.versioni li { font-size: 14px; border: 1px solid var(--riga); border-radius: 99px }
+.versioni a { display: inline-flex; align-items: center; min-height: 36px; padding: 2px 12px; color: var(--inchiostro); text-decoration: none }
+.versioni a:hover { text-decoration: underline }
 .versioni small { color: var(--grafite); margin-left: 6px }
 .argomento .azioni { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 15px }
 .nessuno { margin: 24px 0; font-size: 18px }
+
+/* pagina di una versione */
+.pagina .wrap.versione { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: 48px; align-items: start; padding-top: 32px; padding-bottom: 56px }
+@media (max-width: 860px) { .pagina .wrap.versione { grid-template-columns: minmax(0, 1fr); gap: 24px } }
+.versione-lato { position: sticky; top: 16px }
+@media (max-width: 860px) { .versione-lato { position: static } }
+.pagina .versione-lato h1 { font: 760 34px/1.08 var(--titoli); font-stretch: 86%; letter-spacing: -0.02em; margin: 4px 0 18px }
+.versione-lato .disc-nome { margin: 0; font-size: 15px }
+.versione-lato dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; font-size: 15px; margin: 0 0 18px }
+.versione-lato dt { color: var(--grafite) }
+.versione-lato dd { margin: 0 }
+.versione-lato h2 { font: 650 18px/1.2 var(--titoli); margin: 26px 0 8px }
+.versione-lato .altre { list-style: none; padding: 0; margin: 0; font-size: 15px }
+.versione-lato .altre li { padding: 6px 0; border-top: 1px solid var(--riga) }
+.versione-lato .altre small { display: block; color: var(--grafite) }
+.versione-lato .altre a[aria-current] { font-weight: 700; color: var(--inchiostro); text-decoration: none }
+.bottone { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 6px; background: var(--inchiostro); color: var(--carta); font-weight: 700; text-decoration: none }
+.bottone:hover { background: var(--matita) }
+.piccolo { font-size: 14px; color: var(--grafite) }
+.versione-testo img { max-width: 100%; height: auto }
+.versione-testo figure { margin: 24px 0 }
+.versione-testo figcaption { font-size: 14px; color: var(--grafite) }
+.versione-testo .callout, .versione-testo .riquadro { border-left: 4px solid var(--prato); padding: 4px 0 4px 16px; margin: 20px 0 }
+.versione-testo .footnotes { font-size: 15px; color: var(--grafite); border-top: 1px solid var(--riga); margin-top: 40px }
+.versione-pag { padding-top: 0 }

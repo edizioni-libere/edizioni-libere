@@ -173,3 +173,16 @@ def mappa_statica(lat: float, lon: float, zoom: int, dest: Path, larghezza: int 
     dest.parent.mkdir(parents=True, exist_ok=True)
     img.save(dest)
     return dest
+
+
+# ------------------------------------------------------------------ colori dei libri
+
+# Colori delle copertine: scuri abbastanza da reggere il testo bianco (contrasto AA)
+COLORI_LIBRI = ["#9b2f2f", "#2f4a8f", "#3d6b3a", "#8a5a0b", "#6b3f7a", "#a04a1e", "#7a2f5a", "#5b6b1f"]
+
+
+def colore_libro(identificativo: str, scelto: str | None = None) -> str:
+    """Il colore indicato nel manifest (libro.colore) o, se manca, uno della tavolozza scelto dal nome del libro."""
+    if scelto and re.fullmatch(r"#[0-9a-fA-F]{6}", scelto):
+        return scelto
+    return COLORI_LIBRI[int(hashlib.sha1(identificativo.encode()).hexdigest(), 16) % len(COLORI_LIBRI)]

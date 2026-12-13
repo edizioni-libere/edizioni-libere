@@ -2,6 +2,7 @@
 # È il punto di partenza: ogni docente può copiarlo nel compositore e adattarlo alla propria classe.
 id: edizioni-libere-geografia-1
 libro:
+  colore: "#2f4a8f"
   titolo: Geografia 1 — L'Italia da vicino e dallo spazio
   sottotitolo: Scuola secondaria di primo grado, classe prima
   classe: 1ª

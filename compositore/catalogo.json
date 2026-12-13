@@ -1,6 +1,7 @@
 {
   "generato": "2026-12-13",
-  "commit": "e3ccf3a",
+  "commit": "632f481",
+  "commit_completo": "632f481383c9a6a7b0221cde7d90460c68c46080",
   "ordini": [
     {
       "id": "primaria",
@@ -3223,7 +3224,10 @@
             "GEO-S1.ORI",
             "GEO-S1.LIN",
             "GEO-S1.K3"
-          ]
+          ],
+          "scritto": "2026-12-13",
+          "aggiornato": "2026-12-13",
+          "file": "moduli/geografia/orientamento-carte/varianti/base.md"
         },
         {
           "contenuto": "variante",
@@ -3251,7 +3255,10 @@
             "GEO-S1.LIN",
             "GEO-S1.K3"
           ],
-          "deriva_da": "geografia/orientamento-carte/base"
+          "deriva_da": "geografia/orientamento-carte/base",
+          "scritto": "2026-12-13",
+          "aggiornato": "2026-12-13",
+          "file": "moduli/geografia/orientamento-carte/varianti/clil-en.md"
         },
         {
           "contenuto": "variante",
@@ -3279,7 +3286,10 @@
             "GEO-S1.LIN",
             "GEO-S1.K3"
           ],
-          "deriva_da": "geografia/orientamento-carte/base"
+          "deriva_da": "geografia/orientamento-carte/base",
+          "scritto": "2026-12-13",
+          "aggiornato": "2026-12-13",
+          "file": "moduli/geografia/orientamento-carte/varianti/semplificata.md"
         }
       ],
       "approfondimenti": [],
@@ -3371,7 +3381,10 @@
           ],
           "prerequisiti": [
             "geografia/orientamento-carte"
-          ]
+          ],
+          "scritto": "2026-12-13",
+          "aggiornato": "2026-12-13",
+          "file": "moduli/geografia/osservare-la-terra/varianti/base.md"
         }
       ],
       "approfondimenti": [],
@@ -3435,7 +3448,10 @@
           ],
           "prerequisiti": [
             "geografia/orientamento-carte"
-          ]
+          ],
+          "scritto": "2026-12-13",
+          "aggiornato": "2026-12-13",
+          "file": "moduli/geografia/rilievi-italia/varianti/base.md"
         }
       ],
       "approfondimenti": [],
@@ -3504,7 +3520,10 @@
           "prerequisiti": [
             "geografia/orientamento-carte"
           ],
-          "deriva_da": "geografia/paesaggio-pianura/base"
+          "deriva_da": "geografia/paesaggio-pianura/base",
+          "scritto": "2026-12-13",
+          "aggiornato": "2026-12-13",
+          "file": "moduli/geografia/paesaggio-pianura/varianti/approfondimento.md"
         },
         {
           "contenuto": "variante",
@@ -3537,7 +3556,10 @@
           ],
           "prerequisiti": [
             "geografia/orientamento-carte"
-          ]
+          ],
+          "scritto": "2026-12-13",
+          "aggiornato": "2026-12-13",
+          "file": "moduli/geografia/paesaggio-pianura/varianti/base.md"
         },
         {
           "contenuto": "variante",
@@ -3574,7 +3596,10 @@
           "prerequisiti": [
             "geografia/orientamento-carte"
           ],
-          "deriva_da": "geografia/paesaggio-pianura/base"
+          "deriva_da": "geografia/paesaggio-pianura/base",
+          "scritto": "2026-12-13",
+          "aggiornato": "2026-12-13",
+          "file": "moduli/geografia/paesaggio-pianura/varianti/locale-padova.md"
         }
       ],
       "approfondimenti": [
@@ -3648,7 +3673,10 @@
               "licenza": "CC-BY-SA-4.0",
               "modifiche": "elenco dei rami del delta ridotto e riscritto per la classe prima"
             }
-          ]
+          ],
+          "scritto": "2026-12-13",
+          "aggiornato": "2026-12-13",
+          "file": "moduli/geografia/fiumi-italia/varianti/base.md"
         }
       ],
       "approfondimenti": [],
@@ -3712,7 +3740,10 @@
           ],
           "prerequisiti": [
             "geografia/orientamento-carte"
-          ]
+          ],
+          "scritto": "2026-12-13",
+          "aggiornato": "2026-12-13",
+          "file": "moduli/geografia/clima-che-cambia/varianti/base.md"
         },
         {
           "contenuto": "variante",
@@ -3747,7 +3778,10 @@
           "prerequisiti": [
             "geografia/orientamento-carte"
           ],
-          "deriva_da": "geografia/clima-che-cambia/base"
+          "deriva_da": "geografia/clima-che-cambia/base",
+          "scritto": "2026-12-13",
+          "aggiornato": "2026-12-13",
+          "file": "moduli/geografia/clima-che-cambia/varianti/laboratorio-dati.md"
         },
         {
           "contenuto": "variante",
@@ -3775,7 +3809,10 @@
             "GEO-S1.REL",
             "GEO-S1.K4"
           ],
-          "deriva_da": "geografia/clima-che-cambia/base"
+          "deriva_da": "geografia/clima-che-cambia/base",
+          "scritto": "2026-12-13",
+          "aggiornato": "2026-12-13",
+          "file": "moduli/geografia/clima-che-cambia/varianti/semplificata.md"
         }
       ],
       "approfondimenti": [],

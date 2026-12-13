@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyyaml jsonschema cairosvg markdown pillow
+      - run: pip install pyyaml jsonschema cairosvg markdown pillow qrcode
 
       - name: Valida curricoli, moduli, immagini e libri
         run: python tools/componi.py valida
@@ -38,6 +38,7 @@ jobs:
       - name: Prepara il sito
         run: |
           python tools/componi.py catalogo
+          python tools/componi.py anteprime
           python tools/sito.py
 
       - uses: actions/upload-pages-artifact@v3

@@ -16,6 +16,9 @@ from pathlib import Path
 
 import markdown
 import yaml
+import sys
+sys.path.insert(0, str(Path(__file__).parent))
+import connettori  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SITO = ROOT / "sito"
@@ -86,10 +89,22 @@ def leggi_libri(indice: dict) -> list[dict]:
         formati = [(n, f"scarica/{p}") for n, p in [("PDF", "libro.pdf"), ("PDF alta leggibilità", "libro-alta-leggibilita.pdf"),
                                                     ("EPUB", "libro.epub"), ("Eserciziario", "eserciziario.pdf")]
                    if (scarica / p).exists()]
-        libri.append({"id": m["id"], "libro": m["libro"], "disciplina": m["disciplina"], "manifest": m,
+        info = json.loads((ROOT / "build" / m["id"] / "info.json").read_text()) if (ROOT / "build" / m["id"] / "info.json").exists() else {}
+        libri.append({"id": m["id"], "libro": m["libro"], "disciplina": m["disciplina"], "manifest": m, "info": info,
+                      "colore": info.get("colore") or connettori.colore_libro(m["id"], m["libro"].get("colore")),
                       "nome_disciplina": nomi.get(m["disciplina"], m["disciplina"]),
                       "capitoli": capitoli, "formati": formati, "cartella": cartella})
     return libri
+
+
+MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
+
+
+def data_it(iso: str | None) -> str:
+    if not iso:
+        return ""
+    a, m, g = iso.split("-")
+    return f"{int(g)} {MESI[int(m) - 1]} {a}"
 
 
 def descrizione_libro(b: dict) -> str:
@@ -103,7 +118,7 @@ def scaffale(libri: list[dict], indice: dict) -> str:
         L = b["libro"]
         n = b["capitoli"]
         dorsi.append(
-            f'<a class="dorso" href="libri/{e(b["id"])}/" style="--colore:{COLORI.get(b["disciplina"], "#1f5f73")};'
+            f'<a class="dorso" href="libri/{e(b["id"])}/" style="--colore:{b["colore"]};'
             f'--altezza:{min(250 + 18 * n, 340)}px;--spessore:{min(54 + 5 * n, 84)}px" aria-label="{e(descrizione_libro(b))}">'
             f'<span class="titolo">{e(L["titolo"])}</span><span class="etichetta">{e(L.get("classe", ""))}</span></a>')
     con_libri = {b["disciplina"] for b in libri}
@@ -206,8 +221,9 @@ def elenco_libri(libri: list[dict]) -> str:
         formati = "".join(f'<a href="{e(b["id"])}/{p}">{n}</a>' for n, p in b["formati"])
         righe.append(
             f'<tr><td><a class="t" href="{e(b["id"])}/">{e(L["titolo"])}</a>'
-            f'<small><span class="disc" style="--colore:{COLORI.get(b["disciplina"], "#1f5f73")}" aria-hidden="true"></span>'
-            f'{e(b["nome_disciplina"])}, {b["capitoli"]} capitoli</small></td>'
+            f'<small><span class="disc" style="--colore:{b["colore"]}" aria-hidden="true"></span>'
+            f'{e(b["nome_disciplina"])}, {b["capitoli"]} capitoli'
+            f'{", aggiornato il " + data_it(b["info"].get("aggiornato")) if b["info"].get("aggiornato") else ""}</small></td>'
             f'<td>{e(L.get("classe", ""))}<small>{e(L.get("anno_scolastico", ""))}</small></td>'
             f'<td>{e(L.get("scuola", ""))}<small>{e(L.get("docente", ""))}</small></td>'
             f'<td class="formati">{formati}</td></tr>')
@@ -260,8 +276,8 @@ def pagina_catalogo(libri: list[dict], indice: dict) -> str:
 
     def scheda_modulo(mod: dict, o: str, c: int) -> str:
         vv = [v for v in mod["varianti"] if v["ordine"] == o and c in v.get("classe", [])]
-        versioni = "".join(f'<li>{e(PROFILI.get(v["profilo"], v["profilo"]))}{" · " + e(v["luogo"]) if v.get("luogo") else ""}'
-                           f'<small>{e(str(v.get("durata_ore", "")))} ore</small></li>' for v in vv)
+        versioni = "".join(f'<li><a href="{e(mod["id"])}/{e(v["variante"])}/">{e(PROFILI.get(v["profilo"], v["profilo"]))}{" · " + e(v["luogo"]) if v.get("luogo") else ""}'
+                           f'<small>{e(str(v.get("durata_ore", "")))} ore · agg. {e(data_it(v.get("aggiornato")))}</small></a></li>' for v in vv)
         nomi_v = {v["variante"] for v in vv}
         letto = [x for x in dove.get(mod["id"], []) if x[1] in nomi_v]
         link = "".join(f'<a href="{e(u)}">Leggilo in «{e(b["libro"]["titolo"])}»</a>' for b, _, u in letto[:2])
@@ -275,13 +291,14 @@ def pagina_catalogo(libri: list[dict], indice: dict) -> str:
         return (f'<li class="argomento"><h4>{e(mod["titolo"])}</h4><p>{e(mod.get("descrizione", ""))}</p>'
                 f'<ul class="versioni" aria-label="Versioni">{versioni}</ul>'
                 f'<p class="dettagli">{e(", ".join(extra))}</p><p class="azioni">{link}'
-                f'<a href="../componi/">Usalo nel compositore</a></p></li>')
+                f'<a href="../componi/?aggiungi={e(mod["id"])}:{e(vv[0]["variante"])}">Aggiungi al mio libro</a></p></li>')
 
     def scheda_libro(b: dict) -> str:
         L = b["libro"]
-        return (f'<li class="libro-scheda" style="--colore:{COLORI.get(b["disciplina"], "#1f5f73")}">'
+        return (f'<li class="libro-scheda" style="--colore:{b["colore"]}">'
                 f'<a href="../libri/{e(b["id"])}/"><span class="tit">{e(L["titolo"])}</span>'
-                f'<small>{e(L.get("classe", ""))} · {e(L.get("scuola", ""))} · {b["capitoli"]} capitoli</small></a></li>')
+                f'<small>{e(L.get("classe", ""))} · {e(L.get("scuola", ""))} · {b["capitoli"]} capitoli'
+                f'{" · aggiornato il " + data_it(b["info"].get("aggiornato")) if b["info"].get("aggiornato") else ""}</small></a></li>')
 
     sezioni = []
     for did in [d["id"] for d in indice["discipline"] if d["id"] in albero]:
@@ -426,6 +443,53 @@ def compositore() -> str:
     return src.replace("<!-- TESTATA -->", testata("componi/", "../"), 1).replace("<!-- PIEDE -->", piede("../"), 1)
 
 
+def pagine_versioni(indice: dict) -> None:
+    """catalogo/<disciplina>/<modulo>/<versione>/: il testo intero di ogni versione, con date e pulsante per aggiungerla."""
+    cat = json.loads((ROOT / "compositore" / "catalogo.json").read_text(encoding="utf-8"))
+    ordini = {o["id"]: o["nome"] for o in indice["ordini"]}
+    nomi_disc = {d["id"]: d["nome"] for d in indice["discipline"]}
+    repo = "https://github.com/edizioni-libere/edizioni-libere"
+    for mod in cat["moduli"]:
+        for v in mod["varianti"]:
+            sorgente = ROOT / "build" / "anteprime" / mod["id"] / v["variante"]
+            if not (sorgente / "corpo.html").exists():
+                continue
+            dest = SITO / "catalogo" / mod["id"] / v["variante"]
+            dest.mkdir(parents=True, exist_ok=True)
+            if (sorgente / "immagini").exists():
+                shutil.copytree(sorgente / "immagini", dest / "immagini", dirs_exist_ok=True)
+            altre = "".join(
+                f'<li><a href="../{e(w["variante"])}/"{" aria-current=page" if w is v else ""}>{e(PROFILI.get(w["profilo"], w["profilo"]))}'
+                f'{" · " + e(w["luogo"]) if w.get("luogo") else ""}</a><small>{e(ordini.get(w["ordine"], w["ordine"]))}, '
+                f'classe {e(", ".join(map(str, w.get("classe", []))))}</small></li>' for w in mod["varianti"])
+            date = (f'Scritta il {data_it(v["scritto"])}' + (f', aggiornata il {data_it(v["aggiornato"])}' if v["aggiornato"] != v["scritto"] else "")
+                    if v.get("scritto") else "")
+            corpo = f"""<div class="pagina versione-pag"><div class="wrap versione">
+<aside class="versione-lato" aria-label="La versione">
+  <p class="disc-nome"><a href="../../../?d={e(mod["disciplina"])}">{e(nomi_disc.get(mod["disciplina"], mod["disciplina"]))}</a></p>
+  <h1>{e(v["titolo"])}</h1>
+  <dl>
+    <dt>Versione</dt><dd>{e(PROFILI.get(v["profilo"], v["profilo"]))}{" · " + e(v["luogo"]) if v.get("luogo") else ""}</dd>
+    <dt>Per</dt><dd>{e(ordini.get(v["ordine"], v["ordine"]))}, classe {e(", ".join(map(str, v.get("classe", []))))}</dd>
+    <dt>Durata</dt><dd>{e(str(v.get("durata_ore", "")))} ore</dd>
+    <dt>Autori</dt><dd>{e(", ".join(v.get("autori", [])))}</dd>
+    <dt>Date</dt><dd>{e(date)}</dd>
+  </dl>
+  <a class="bottone" href="../../../../componi/?aggiungi={e(mod["id"])}:{e(v["variante"])}">Aggiungi al mio libro</a>
+  <p class="piccolo"><a href="{repo}/commits/main/{e(v["file"])}">Storia delle modifiche</a> · <a href="{repo}/blob/main/{e(v["file"])}">Sorgente</a></p>
+  <h2>Versioni di questo argomento</h2>
+  <ul class="altre">{altre}</ul>
+</aside>
+<article class="versione-testo articolo">
+{(sorgente / "corpo.html").read_text(encoding="utf-8")}
+<p class="piccolo">Testo con licenza CC BY-SA 4.0. Anteprima del catalogo: nel libro composto il capitolo ha anche esercizi, approfondimenti, slide e PDF.</p>
+</article>
+</div></div>"""
+            (dest / "index.html").write_text(
+                pagina(f'{v["titolo"]} ({PROFILI.get(v["profilo"], v["profilo"])}) — Edizioni Libere', mod.get("descrizione", ""),
+                       corpo, "catalogo/", "../../../../"), encoding="utf-8")
+
+
 def main() -> None:
     indice = yaml.safe_load((ROOT / "curricoli" / "indice.yaml").read_text(encoding="utf-8"))
     md = (ROOT / "MANIFESTO.md").read_text(encoding="utf-8")
@@ -449,6 +513,7 @@ def main() -> None:
                                                          "Come scrivere e pubblicare su Edizioni Libere senza conoscere Git.", "guida/"), encoding="utf-8")
     (SITO / "libri" / "index.html").write_text(elenco_libri(libri), encoding="utf-8")
     (SITO / "catalogo" / "index.html").write_text(pagina_catalogo(libri, indice), encoding="utf-8")
+    pagine_versioni(indice)
     for did, html_ in pagine_indicazioni(indice).items():
         dest = SITO / "indicazioni" / did / "index.html" if did else SITO / "indicazioni" / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)

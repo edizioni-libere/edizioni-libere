@@ -208,10 +208,10 @@ def carica_curricoli() -> tuple[dict, dict]:
     return mappe, codici
 
 
-def carica_catalogo() -> dict:
+def carica_catalogo(moduli: Path = MODULI) -> dict:
     """Moduli per id completo 'disciplina/modulo'."""
     catalogo = {}
-    for ddir in sorted(p for p in MODULI.iterdir() if p.is_dir()):
+    for ddir in sorted(p for p in moduli.iterdir() if p.is_dir()):
         for mdir in sorted(p for p in ddir.iterdir() if p.is_dir()):
             meta = yaml.safe_load((mdir / "modulo.yaml").read_text(encoding="utf-8"))
             meta["_dir"] = mdir
@@ -231,9 +231,73 @@ def carica_catalogo() -> dict:
     return catalogo
 
 
-def commit_corrente() -> str | None:
+# Libri fissati a una versione del catalogo: cartella estratta -> commit
+FISSATI: dict[Path, str] = {}
+
+
+def catalogo_fissato(sha: str) -> dict:
+    """Il catalogo com'era al commit indicato dal docente (campo versione_catalogo del manifest)."""
+    dest = ROOT / "build" / "_versioni" / sha
+    if not dest.exists():
+        arch = subprocess.run(["git", "archive", sha, "moduli"], cwd=ROOT, capture_output=True)
+        if arch.returncode:
+            raise Errore(f"versione_catalogo '{sha}' non trovata nella storia del repository")
+        tmp = dest.with_name(sha + ".tmp")
+        shutil.rmtree(tmp, ignore_errors=True)
+        tmp.mkdir(parents=True)
+        subprocess.run(["tar", "-x", "-C", str(tmp)], input=arch.stdout, check=True)
+        tmp.rename(dest)
+    FISSATI[dest] = sha
+    return carica_catalogo(dest / "moduli")
+
+
+def date_git(file: list[Path]) -> tuple[str, str]:
+    """(prima, ultima) data di commit dei file, come AAAA-MM-GG. Se non sono ancora nel repository: oggi."""
+    oggi = date.today().isoformat()
+    rif, esistenti = [], []
+    for f in file:
+        if not f or not Path(f).exists():
+            continue
+        for cartella, sha in FISSATI.items():
+            if Path(f).is_relative_to(cartella):
+                rif, f = [sha], Path(f).relative_to(cartella)
+        esistenti.append(str(f))
+    if not esistenti:
+        return oggi, oggi
     try:
-        return subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT,
+        date_c = subprocess.run(["git", "log", "--format=%cs", *rif, "--", *esistenti], cwd=ROOT,
+                                capture_output=True, text=True, check=True).stdout.split()
+    except Exception:
+        date_c = []
+    return (date_c[-1], date_c[0]) if date_c else (oggi, oggi)
+
+
+def riga_date(prima: str, ultima: str, soggetto: str = "Scritto") -> str:
+    if prima == ultima:
+        return f"{soggetto} il {data_estesa(prima)}."
+    return f"{soggetto} il {data_estesa(prima)}, aggiornato il {data_estesa(ultima)}."
+
+
+def file_della_voce(voce: dict, catalogo: dict, base_manifest: Path) -> list[Path]:
+    """I file di catalogo che compongono un capitolo: la variante e gli extra scelti."""
+    if "file" in voce:
+        return [(base_manifest / voce["file"]).resolve()]
+    if "testo" in voce:
+        mid, _, tid = voce["testo"].rpartition("/")
+        return [catalogo[mid]["_testi"][tid]["_file"]]
+    mid = voce["modulo"]
+    out = [catalogo[mid]["_varianti"][voce.get("variante", "base")]["_file"]]
+    for cart in EXTRA:
+        scelti = voce.get(cart) or []
+        if scelti == "tutti":
+            scelti = list(catalogo[mid][f"_{cart}"])
+        out += [catalogo[mid][f"_{cart}"][e]["_file"] for e in scelti if e in catalogo[mid][f"_{cart}"]]
+    return out
+
+
+def commit_corrente(completo: bool = False) -> str | None:
+    try:
+        return subprocess.run(["git", "rev-parse", *([] if completo else ["--short"]), "HEAD"], cwd=ROOT,
                               capture_output=True, text=True, check=True).stdout.strip()
     except Exception:
         return None
@@ -437,6 +501,7 @@ def esporta_catalogo(catalogo: dict, mappe: dict) -> Path:
     out = {
         "generato": date.today().isoformat(),
         "commit": commit_corrente(),
+        "commit_completo": commit_corrente(completo=True),
         "ordini": INDICE["ordini"],
         "discipline": INDICE["discipline"],
         "curricoli": [{k: c[k] for k in ("id", "disciplina", "ordine", "classi", "riferimento", "codici")} for c in mappe.values()],
@@ -446,7 +511,9 @@ def esporta_catalogo(catalogo: dict, mappe: dict) -> Path:
         out["moduli"].append({
             "id": mid, "disciplina": m["disciplina"], "titolo": m["titolo"],
             "descrizione": m.get("descrizione", ""), "prerequisiti": m.get("prerequisiti", []),
-            "varianti": [{k: val for k, val in pubblico(v).items() if k not in ("immagini", "fonti")} for v in m["_varianti"].values()],
+            "varianti": [{**{k: val for k, val in pubblico(v).items() if k not in ("immagini", "fonti")},
+                          **dict(zip(("scritto", "aggiornato"), date_git([v["_file"]]))),
+                          "file": str(v["_file"].relative_to(ROOT))} for v in m["_varianti"].values()],
             "approfondimenti": [{"id": k, "titolo": v["titolo"], "tema": v.get("tema", []), "classe": v.get("classe", [])}
                                 for k, v in m["_approfondimenti"].items()],
             "testi": [{"id": k, "titolo": v["titolo"], "autore_opera": v.get("autore_opera"), "opera": v.get("opera"),
@@ -1110,6 +1177,7 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
 
     capitoli_quarto, provenienze, crediti_img, coperti, inclusi, avvisi, n = [], [], [], set(), set(), [], 0
     esterni: list[tuple[str, dict]] = []
+    date_libro: list[str] = []
     capitoli, gift_righe, es_stud, es_doc = [], [], [], []
     for parte in man["parti"]:
         voci = []
@@ -1167,7 +1235,8 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
                     crediti_cap += [(em["titolo"], Path(i["file"]).name, i["autore"], i["licenza"], i["fonte"]) for i in em.get("immagini", [])]
                     esterni += [(em["titolo"], t) for t in em.get("testi_esterni", [])]
                     provenienze.append((f"{'Approfondimento' if cart == 'approfondimenti' else 'Testo'}: {em['titolo']}",
-                                        f"{mid}/{cart}/{eid}", autori_e, em.get("licenza", "")))
+                                        f"{mid}/{cart}/{eid}", autori_e, NOMI_LICENZE.get(em.get("licenza", ""), em.get("licenza", "")),
+                                        data_estesa(date_git([catalogo[mid][f"_{cart}"][eid]["_file"]])[1])))
                     coperti.update(em.get("codici", []))
                     extra_slide += (slide_testo(em, et) if cart == "testi" else "")
             titoli_ap = [catalogo[mid]["_approfondimenti"][e]["titolo"] for e in voce.get("approfondimenti") or []]
@@ -1209,8 +1278,11 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
                 corpo += "\n\n## Esercizi\n\n" + "\n\n".join(blocchi_es)
             corpo += "\n\n" + "\n".join(d for d in note_extra if d) + "\n"
             corpo = carte_osm(corpo, out)
+            prima, ultima = date_git(file_della_voce(voce, catalogo, manifest_path.parent))
+            date_libro.append(ultima)
+            riga = f"[{riga_date(prima, ultima)}]{{.el-date}}\n\n"
             (out / fname).write_text(f"---\ntitle: {json.dumps(titolo, ensure_ascii=False)}\n---\n\n"
-                                     + barra_scarica(base) + corpo, encoding="utf-8")
+                                     + riga + barra_scarica(base) + corpo, encoding="utf-8")
             autori = ", ".join(meta.get("autori", []))
             coda = f"\n\n---\n\n*Testo di {autori}, licenza CC BY-SA 4.0. Da Edizioni Libere ({prov}).*"
             if meta.get("testi_esterni"):
@@ -1221,7 +1293,7 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
             capitoli.append({"base": base, "titolo": titolo, "corpo": corpo, "coda": coda + "\n",
                              "testo_slide": variante_testo, "meta": meta, "schede": schede, "extra_slide": extra_slide})
             voci.append(fname)
-            provenienze.append((titolo, prov, autori, meta.get("licenza", "")))
+            provenienze.append((titolo, prov, autori, NOMI_LICENZE.get(meta.get("licenza", ""), meta.get("licenza", "")), data_estesa(ultima)))
         capitoli_quarto.append({"part": parte["titolo"], "chapters": voci})
 
     info = man.get("libro", {})
@@ -1230,8 +1302,23 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
     for chiave, etichetta in (("classe", "Classe"), ("scuola", "Scuola"), ("anno_scolastico", "Anno scolastico"), ("docente", "Composto da")):
         if info.get(chiave):
             idx.append(f"**{etichetta}:** {info[chiave]}  ")
+    m_prima, _ = date_git([manifest_path])
+    ultima_libro = max(date_libro + [m_prima])
+    idx.append(f"\n[Composto il {data_estesa(m_prima)}. Ultimo aggiornamento dei contenuti: {data_estesa(ultima_libro)}."
+               + (f" Versione del catalogo: `{man['versione_catalogo'][:7]}`, fissata dal docente." if man.get("versione_catalogo") else "")
+               + "]{.el-date}\n")
     if info.get("presentazione"):
         idx.append("\n" + info["presentazione"].strip() + "\n")
+    url_libro = f"https://edizionilibere.eu/libri/{nome}/"
+    try:
+        import qrcode
+        import qrcode.image.svg
+        qrcode.make(url_libro, image_factory=qrcode.image.svg.SvgPathImage, border=1).save(str(out / "stile" / "qr-libro.svg"))
+        qr = "![](stile/qr-libro.svg){fig-alt=\"Codice QR che apre questo libro\" width=\"120px\"}"
+    except ImportError:
+        qr = ""
+    idx.append(f"\n::: {{.el-studenti}}\n{qr}\n\n**Indirizzo del libro per gli studenti**  \n<{url_libro}>  \n"
+               "Da qui si legge e si scarica esattamente questa edizione.\n:::\n")
     link = "[PDF del libro](scarica/libro.pdf) [PDF alta leggibilità](scarica/libro-alta-leggibilita.pdf) [EPUB](scarica/libro.epub)"
     if es_stud:
         link += (" [Eserciziario](scarica/eserciziario.pdf) [Eserciziario con soluzioni](scarica/eserciziario-soluzioni.pdf)"
@@ -1242,14 +1329,18 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
                "e legge il testo ad alta voce.\n")
     (out / "index.qmd").write_text("\n".join(idx) + "\n", encoding="utf-8")
 
+    colore = connettori.colore_libro(nome, info.get("colore"))
+    (out / "info.json").write_text(json.dumps({"colore": colore, "composto": m_prima, "aggiornato": ultima_libro,
+                                               "versione_catalogo": man.get("versione_catalogo"), "url": url_libro}), encoding="utf-8")
+    (out / "stile" / "colore.html").write_text(f"<style>:root {{ --el-colore: {colore}; }}</style>\n", encoding="utf-8")
     traguardi = {k: v for k, v in (curr or {}).get("codici", {}).items() if v["tipo"] == "traguardo"}
     col = ["# Fonti e licenze {.unnumbered}\n",
            f"Libro composto il {date.today().strftime('%d/%m/%Y')} con *Edizioni Libere*"
            + (f", versione del catalogo `{commit}`" if commit else "") + ". "
            "Tutti i testi sono rilasciati con licenza [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.it); "
            "i testi d'autore riprodotti sono in pubblico dominio e le loro traduzioni sono originali.\n",
-           "## Testi\n", "| Capitolo | Provenienza | Autori | Licenza |", "|---|---|---|---|"]
-    col += [f"| {t} | {p} | {a} | {l} |" for t, p, a, l in provenienze]
+           "## Testi\n", "| Capitolo | Provenienza | Autori | Licenza | Aggiornato il |", "|---|---|---|---|---|"]
+    col += [f"| {t} | {p} | {a} | {l} | {d} |" for t, p, a, l, d in provenienze]
     if esterni:
         col += ["\n## Testi di altri adattati\n", "| Capitolo | Testo | Autori | Licenza | Modifiche |", "|---|---|---|---|---|"]
         col += [f"| {c} | [{t['titolo']}]({t.get('revisione') or t['url']}) ({t.get('sito', '')}) | {t['autori']} | {NOMI_LICENZE.get(t['licenza'], t['licenza'])} | {t.get('modifiche', '')} |" for c, t in esterni]
@@ -1264,6 +1355,7 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
 
     formati_base = {
         "html": {"theme": "cosmo", "toc": True, "css": ["stile/font.css", "stile/lettura.css", "stile/libro.css", "stile/leaflet/leaflet.css"],
+                 "include-in-header": ["stile/colore.html"],
                  "include-after-body": ["stile/lettura.html", "stile/mappe.html"]},
         "epub": {},
     }
@@ -1309,12 +1401,39 @@ def info_titolo(man: dict) -> str:
 
 # ---------------------------------------------------------------- CLI
 
+def anteprime(catalogo: dict) -> None:
+    """Una pagina di lettura per ogni versione di ogni argomento: build/anteprime/<disciplina>/<modulo>/<versione>/."""
+    import tempfile
+    base = ROOT / "build" / "anteprime"
+    if base.exists():
+        shutil.rmtree(base)
+    for mid, m in catalogo.items():
+        for vid, v in m["_varianti"].items():
+            dest = base / mid / vid
+            dest.mkdir(parents=True)
+            meta, testo = leggi_variante(v["_file"])
+            with tempfile.TemporaryDirectory() as tmp:
+                out = Path(tmp)
+                testo = prepara_immagini(testo, m["_dir"] / "immagini", "v", out)
+                testo = carte_osm(aggiungi_note(testo.strip(), meta), out)
+                if (out / "capitoli" / "immagini").exists():
+                    shutil.copytree(out / "capitoli" / "immagini", dest / "immagini")
+            # nell'anteprima basta la carta statica
+            testo = re.sub(r'::: \{\.content-visible when-format="html"\}\n```\{=html\}.*?```\n:::\n', "", testo, flags=re.S)
+            testo = re.sub(r'::: \{\.content-hidden when-format="html"\}\n(.*?)\n:::\n', r"\1\n", testo, flags=re.S)
+            html = subprocess.run([*(["pandoc"] if shutil.which("pandoc") else ["quarto", "pandoc"]), "-f", "markdown", "-t", "html5", "--wrap=none"], input=testo,
+                                  capture_output=True, text=True, check=True).stdout
+            (dest / "corpo.html").write_text(html, encoding="utf-8")
+    print(f"Anteprime scritte in {base.relative_to(ROOT)}")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("valida")
     sub.add_parser("catalogo")
     sub.add_parser("cms")
+    sub.add_parser("anteprime")
     pl = sub.add_parser("libro")
     pl.add_argument("manifest", type=Path, nargs="+")
     pl.add_argument("--no-render", action="store_true")
@@ -1338,11 +1457,15 @@ def main() -> int:
               f"{len(list(MANIFEST.glob('*.yaml')))} libri.")
     elif args.cmd == "catalogo":
         print(f"Catalogo scritto in {esporta_catalogo(catalogo, mappe).relative_to(ROOT)}")
+    elif args.cmd == "anteprime":
+        anteprime(catalogo)
     elif args.cmd == "cms":
         print(f"Configurazione del CMS scritta in {genera_cms(catalogo, mappe, codici).relative_to(ROOT)}")
     elif args.cmd == "libro":
         for m in args.manifest:
-            componi_libro(m, catalogo, mappe, rendi=not args.no_render)
+            sha = (yaml.safe_load(Path(m).read_text(encoding="utf-8")) or {}).get("versione_catalogo")
+            cat = catalogo_fissato(str(sha)) if sha else catalogo
+            componi_libro(m, cat, mappe, rendi=not args.no_render)
     return 0
 
 
