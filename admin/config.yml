@@ -50,116 +50,28 @@ collections:
     name: contenuto
     widget: hidden
     default: variante
-  - label: Modulo
+  - label: Licenza
+    name: licenza
+    widget: hidden
+    default: CC-BY-SA-4.0
+  - label: Argomento
     name: modulo
     widget: select
     options: &id001
     - label: Il clima che cambia
       value: clima-che-cambia
+    - label: Il Po e i fiumi d'Italia
+      value: fiumi-italia
     - label: Orientarsi e leggere le carte
       value: orientamento-carte
+    - label: Guardare la Terra dallo spazio
+      value: osservare-la-terra
     - label: Il paesaggio di pianura
       value: paesaggio-pianura
-    hint: 'Un nuovo modulo lo creano i curatori: chiedilo con una segnalazione.'
-  - label: Nome della variante
-    name: variante
-    widget: string
-    pattern:
-    - ^[a-z0-9-]+$
-    - Solo minuscole, numeri e trattini (es. locale-vicenza)
-  - label: Titolo
-    name: titolo
-    widget: string
-  - label: Descrizione breve
-    name: descrizione
-    widget: string
-    required: false
-  - label: Discipline
-    name: discipline
-    widget: select
-    multiple: true
-    options: &id002
-    - label: Italiano
-      value: italiano
-    - label: Latino
-      value: latino
-    - label: Greco
-      value: greco
-    - label: Lingua inglese
-      value: inglese
-    - label: Seconda lingua comunitaria
-      value: seconda-lingua
-    - label: Storia
-      value: storia
-    - label: Geografia
-      value: geografia
-    - label: Matematica
-      value: matematica
-    - label: Scienze
-      value: scienze
-    - label: Tecnologia
-      value: tecnologia
-    - label: Musica
-      value: musica
-    - label: Strumento musicale
-      value: strumento-musicale
-    - label: Arte e immagine
-      value: arte-immagine
-    - label: Educazione motoria e fisica
-      value: educazione-fisica
-    - label: Educazione civica
-      value: educazione-civica
-    - label: Filosofia
-      value: filosofia
-    default:
-    - geografia
-    hint: La prima deve essere Geografia; aggiungine altre se il modulo è interdisciplinare.
-  - label: Ordine di scuola
-    name: ordine
-    widget: select
-    options: &id003
-    - label: Scuola primaria
-      value: primaria
-    - label: Scuola secondaria di primo grado
-      value: secondaria-1
-    - label: Scuola secondaria di secondo grado
-      value: secondaria-2
-  - label: Classi
-    name: classe
-    widget: select
-    multiple: true
-    options:
-    - label: 1ª
-      value: 1
-    - label: 2ª
-      value: 2
-    - label: 3ª
-      value: 3
-    - label: 4ª
-      value: 4
-    - label: 5ª
-      value: 5
-  - label: Lingua
-    name: lingua
-    widget: select
-    default: it
-    options:
-    - label: Italiano
-      value: it
-    - label: Inglese
-      value: en
-    - label: Francese
-      value: fr
-    - label: Tedesco
-      value: de
-    - label: Spagnolo
-      value: es
-  - label: Durata (ore)
-    name: durata_ore
-    widget: number
-    value_type: float
-    min: 0.5
-  - label: Profilo
+    - label: Montagne, colline e pianure d'Italia
+      value: rilievi-italia
+    hint: 'L''argomento (il modulo) a cui appartiene questa versione. Un argomento nuovo lo aprono i curatori: chiedilo con una segnalazione.'
+  - label: Che versione stai scrivendo?
     name: profilo
     widget: select
     options:
@@ -175,220 +87,37 @@ collections:
       value: clil
     - label: Laboratorio
       value: laboratorio
-  - label: Luogo (solo varianti locali)
-    name: luogo
+    default: base
+  - label: Titolo
+    name: titolo
     widget: string
-    required: false
-  - label: Autori
-    name: autori
-    widget: list
-    field:
-      label: Autore
-      name: autore
-      widget: string
-  - label: Licenza del testo
-    name: licenza
+  - label: Per quali classi
+    name: classe
     widget: select
-    default: CC-BY-SA-4.0
+    multiple: true
+    default:
+    - 1
     options:
-    - label: CC BY-SA 4.0
-      value: CC-BY-SA-4.0
-    hint: 'Tutti i testi di Edizioni Libere sono in CC BY-SA 4.0: non inserire brani di testi non liberi.'
-  - &id004
-    label: Testi di altri riusati (es. voci di Wikipedia)
-    name: testi_esterni
-    widget: list
-    required: false
-    summary: '{{fields.titolo}}'
-    hint: 'Se adatti un testo libero di altri (per esempio una voce di Wikipedia), indicalo qui: comparirà nei crediti.'
-    fields:
-    - label: Titolo della voce o del testo
-      name: titolo
-      widget: string
-    - label: Indirizzo
-      name: url
-      widget: string
-    - label: Sito
-      name: sito
-      widget: string
-      required: false
-      default: Wikipedia
-    - label: Autori
-      name: autori
-      widget: string
-      default: Autori di Wikipedia
-    - label: Licenza
-      name: licenza
-      widget: select
-      default: CC-BY-SA-4.0
-      options:
-      - label: CC BY-SA 4.0
-        value: CC-BY-SA-4.0
-      - label: CC BY-SA 3.0
-        value: CC-BY-SA-3.0
-      - label: CC BY 4.0
-        value: CC-BY-4.0
-      - label: CC0
-        value: CC0-1.0
-      - label: Pubblico dominio
-        value: pubblico-dominio
-    - label: Link alla versione usata (facoltativo)
-      name: revisione
-      widget: string
-      required: false
-    - label: Cosa hai cambiato
-      name: modifiche
-      widget: string
-      required: false
-      default: testo ridotto e adattato per la classe
-  - label: Codici delle Indicazioni nazionali
-    name: codici
-    widget: select
-    multiple: true
-    options: &id005
-    - label: 'GEO-P.K1 — Lo spazio personale, la funzione e l''uso degli spazi a partire dallo spazio vissuto: lo sp'
-      value: GEO-P.K1
-    - label: 'GEO-P.K2 — Orientamento spaziale attraverso punti di riferimento, percorsi disegnati e verbalizzati, '
-      value: GEO-P.K2
-    - label: GEO-P.K3 — Sistemi naturali (es. morfologia, idrografia, clima, suolo, flora e fauna) e antropici (es
-      value: GEO-P.K3
-    - label: GEO-P.K4 — Linguaggio cartografico (visione zenitale, simbologia, riduzione, scala); cartografia (anc
-      value: GEO-P.K4
-    - label: 'GEO-P.K5 — Approfondimento dell''Italia e del suo territorio: conoscenza dei più significativi element'
-      value: GEO-P.K5
-    - label: 'GEO-P.K6 — Aspetti del territorio: relazioni tra comunità umane ed elementi fisici (es. montagne, fiu'
-      value: GEO-P.K6
-    - label: 'GEO-P.T1 — Esplorare l''ambiente con curiosità: collocarsi nell''ambiente circostante, individuandone g'
-      value: GEO-P.T1
-    - label: GEO-P.T2 — Sapersi orientare nel proprio spazio di vita e cultura quale componente di una reale citta
-      value: GEO-P.T2
-    - label: GEO-P.T3 — Sapersi orientare nello spazio geografico attestando conoscenza degli elementi fondamental
-      value: GEO-P.T3
-    - label: 'GEO-P.T4 — Rappresentare e comunicare gli spazi quotidiani: riconoscere funzioni, valori e criticità '
-      value: GEO-P.T4
-    - label: 'GEO-P.T5 — Leggere e interpretare il paesaggio: partendo dalla lettura e interpretazione di carte geo'
-      value: GEO-P.T5
-    - label: GEO-P3.LIN — Linguaggio
-      value: GEO-P3.LIN
-    - label: GEO-P3.ORG — Organizzazione territoriale
-      value: GEO-P3.ORG
-    - label: GEO-P3.ORI — Orientamento
-      value: GEO-P3.ORI
-    - label: GEO-P3.PAE — Paesaggio e territorio
-      value: GEO-P3.PAE
-    - label: GEO-P3.REL — Relazioni e dinamiche
-      value: GEO-P3.REL
-    - label: GEO-P5.LIN — Linguaggio
-      value: GEO-P5.LIN
-    - label: GEO-P5.ORG — Organizzazione territoriale
-      value: GEO-P5.ORG
-    - label: GEO-P5.ORI — Orientamento
-      value: GEO-P5.ORI
-    - label: GEO-P5.PAE — Paesaggio e territorio
-      value: GEO-P5.PAE
-    - label: GEO-P5.REL — Relazioni e dinamiche
-      value: GEO-P5.REL
-    - label: GEO-S1.K1 — I principali dati della geografia fisica e umana europea e mondiale (città, regioni, stati
-      value: GEO-S1.K1
-    - label: 'GEO-S1.K2 — Sistemi naturali (morfologia, idrografia, clima, suolo, flora e fauna) e antropici (spazi '
-      value: GEO-S1.K2
-    - label: GEO-S1.K3 — Le carte geografiche e i punti cardinali; carte tematiche; diverse scale di rappresentazio
-      value: GEO-S1.K3
-    - label: GEO-S1.K4 — Trasformazione dell'ambiente ad opera delle attività umane (agricoltura, urbanizzazione, d
-      value: GEO-S1.K4
-    - label: GEO-S1.K5 — Evoluzione fisica e storica del paesaggio, interpretazione di paesaggi osservati direttame
-      value: GEO-S1.K5
-    - label: GEO-S1.K6 — Ambiente naturale e territorio; sfruttamento e gestione sostenibile del territorio; distri
-      value: GEO-S1.K6
-    - label: GEO-S1.K7 — Principali elementi fisici (morfologia, idrografia, ambienti) e organizzazione territorial
-      value: GEO-S1.K7
-    - label: 'GEO-S1.K8 — Organizzazione dei territori, a scale diverse, dall''Italia al Mondo: esempi di analisi di '
-      value: GEO-S1.K8
-    - label: GEO-S1.LIN — Linguaggio
-      value: GEO-S1.LIN
-    - label: GEO-S1.ORG — Organizzazione territoriale
-      value: GEO-S1.ORG
-    - label: GEO-S1.ORI — Orientamento
-      value: GEO-S1.ORI
-    - label: GEO-S1.PAE — Paesaggio e territorio
-      value: GEO-S1.PAE
-    - label: GEO-S1.REL — Relazioni e dinamiche
-      value: GEO-S1.REL
-    - label: GEO-S1.T1 — Sapersi collocare spazialmente quale cittadino consapevole, nel proprio contesto locale, n
-      value: GEO-S1.T1
-    - label: 'GEO-S1.T2 — Leggere e interpretare il paesaggio: analizzare aspetti fisici e antropici del territorio '
-      value: GEO-S1.T2
-    - label: 'GEO-S1.T3 — Paesaggio e territorio: individuare e interpretare gli esiti delle interazioni tra le atti'
-      value: GEO-S1.T3
-    - label: 'GEO-S1.T4 — Organizzazione territoriale, relazioni e dinamiche: comprendere il ruolo delle strutture e'
-      value: GEO-S1.T4
-    hint: Traguardi (T), obiettivi per nucleo e conoscenze (K) che la variante sviluppa.
-  - label: Prerequisiti
-    name: prerequisiti
-    widget: select
-    multiple: true
-    required: false
-    options: &id021
-    - label: geografia/clima-che-cambia — Il clima che cambia
-      value: geografia/clima-che-cambia
-    - label: geografia/orientamento-carte — Orientarsi e leggere le carte
-      value: geografia/orientamento-carte
-    - label: geografia/paesaggio-pianura — Il paesaggio di pianura
-      value: geografia/paesaggio-pianura
-  - label: Deriva da (disciplina/modulo/variante)
-    name: deriva_da
-    widget: string
-    required: false
-  - label: Immagini e crediti
-    name: immagini
-    widget: list
-    required: false
-    hint: Ogni immagine usata nel testo va caricata qui con i crediti. Massimo 500 KB; formati SVG, WebP, PNG, JPG.
-    summary: '{{fields.file}}'
-    fields:
-    - label: File
-      name: file
-      widget: image
-    - label: Testo alternativo (per chi non vede l'immagine)
-      name: alt
-      widget: string
-    - label: Autore
-      name: autore
-      widget: string
-    - label: Licenza
-      name: licenza
-      widget: select
-      options: &id007
-      - label: Mia, rilasciata in CC BY-SA 4.0
-        value: propria-CC-BY-SA-4.0
-      - label: CC0
-        value: CC0-1.0
-      - label: Pubblico dominio
-        value: pubblico-dominio
-      - label: CC BY 2.0
-        value: CC-BY-2.0
-      - label: CC BY 2.5
-        value: CC-BY-2.5
-      - label: CC BY 3.0
-        value: CC-BY-3.0
-      - label: CC BY 4.0
-        value: CC-BY-4.0
-      - label: CC BY-SA 2.0
-        value: CC-BY-SA-2.0
-      - label: CC BY-SA 2.5
-        value: CC-BY-SA-2.5
-      - label: CC BY-SA 3.0
-        value: CC-BY-SA-3.0
-      - label: CC BY-SA 4.0
-        value: CC-BY-SA-4.0
-    - label: Fonte (link o descrizione)
-      name: fonte
-      widget: string
+    - label: 1ª
+      value: 1
+    - label: 2ª
+      value: 2
+    - label: 3ª
+      value: 3
+    - label: 4ª
+      value: 4
+    - label: 5ª
+      value: 5
+  - label: Testo
+    name: body
+    widget: markdown
+    hint: Usa i pulsanti + dell'editor per inserire una carta, un'immagine da Wikimedia Commons o un riquadro. Per una nota scrivi [^identificativo] e aggiungi la fonte qui sotto.
   - label: Fonti
     name: fonti
     widget: list
     required: false
     summary: '{{fields.id}} — {{fields.titolo}}'
+    label_singular: fonte
     hint: Ogni dato o affermazione non ovvia va richiamato nel testo con [^identificativo]. Le note vengono scritte come su Wikipedia.
     fields: &id006
     - label: Identificativo (da richiamare nel testo con [^identificativo])
@@ -471,9 +200,298 @@ collections:
       name: doi
       widget: string
       required: false
-  - label: Testo
-    name: body
-    widget: markdown
+  - label: Traguardi e obiettivi delle Indicazioni nazionali
+    name: codici
+    widget: select
+    multiple: true
+    options: &id005
+    - label: 'Primaria · Traguardo 1: Esplorare l''ambiente con curiosità: collocarsi nell''ambiente circostante, individuandone gli elementi signific…  [GEO-P.T1]'
+      value: GEO-P.T1
+    - label: 'Primaria · Traguardo 2: Sapersi orientare nel proprio spazio di vita e cultura quale componente di una reale cittadinanza, utilizzando…  [GEO-P.T2]'
+      value: GEO-P.T2
+    - label: 'Primaria · Traguardo 3: Sapersi orientare nello spazio geografico attestando conoscenza degli elementi fondamentali della geografia fi…  [GEO-P.T3]'
+      value: GEO-P.T3
+    - label: 'Primaria · Traguardo 4: Rappresentare e comunicare gli spazi quotidiani: riconoscere funzioni, valori e criticità degli spazi dei luog…  [GEO-P.T4]'
+      value: GEO-P.T4
+    - label: 'Primaria · Traguardo 5: Leggere e interpretare il paesaggio: partendo dalla lettura e interpretazione di carte geografiche (fisiche, p…  [GEO-P.T5]'
+      value: GEO-P.T5
+    - label: Primaria · Obiettivi, fine classe 3ª · Orientamento (3 obiettivi)  [GEO-P3.ORI]
+      value: GEO-P3.ORI
+    - label: Primaria · Obiettivi, fine classe 3ª · Linguaggio (3 obiettivi)  [GEO-P3.LIN]
+      value: GEO-P3.LIN
+    - label: Primaria · Obiettivi, fine classe 3ª · Paesaggio e territorio (3 obiettivi)  [GEO-P3.PAE]
+      value: GEO-P3.PAE
+    - label: Primaria · Obiettivi, fine classe 3ª · Relazioni e dinamiche (4 obiettivi)  [GEO-P3.REL]
+      value: GEO-P3.REL
+    - label: Primaria · Obiettivi, fine classe 3ª · Organizzazione territoriale (4 obiettivi)  [GEO-P3.ORG]
+      value: GEO-P3.ORG
+    - label: Primaria · Obiettivi, fine classe 5ª · Orientamento (3 obiettivi)  [GEO-P5.ORI]
+      value: GEO-P5.ORI
+    - label: Primaria · Obiettivi, fine classe 5ª · Linguaggio (2 obiettivi)  [GEO-P5.LIN]
+      value: GEO-P5.LIN
+    - label: Primaria · Obiettivi, fine classe 5ª · Paesaggio e territorio (3 obiettivi)  [GEO-P5.PAE]
+      value: GEO-P5.PAE
+    - label: Primaria · Obiettivi, fine classe 5ª · Relazioni e dinamiche (3 obiettivi)  [GEO-P5.REL]
+      value: GEO-P5.REL
+    - label: Primaria · Obiettivi, fine classe 5ª · Organizzazione territoriale (3 obiettivi)  [GEO-P5.ORG]
+      value: GEO-P5.ORG
+    - label: 'Primaria · Conoscenze 1: Lo spazio personale, la funzione e l''uso degli spazi a partire dallo spazio vissuto: lo spazio scolastico, il …  [GEO-P.K1]'
+      value: GEO-P.K1
+    - label: 'Primaria · Conoscenze 2: Orientamento spaziale attraverso punti di riferimento, percorsi disegnati e verbalizzati, concetti topologici …  [GEO-P.K2]'
+      value: GEO-P.K2
+    - label: 'Primaria · Conoscenze 3: Sistemi naturali (es. morfologia, idrografia, clima, suolo, flora e fauna) e antropici (es. spazi abitati, vie…  [GEO-P.K3]'
+      value: GEO-P.K3
+    - label: 'Primaria · Conoscenze 4: Linguaggio cartografico (visione zenitale, simbologia, riduzione, scala); cartografia (anche digitale) e carto…  [GEO-P.K4]'
+      value: GEO-P.K4
+    - label: 'Primaria · Conoscenze 5: Approfondimento dell''Italia e del suo territorio: conoscenza dei più significativi elementi di geografia umana…  [GEO-P.K5]'
+      value: GEO-P.K5
+    - label: 'Primaria · Conoscenze 6: Aspetti del territorio: relazioni tra comunità umane ed elementi fisici (es. montagne, fiumi, mari), denominaz…  [GEO-P.K6]'
+      value: GEO-P.K6
+    - label: 'Secondaria I grado · Traguardo 1: Sapersi collocare spazialmente quale cittadino consapevole, nel proprio contesto locale, nazionale, europeo e …  [GEO-S1.T1]'
+      value: GEO-S1.T1
+    - label: 'Secondaria I grado · Traguardo 2: Leggere e interpretare il paesaggio: analizzare aspetti fisici e antropici del territorio mediterraneo ed euro…  [GEO-S1.T2]'
+      value: GEO-S1.T2
+    - label: 'Secondaria I grado · Traguardo 3: Paesaggio e territorio: individuare e interpretare gli esiti delle interazioni tra le attività umane e il sist…  [GEO-S1.T3]'
+      value: GEO-S1.T3
+    - label: 'Secondaria I grado · Traguardo 4: Organizzazione territoriale, relazioni e dinamiche: comprendere il ruolo delle strutture e delle diversità pol…  [GEO-S1.T4]'
+      value: GEO-S1.T4
+    - label: Secondaria I grado · Obiettivi · Orientamento (5 obiettivi)  [GEO-S1.ORI]
+      value: GEO-S1.ORI
+    - label: Secondaria I grado · Obiettivi · Linguaggio (3 obiettivi)  [GEO-S1.LIN]
+      value: GEO-S1.LIN
+    - label: Secondaria I grado · Obiettivi · Paesaggio e territorio (6 obiettivi)  [GEO-S1.PAE]
+      value: GEO-S1.PAE
+    - label: Secondaria I grado · Obiettivi · Relazioni e dinamiche (6 obiettivi)  [GEO-S1.REL]
+      value: GEO-S1.REL
+    - label: Secondaria I grado · Obiettivi · Organizzazione territoriale (5 obiettivi)  [GEO-S1.ORG]
+      value: GEO-S1.ORG
+    - label: 'Secondaria I grado · Conoscenze 1: I principali dati della geografia fisica e umana europea e mondiale (città, regioni, stati, capitali, continen…  [GEO-S1.K1]'
+      value: GEO-S1.K1
+    - label: 'Secondaria I grado · Conoscenze 2: Sistemi naturali (morfologia, idrografia, clima, suolo, flora e fauna) e antropici (spazi abitati, vie di comu…  [GEO-S1.K2]'
+      value: GEO-S1.K2
+    - label: 'Secondaria I grado · Conoscenze 3: Le carte geografiche e i punti cardinali; carte tematiche; diverse scale di rappresentazione; interviste, dati…  [GEO-S1.K3]'
+      value: GEO-S1.K3
+    - label: 'Secondaria I grado · Conoscenze 4: Trasformazione dell''ambiente ad opera delle attività umane (agricoltura, urbanizzazione, deforestazione, risor…  [GEO-S1.K4]'
+      value: GEO-S1.K4
+    - label: 'Secondaria I grado · Conoscenze 5: Evoluzione fisica e storica del paesaggio, interpretazione di paesaggi osservati direttamente e di paesaggi ra…  [GEO-S1.K5]'
+      value: GEO-S1.K5
+    - label: 'Secondaria I grado · Conoscenze 6: Ambiente naturale e territorio; sfruttamento e gestione sostenibile del territorio; distribuzione della popola…  [GEO-S1.K6]'
+      value: GEO-S1.K6
+    - label: 'Secondaria I grado · Conoscenze 7: Principali elementi fisici (morfologia, idrografia, ambienti) e organizzazione territoriale dell''Italia, dell''…  [GEO-S1.K7]'
+      value: GEO-S1.K7
+    - label: 'Secondaria I grado · Conoscenze 8: Organizzazione dei territori, a scale diverse, dall''Italia al Mondo: esempi di analisi di stati, regioni fisic…  [GEO-S1.K8]'
+      value: GEO-S1.K8
+    hint: Scegli i traguardi, gli obiettivi e le conoscenze che il testo sviluppa. Il testo completo è in edizionilibere.eu/indicazioni.
+  - label: Immagini caricate da te
+    name: immagini
+    widget: list
+    required: false
+    label_singular: immagine
+    hint: 'Le immagini di Wikimedia Commons non vanno qui: usa il pulsante nell''editor. Qui carichi foto e disegni tuoi o presi altrove, con i crediti. Massimo 500 KB; formati SVG, WebP, PNG, JPG.'
+    summary: '{{fields.file}}'
+    fields:
+    - label: File
+      name: file
+      widget: image
+    - label: Descrizione per chi non vede l'immagine
+      name: alt
+      widget: string
+    - label: Autore
+      name: autore
+      widget: string
+    - label: Licenza
+      name: licenza
+      widget: select
+      options: &id007
+      - label: Mia, rilasciata in CC BY-SA 4.0
+        value: propria-CC-BY-SA-4.0
+      - label: CC0
+        value: CC0-1.0
+      - label: Pubblico dominio
+        value: pubblico-dominio
+      - label: CC BY 2.0
+        value: CC-BY-2.0
+      - label: CC BY 2.5
+        value: CC-BY-2.5
+      - label: CC BY 3.0
+        value: CC-BY-3.0
+      - label: CC BY 4.0
+        value: CC-BY-4.0
+      - label: CC BY-SA 2.0
+        value: CC-BY-SA-2.0
+      - label: CC BY-SA 2.5
+        value: CC-BY-SA-2.5
+      - label: CC BY-SA 3.0
+        value: CC-BY-SA-3.0
+      - label: CC BY-SA 4.0
+        value: CC-BY-SA-4.0
+      default: propria-CC-BY-SA-4.0
+    - label: Fonte (link o descrizione)
+      name: fonte
+      widget: string
+  - &id004
+    label: Testi di altri riusati (es. voci di Wikipedia)
+    name: testi_esterni
+    widget: list
+    required: false
+    summary: '{{fields.titolo}}'
+    hint: 'Se adatti un testo libero di altri (per esempio una voce di Wikipedia), indicalo qui: comparirà nei crediti.'
+    fields:
+    - label: Titolo della voce o del testo
+      name: titolo
+      widget: string
+    - label: Indirizzo
+      name: url
+      widget: string
+    - label: Sito
+      name: sito
+      widget: string
+      required: false
+      default: Wikipedia
+    - label: Autori
+      name: autori
+      widget: string
+      default: Autori di Wikipedia
+    - label: Licenza
+      name: licenza
+      widget: select
+      default: CC-BY-SA-4.0
+      options:
+      - label: CC BY-SA 4.0
+        value: CC-BY-SA-4.0
+      - label: CC BY-SA 3.0
+        value: CC-BY-SA-3.0
+      - label: CC BY 4.0
+        value: CC-BY-4.0
+      - label: CC0
+        value: CC0-1.0
+      - label: Pubblico dominio
+        value: pubblico-dominio
+    - label: Link alla versione usata (facoltativo)
+      name: revisione
+      widget: string
+      required: false
+    - label: Cosa hai cambiato
+      name: modifiche
+      widget: string
+      required: false
+      default: testo ridotto e adattato per la classe
+  - label: Autori
+    name: autori
+    widget: list
+    field:
+      label: Autore
+      name: autore
+      widget: string
+  - label: Nome breve della versione
+    name: variante
+    widget: string
+    pattern:
+    - ^[a-z0-9-]+$
+    - Solo minuscole, numeri e trattini (es. locale-vicenza)
+    hint: 'Diventa il nome del file: per esempio semplificata, locale-vicenza, clil-en.'
+  - label: Descrizione breve
+    name: descrizione
+    widget: string
+    required: false
+  - label: Ordine di scuola
+    name: ordine
+    widget: select
+    options: &id003
+    - label: Scuola primaria
+      value: primaria
+    - label: Scuola secondaria di primo grado
+      value: secondaria-1
+    - label: Scuola secondaria di secondo grado
+      value: secondaria-2
+    default: secondaria-1
+  - label: Durata (ore)
+    name: durata_ore
+    widget: number
+    value_type: float
+    min: 0.5
+    default: 4
+  - label: Lingua
+    name: lingua
+    widget: select
+    default: it
+    options:
+    - label: Italiano
+      value: it
+    - label: Inglese
+      value: en
+    - label: Francese
+      value: fr
+    - label: Tedesco
+      value: de
+    - label: Spagnolo
+      value: es
+  - label: Luogo (solo versioni locali)
+    name: luogo
+    widget: string
+    required: false
+  - label: Discipline
+    name: discipline
+    widget: select
+    multiple: true
+    options: &id002
+    - label: Italiano
+      value: italiano
+    - label: Latino
+      value: latino
+    - label: Greco
+      value: greco
+    - label: Lingua inglese
+      value: inglese
+    - label: Seconda lingua comunitaria
+      value: seconda-lingua
+    - label: Storia
+      value: storia
+    - label: Geografia
+      value: geografia
+    - label: Matematica
+      value: matematica
+    - label: Scienze
+      value: scienze
+    - label: Tecnologia
+      value: tecnologia
+    - label: Musica
+      value: musica
+    - label: Strumento musicale
+      value: strumento-musicale
+    - label: Arte e immagine
+      value: arte-immagine
+    - label: Educazione motoria e fisica
+      value: educazione-fisica
+    - label: Educazione civica
+      value: educazione-civica
+    - label: Filosofia
+      value: filosofia
+    default:
+    - geografia
+    hint: La prima deve essere Geografia; aggiungine altre se il testo è interdisciplinare.
+  - label: Argomenti da conoscere prima
+    name: prerequisiti
+    widget: select
+    multiple: true
+    required: false
+    options: &id021
+    - label: geografia/clima-che-cambia — Il clima che cambia
+      value: geografia/clima-che-cambia
+    - label: geografia/fiumi-italia — Il Po e i fiumi d'Italia
+      value: geografia/fiumi-italia
+    - label: geografia/orientamento-carte — Orientarsi e leggere le carte
+      value: geografia/orientamento-carte
+    - label: geografia/osservare-la-terra — Guardare la Terra dallo spazio
+      value: geografia/osservare-la-terra
+    - label: geografia/paesaggio-pianura — Il paesaggio di pianura
+      value: geografia/paesaggio-pianura
+    - label: geografia/rilievi-italia — Montagne, colline e pianure d'Italia
+      value: geografia/rilievi-italia
+  - label: Deriva dalla versione (disciplina/modulo/versione)
+    name: deriva_da
+    widget: string
+    required: false
 - name: geografia-approfondimenti
   label: Geografia — approfondimenti
   label_singular: approfondimento
@@ -564,11 +582,8 @@ collections:
   - &id017
     label: Licenza
     name: licenza
-    widget: select
+    widget: hidden
     default: CC-BY-SA-4.0
-    options:
-    - label: CC BY-SA 4.0
-      value: CC-BY-SA-4.0
   - *id004
   - &id018
     label: Codici delle Indicazioni nazionali

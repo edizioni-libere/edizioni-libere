@@ -24,6 +24,9 @@
       md = String(md || "")
         .replace(/\$\$([\s\S]+?)\$\$/g, (_, f) => segnaposto(f, true))
         .replace(/\$([^$\n]+?)\$/g, (_, f) => segnaposto(f, false))
+        .replace(/!\[([^\]]*)\]\(commons:([^)\s]+)\)(\{[^}]*\})?/g, (_, c, u) =>
+          `![${c}](https://commons.wikimedia.org/wiki/Special:FilePath/${u.split("/wiki/").pop().replace(/^File:/i, "")}?width=600)`)
+        .replace(/^:::\s*\{\.mappa[^}]*titolo="([^"]*)"\}\s*$/gm, (_, t) => `<div class="el-mappa-anteprima">Carta di OpenStreetMap: <strong>${t}</strong></div>\n`)
         .replace(/^:::\s*\{?\.?(originale|traduzione)\}?\s*$/gm, (_, n) => `<p class="el-blocco">${n === "originale" ? "Testo originale" : "Traduzione"}</p>\n`)
         .replace(/^:::.*$/gm, "");
       const html = window.marked ? marked.parse(md) : md;
@@ -49,6 +52,55 @@
       }
     });
     (window.EL_COLLEZIONI || []).forEach(nome => CMS.registerPreviewTemplate(nome, Anteprima));
+
+    // ---- Pulsanti dell'editor: carta, immagine da Commons, riquadro
+    const virgolette = t => String(t || "").replace(/"/g, "'");
+    CMS.registerEditorComponent({
+      id: "mappa", label: "Carta OpenStreetMap",
+      fields: [
+        { name: "titolo", label: "Titolo della carta", widget: "string" },
+        { name: "lat", label: "Latitudine (es. 45.4064)", widget: "string",
+          hint: "Su openstreetmap.org fai clic destro sul punto e scegli «Mostra indirizzo»: le coordinate compaiono a sinistra." },
+        { name: "lon", label: "Longitudine (es. 11.8768)", widget: "string" },
+        { name: "zoom", label: "Dettaglio", widget: "select", default: "12", options: [
+          { label: "Regione", value: "8" }, { label: "Provincia", value: "10" }, { label: "Città e dintorni", value: "12" },
+          { label: "Quartiere", value: "14" }, { label: "Strade", value: "16" }] },
+        { name: "didascalia", label: "Didascalia (facoltativa)", widget: "string", required: false }
+      ],
+      pattern: /^::: *\{\.mappa lat=(\S+) lon=(\S+) zoom=(\d+) titolo="([^"]*)"\}\n([\s\S]*?)\n?^:::$/m,
+      fromBlock: m => ({ lat: m[1], lon: m[2], zoom: m[3], titolo: m[4], didascalia: (m[5] || "").trim() }),
+      toBlock: d => `::: {.mappa lat=${d.lat} lon=${d.lon} zoom=${d.zoom || 12} titolo="${virgolette(d.titolo)}"}\n${d.didascalia || ""}\n:::`,
+      toPreview: d => `<div class="el-mappa-anteprima">Carta di OpenStreetMap: <strong>${d.titolo || ""}</strong><br>${d.lat}, ${d.lon}</div>`
+    });
+    CMS.registerEditorComponent({
+      id: "commons", label: "Immagine da Wikimedia Commons",
+      fields: [
+        { name: "indirizzo", label: "Indirizzo della pagina del file su Commons", widget: "string",
+          hint: "Per esempio https://commons.wikimedia.org/wiki/File:Nome_del_file.jpg. Autore e licenza li prende la piattaforma; NC e ND non sono ammesse." },
+        { name: "didascalia", label: "Didascalia", widget: "string" },
+        { name: "alt", label: "Descrizione per chi non vede l'immagine", widget: "string" }
+      ],
+      pattern: /^!\[([^\]]*)\]\(commons:([^)\s]+)\)(?:\{fig-alt="([^"]*)"\})?$/m,
+      fromBlock: m => ({ didascalia: m[1], indirizzo: m[2], alt: m[3] || "" }),
+      toBlock: d => `![${d.didascalia || ""}](commons:${String(d.indirizzo || "").trim()}){fig-alt="${virgolette(d.alt)}"}`,
+      toPreview: d => {
+        const nome = String(d.indirizzo || "").split("/wiki/").pop().replace(/^File:/i, "");
+        return `<figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/${nome}?width=600" alt="${virgolette(d.alt)}"><figcaption>${d.didascalia || ""}</figcaption></figure>`;
+      }
+    });
+    CMS.registerEditorComponent({
+      id: "riquadro", label: "Riquadro",
+      fields: [
+        { name: "tipo", label: "Tipo", widget: "select", default: "note", options: [
+          { label: "Da sapere", value: "note" }, { label: "Prova tu", value: "tip" }, { label: "Attenzione", value: "warning" }] },
+        { name: "titolo", label: "Titolo", widget: "string" },
+        { name: "testo", label: "Testo", widget: "text" }
+      ],
+      pattern: /^::: *\{\.callout-(note|tip|warning)\}\n## (.*)\n\n([\s\S]*?)\n:::$/m,
+      fromBlock: m => ({ tipo: m[1], titolo: m[2], testo: m[3] }),
+      toBlock: d => `::: {.callout-${d.tipo || "note"}}\n## ${d.titolo || ""}\n\n${d.testo || ""}\n:::`,
+      toPreview: d => `<aside class="el-riquadro"><strong>${d.titolo || ""}</strong><p>${d.testo || ""}</p></aside>`
+    });
   }
   </script>
 </body>

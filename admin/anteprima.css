@@ -6,3 +6,6 @@ body { font: 17px/1.6 "Atkinson Hyperlegible", system-ui, sans-serif; color: #1d
 .el-soluzione { margin-top: 2rem; padding: .8rem 1rem; border-left: 4px solid #4f7a3a; background: #f1ede1; }
 table { border-collapse: collapse; }
 td, th { border-bottom: 1px solid #d9d3c2; padding: .3rem .6rem; text-align: left; }
+.el-mappa-anteprima { border: 1px dashed #1f5f73; padding: 1rem; margin: 1rem 0; background: #f2f5f8; border-radius: 4px; }
+.el-riquadro { border-left: 4px solid #4f7a3a; padding: .5rem 1rem; background: #f2f5f8; margin: 1rem 0; }
+figure img { max-width: 100%; }

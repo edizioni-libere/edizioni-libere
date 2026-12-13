@@ -22,24 +22,24 @@ Ogni argomento (un *modulo*) esiste in più versioni: base, semplificata per BES
 
 1. Nel menu **Contenuti** scegli la raccolta della tua disciplina, per esempio **Geografia**.
 2. Per correggere apri la voce; per scrivere una versione nuova premi **Aggiungi variante di geografia**.
-3. Compila la scheda a sinistra. A destra vedi l'anteprima.
-   - **Profilo e classi**: a chi è destinata la versione.
-   - **Codici delle Indicazioni nazionali**: i traguardi e gli obiettivi che il testo sviluppa. Il testo ufficiale di ogni codice è nella pagina [Indicazioni](https://edizionilibere.eu/indicazioni/).
+3. Compila la scheda a sinistra, dall'alto verso il basso: i campi in fondo hanno già un valore e di solito non vanno toccati. A destra vedi l'anteprima.
+   - **Argomento, versione e classi**: di che cosa parla il testo e a chi è destinato.
+   - **Traguardi e obiettivi delle Indicazioni nazionali**: scegli dall'elenco, scritto con le parole del testo ufficiale. Il testo completo è nella pagina [Indicazioni](https://edizionilibere.eu/indicazioni/).
    - **Fonti**: ogni dato, numero o data ha una fonte, come su Wikipedia. Aggiungi la fonte nella scheda e richiamala nel testo con `[^identificativo]`.
    - **Testo**: scrivi con l'editor. Le formule si scrivono tra due simboli di dollaro, per esempio `$D = d \times S$`.
 4. Premi **Salva**. Il testo resta una **Bozza**: puoi tornarci quando vuoi.
 
-## Immagini e carte
+## Immagini, carte e riquadri
 
-- **Da Wikimedia Commons**: nel campo **Immagine da Commons** incolla l'indirizzo della pagina del file, per esempio `https://commons.wikimedia.org/wiki/File:...`. Autore, licenza e fonte si compilano da soli. Se la licenza non è ammessa (NC o ND), l'immagine viene rifiutata.
-- **Immagini tue**: caricale dal campo **Immagini** e indica che sono tue: verranno rilasciate in CC BY-SA 4.0.
-- **Ogni immagine** ha bisogno di un testo alternativo che la descriva a chi non la vede.
-- **Carte di OpenStreetMap**: nel testo scrivi una riga come questa:
+Nell'editor del testo, il pulsante **+** apre tre strumenti.
 
-  `::: {.mappa lat=45.4064 lon=11.8768 zoom=13 titolo="Il centro di Padova"}`
-  `:::`
+- **Immagine da Wikimedia Commons**: incolla l'indirizzo della pagina del file, per esempio `https://commons.wikimedia.org/wiki/File:...`, scrivi la didascalia e una descrizione per chi non vede l'immagine. Autore, licenza e fonte li ricava la piattaforma da Commons. Se la licenza non è ammessa (NC o ND), la pubblicazione si ferma e te lo segnala.
+- **Carta OpenStreetMap**: scrivi un titolo, le coordinate del luogo e il livello di dettaglio. Per le coordinate, su [openstreetmap.org](https://www.openstreetmap.org) fai clic destro sul punto e scegli *Mostra indirizzo*. Nel sito diventa una carta da esplorare, nel PDF una carta stampata, sempre con la dicitura «© OpenStreetMap contributors».
+- **Riquadro**: un box *Da sapere*, *Prova tu* o *Attenzione*.
 
-  Nel sito diventa una carta da esplorare, nel PDF una carta stampata, sempre con la dicitura «© OpenStreetMap contributors».
+Le **immagini tue** (foto, disegni, schemi) si caricano invece nella sezione **Immagini caricate da te**, con autore, licenza e fonte, e una descrizione per chi non vede l'immagine.
+
+Per le **immagini da satellite** Copernicus Sentinel-2 chiedi ai curatori: le preparano con uno strumento della piattaforma, già ritagliate sul luogo e con la dicitura richiesta da Copernicus.
 
 ## Usare testi di Wikipedia
 

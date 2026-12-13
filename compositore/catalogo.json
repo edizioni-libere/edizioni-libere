@@ -1,6 +1,6 @@
 {
   "generato": "2026-12-13",
-  "commit": "8f4cae2",
+  "commit": "e3ccf3a",
   "ordini": [
     {
       "id": "primaria",
@@ -3334,6 +3334,132 @@
       ]
     },
     {
+      "id": "geografia/osservare-la-terra",
+      "disciplina": "geografia",
+      "titolo": "Guardare la Terra dallo spazio",
+      "descrizione": "I satelliti Copernicus Sentinel-2, le immagini a colori naturali e a falsi colori, come si leggono e dove si trovano.",
+      "prerequisiti": [
+        "geografia/orientamento-carte"
+      ],
+      "varianti": [
+        {
+          "contenuto": "variante",
+          "modulo": "osservare-la-terra",
+          "variante": "base",
+          "titolo": "Guardare la Terra dallo spazio",
+          "descrizione": "Versione di riferimento del modulo.",
+          "discipline": [
+            "geografia",
+            "scienze"
+          ],
+          "ordine": "secondaria-1",
+          "classe": [
+            1
+          ],
+          "lingua": "it",
+          "durata_ore": 4,
+          "profilo": "base",
+          "autori": [
+            "Federico Gianoli"
+          ],
+          "licenza": "CC-BY-SA-4.0",
+          "codici": [
+            "GEO-S1.T1",
+            "GEO-S1.ORI",
+            "GEO-S1.LIN",
+            "GEO-S1.K3"
+          ],
+          "prerequisiti": [
+            "geografia/orientamento-carte"
+          ]
+        }
+      ],
+      "approfondimenti": [],
+      "testi": [],
+      "esercizi": [
+        {
+          "id": "falsi-colori-scelta",
+          "titolo": "Di che colore sono i boschi?",
+          "tipo": "scelta-multipla",
+          "classe": [
+            1
+          ]
+        },
+        {
+          "id": "pixel-campo",
+          "titolo": "Quanti pixel per un campo da calcio?",
+          "tipo": "problema",
+          "classe": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geografia/rilievi-italia",
+      "disciplina": "geografia",
+      "titolo": "Montagne, colline e pianure d'Italia",
+      "descrizione": "Come è fatto il territorio italiano, quanta parte è montagna, collina e pianura e dove vivono gli abitanti.",
+      "prerequisiti": [
+        "geografia/orientamento-carte"
+      ],
+      "varianti": [
+        {
+          "contenuto": "variante",
+          "modulo": "rilievi-italia",
+          "variante": "base",
+          "titolo": "Montagne, colline e pianure d'Italia",
+          "descrizione": "Versione di riferimento del modulo.",
+          "discipline": [
+            "geografia"
+          ],
+          "ordine": "secondaria-1",
+          "classe": [
+            1
+          ],
+          "lingua": "it",
+          "durata_ore": 5,
+          "profilo": "base",
+          "autori": [
+            "Federico Gianoli"
+          ],
+          "licenza": "CC-BY-SA-4.0",
+          "codici": [
+            "GEO-S1.T1",
+            "GEO-S1.T2",
+            "GEO-S1.PAE",
+            "GEO-S1.LIN",
+            "GEO-S1.K1",
+            "GEO-S1.K3",
+            "GEO-S1.K7"
+          ],
+          "prerequisiti": [
+            "geografia/orientamento-carte"
+          ]
+        }
+      ],
+      "approfondimenti": [],
+      "testi": [],
+      "esercizi": [
+        {
+          "id": "dove-vive-aperta",
+          "titolo": "Perché in pianura?",
+          "tipo": "aperta",
+          "classe": [
+            1
+          ]
+        },
+        {
+          "id": "zone-scelta",
+          "titolo": "La zona più estesa",
+          "tipo": "scelta-multipla",
+          "classe": [
+            1
+          ]
+        }
+      ]
+    },
+    {
       "id": "geografia/paesaggio-pianura",
       "disciplina": "geografia",
       "titolo": "Il paesaggio di pianura",
@@ -3467,6 +3593,84 @@
       ],
       "testi": [],
       "esercizi": []
+    },
+    {
+      "id": "geografia/fiumi-italia",
+      "disciplina": "geografia",
+      "titolo": "Il Po e i fiumi d'Italia",
+      "descrizione": "Le parti di un fiume, il bacino idrografico, il Po, le sue piene e il delta visto dai satelliti Sentinel-2.",
+      "prerequisiti": [
+        "geografia/orientamento-carte",
+        "geografia/osservare-la-terra"
+      ],
+      "varianti": [
+        {
+          "contenuto": "variante",
+          "modulo": "fiumi-italia",
+          "variante": "base",
+          "titolo": "Il Po e i fiumi d'Italia",
+          "descrizione": "Versione di riferimento del modulo.",
+          "discipline": [
+            "geografia"
+          ],
+          "ordine": "secondaria-1",
+          "classe": [
+            1
+          ],
+          "lingua": "it",
+          "durata_ore": 6,
+          "profilo": "base",
+          "autori": [
+            "Federico Gianoli"
+          ],
+          "licenza": "CC-BY-SA-4.0",
+          "codici": [
+            "GEO-S1.T2",
+            "GEO-S1.T3",
+            "GEO-S1.PAE",
+            "GEO-S1.REL",
+            "GEO-S1.LIN",
+            "GEO-S1.K2",
+            "GEO-S1.K4",
+            "GEO-S1.K5"
+          ],
+          "prerequisiti": [
+            "geografia/orientamento-carte",
+            "geografia/osservare-la-terra"
+          ],
+          "testi_esterni": [
+            {
+              "titolo": "Delta del Po",
+              "url": "https://it.wikipedia.org/wiki/Delta_del_Po",
+              "revisione": "https://it.wikipedia.org/w/index.php?title=Delta_del_Po&oldid=149538934",
+              "sito": "Wikipedia",
+              "autori": "Autori di Wikipedia",
+              "licenza": "CC-BY-SA-4.0",
+              "modifiche": "elenco dei rami del delta ridotto e riscritto per la classe prima"
+            }
+          ]
+        }
+      ],
+      "approfondimenti": [],
+      "testi": [],
+      "esercizi": [
+        {
+          "id": "parti-fiume-completa",
+          "titolo": "Le parti di un fiume",
+          "tipo": "completamento",
+          "classe": [
+            1
+          ]
+        },
+        {
+          "id": "taglio-vero-falso",
+          "titolo": "Il Taglio di Porto Viro",
+          "tipo": "vero-falso",
+          "classe": [
+            1
+          ]
+        }
+      ]
     },
     {
       "id": "geografia/clima-che-cambia",

@@ -212,7 +212,7 @@ def elenco_libri(libri: list[dict]) -> str:
             f'<td class="formati">{formati}</td></tr>')
     corpo = f"""<div class="pagina"><div class="wrap" style="display:block">
 <h1>I libri delle classi</h1>
-<p class="articolo" style="margin:-12px 0 0">Ogni libro è stato composto da un docente per la propria classe. Si leggono online o si scaricano, e si possono stampare e riusare citando autori e fonte.</p>
+<p class="articolo" style="margin:-12px 0 0">Ogni libro è stato composto da un docente per la propria classe. Si leggono online o si scaricano, e si possono stampare e riusare citando autori e fonte. Il <a href="piano-geografia-medie/">piano del libro di geografia per le medie</a> mostra i capitoli già scritti e quelli da scrivere.</p>
 <table class="libri"><thead><tr><th>Libro</th><th>Classe</th><th>Scuola e docente</th><th>Scarica</th></tr></thead>
 <tbody>{"".join(righe)}</tbody></table>
 </div></div>"""
@@ -319,6 +319,11 @@ def main() -> None:
     shutil.copytree(ROOT / "stile", SITO / "stile", ignore=shutil.ignore_patterns("*.ttf", "*.otf", "lettura.*", "slide.css"))
     (SITO / "index.html").write_text(home(libri, indice, md), encoding="utf-8")
     (SITO / "manifesto" / "index.html").write_text(manifesto(md), encoding="utf-8")
+    (SITO / "libri" / "piano-geografia-medie").mkdir(parents=True, exist_ok=True)
+    piano = (ROOT / "docs" / "libro-geografia-medie.md").read_text(encoding="utf-8")
+    (SITO / "libri" / "piano-geografia-medie" / "index.html").write_text(
+        pagina_md(piano, "Piano del libro di geografia per le medie — Edizioni Libere", "Indice dei tre anni del libro di geografia.", "libri/").replace('href="../', 'href="../../').replace('src="../', 'src="../../'),
+        encoding="utf-8")
     guida = (ROOT / "docs" / "guida-docenti.md").read_text(encoding="utf-8")
     (SITO / "guida" / "index.html").write_text(pagina_md(guida, "Guida per i docenti — Edizioni Libere",
                                                          "Come scrivere e pubblicare su Edizioni Libere senza conoscere Git.", "guida/"), encoding="utf-8")

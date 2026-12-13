@@ -17,6 +17,7 @@ import json
 import re
 import shutil
 import subprocess
+import urllib.parse
 import sys
 from datetime import date
 from pathlib import Path
@@ -65,11 +66,35 @@ def _date_in_testo(x):
     return x
 
 
+COMMONS_IN_TESTO = re.compile(r'!\[([^\]]*)\]\(commons:([^)\s]+)\)(\{[^}]*\})?')
+
+
+def immagini_commons_nel_testo(meta: dict, testo: str) -> str:
+    """![didascalia](commons:indirizzo){fig-alt="descrizione"} scritto nel testo dall'area docenti:
+    aggiunge l'immagine all'elenco dei crediti e la rimanda alla copia scaricata da Commons."""
+    def sostituisci(m: re.Match) -> str:
+        didascalia, rif, attr = m.group(1), m.group(2), m.group(3) or ""
+        titolo = connettori.titolo_commons(rif)
+        nome = re.sub(r"[^a-z0-9.-]+", "-", titolo.split(":", 1)[1].lower()).strip("-")
+        try:  # la copia ridotta può avere un formato diverso dall'originale (per esempio SVG -> PNG)
+            est = Path(urllib.parse.urlparse(connettori.commons(rif)["url"]).path).suffix.lower()
+            nome = str(Path(nome).with_suffix(est)) if est else nome
+        except connettori.ErroreConnettore:
+            pass
+        alt = re.search(r'fig-alt="([^"]*)"', attr)
+        immagini = meta.setdefault("immagini", [])
+        if not any(Path(i.get("file", "")).name == nome for i in immagini):
+            immagini.append({"file": f"../immagini/{nome}", "alt": alt.group(1) if alt else didascalia, "commons": rif})
+        return f"![{didascalia}](../immagini/{nome}){attr}"
+    return COMMONS_IN_TESTO.sub(sostituisci, testo)
+
+
 def leggi_variante(path: Path) -> tuple[dict, str]:
     m = FM.match(path.read_text(encoding="utf-8"))
     if not m:
         raise Errore(f"{path.relative_to(ROOT)}: manca il blocco di metadati YAML iniziale")
     meta = _date_in_testo(yaml.safe_load(m.group(1)) or {})
+    testo = immagini_commons_nel_testo(meta, m.group(2))
     for i in meta.get("immagini", []):  # crediti delle immagini di Commons, se già noti
         if "commons" in i:
             try:
@@ -80,7 +105,7 @@ def leggi_variante(path: Path) -> tuple[dict, str]:
                 i.setdefault("autore", info["autore"])
                 i.setdefault("licenza", info["licenza"])
                 i.setdefault("fonte", info["pagina"])
-    return meta, m.group(2)
+    return meta, testo
 
 
 # ---------------------------------------------------------------- fonti in stile Wikipedia
@@ -448,6 +473,27 @@ def opzioni(coppie):
     return [{"label": l, "value": v} for v, l in coppie]
 
 
+def opzioni_codici(mappe: dict, disciplina: str) -> list[dict]:
+    """Codici delle Indicazioni descritti a parole, nell'ordine del testo ufficiale."""
+    nomi_ordine = {"primaria": "Primaria", "secondaria-1": "Secondaria I grado", "secondaria-2": "Secondaria II grado"}
+    out = []
+    for m in sorted((m for m in mappe.values() if m["disciplina"] == disciplina), key=lambda m: m["ordine"]):
+        o = nomi_ordine.get(m["ordine"], m["ordine"])
+        n = {"traguardo": 0, "conoscenza": 0}
+        for k, v in m["codici"].items():
+            t = v["testo"]
+            if v["tipo"] in n:
+                n[v["tipo"]] += 1
+                tipo = "Traguardo" if v["tipo"] == "traguardo" else "Conoscenze"
+                etichetta = f"{o} · {tipo} {n[v['tipo']]}: {t[:110]}{'…' if len(t) > 110 else ''}"
+            else:
+                entro = f", fine classe {v['entro_classe']}ª" if v.get("entro_classe") else ""
+                voci = f" ({len(v['voci'])} obiettivi)" if v.get("voci") else ""
+                etichetta = f"{o} · Obiettivi{entro} · {t[:110]}{voci}"
+            out.append({"label": f"{etichetta}  [{k}]", "value": k})
+    return out
+
+
 def genera_cms(catalogo: dict, mappe: dict, codici: dict) -> Path:
     base = yaml.safe_load((ROOT / "admin" / "config.base.yml").read_text(encoding="utf-8"))
     ordini = opzioni((o["id"], o["nome"]) for o in INDICE["ordini"])
@@ -502,8 +548,7 @@ def genera_cms(catalogo: dict, mappe: dict, codici: dict) -> Path:
         moduli_d = opzioni((m["_dir"].name, m["titolo"]) for mid, m in sorted(catalogo.items()) if m["disciplina"] == d["id"])
         if not moduli_d:
             continue  # la collezione compare quando esiste il primo modulo (creato dai curatori)
-        codici_d = opzioni((k, f"{k} — {v['testo'][:90]}") for k, (cid, v) in sorted(codici.items())
-                           if mappe[cid]["disciplina"] == d["id"])
+        codici_d = opzioni_codici(mappe, d["id"])
         collezioni.append({
             "name": d["id"], "label": d["nome"], "label_singular": f"variante di {d['nome'].lower()}",
             "folder": f"moduli/{d['id']}", "path": "{{modulo}}/varianti/{{variante}}",
@@ -516,45 +561,47 @@ def genera_cms(catalogo: dict, mappe: dict, codici: dict) -> Path:
             "view_groups": [{"label": "Modulo", "field": "modulo"}],
             "fields": [
                 {"label": "Contenuto", "name": "contenuto", "widget": "hidden", "default": "variante"},
-                {"label": "Modulo", "name": "modulo", "widget": "select", "options": moduli_d,
-                 "hint": "Un nuovo modulo lo creano i curatori: chiedilo con una segnalazione."},
-                {"label": "Nome della variante", "name": "variante", "widget": "string",
-                 "pattern": ["^[a-z0-9-]+$", "Solo minuscole, numeri e trattini (es. locale-vicenza)"]},
+                {"label": "Licenza", "name": "licenza", "widget": "hidden", "default": "CC-BY-SA-4.0"},
+                {"label": "Argomento", "name": "modulo", "widget": "select", "options": moduli_d,
+                 "hint": "L'argomento (il modulo) a cui appartiene questa versione. Un argomento nuovo lo aprono i curatori: chiedilo con una segnalazione."},
+                {"label": "Che versione stai scrivendo?", "name": "profilo", "widget": "select", "options": profili, "default": "base"},
                 {"label": "Titolo", "name": "titolo", "widget": "string"},
-                {"label": "Descrizione breve", "name": "descrizione", "widget": "string", "required": False},
-                {"label": "Discipline", "name": "discipline", "widget": "select", "multiple": True, "options": discipline,
-                 "default": [d["id"]], "hint": f"La prima deve essere {d['nome']}; aggiungine altre se il modulo è interdisciplinare."},
-                {"label": "Ordine di scuola", "name": "ordine", "widget": "select", "options": ordini},
-                {"label": "Classi", "name": "classe", "widget": "select", "multiple": True,
+                {"label": "Per quali classi", "name": "classe", "widget": "select", "multiple": True, "default": [1],
                  "options": [{"label": f"{i}ª", "value": i} for i in range(1, 6)]},
-                {"label": "Lingua", "name": "lingua", "widget": "select", "default": "it",
-                 "options": opzioni([("it", "Italiano"), ("en", "Inglese"), ("fr", "Francese"), ("de", "Tedesco"), ("es", "Spagnolo")])},
-                {"label": "Durata (ore)", "name": "durata_ore", "widget": "number", "value_type": "float", "min": 0.5},
-                {"label": "Profilo", "name": "profilo", "widget": "select", "options": profili},
-                {"label": "Luogo (solo varianti locali)", "name": "luogo", "widget": "string", "required": False},
-                {"label": "Autori", "name": "autori", "widget": "list", "field": {"label": "Autore", "name": "autore", "widget": "string"}},
-                {"label": "Licenza del testo", "name": "licenza", "widget": "select", "default": "CC-BY-SA-4.0",
-                 "options": opzioni([("CC-BY-SA-4.0", "CC BY-SA 4.0")]),
-                 "hint": "Tutti i testi di Edizioni Libere sono in CC BY-SA 4.0: non inserire brani di testi non liberi."},
-                campo_esterni,
-                {"label": "Codici delle Indicazioni nazionali", "name": "codici", "widget": "select", "multiple": True,
-                 "options": codici_d, "hint": "Traguardi (T), obiettivi per nucleo e conoscenze (K) che la variante sviluppa."},
-                {"label": "Prerequisiti", "name": "prerequisiti", "widget": "select", "multiple": True, "required": False, "options": tutti_moduli},
-                {"label": "Deriva da (disciplina/modulo/variante)", "name": "deriva_da", "widget": "string", "required": False},
-                {"label": "Immagini e crediti", "name": "immagini", "widget": "list", "required": False,
-                 "hint": f"Ogni immagine usata nel testo va caricata qui con i crediti. Massimo {MAX_IMG_KB} KB; formati SVG, WebP, PNG, JPG.",
+                {"label": "Testo", "name": "body", "widget": "markdown",
+                 "hint": "Usa i pulsanti + dell'editor per inserire una carta, un'immagine da Wikimedia Commons o un riquadro. "
+                         "Per una nota scrivi [^identificativo] e aggiungi la fonte qui sotto."},
+                {"label": "Fonti", "name": "fonti", "widget": "list", "required": False, "summary": "{{fields.id}} — {{fields.titolo}}",
+                 "label_singular": "fonte",
+                 "hint": "Ogni dato o affermazione non ovvia va richiamato nel testo con [^identificativo]. Le note vengono scritte come su Wikipedia.",
+                 "fields": campi_fonte},
+                {"label": "Traguardi e obiettivi delle Indicazioni nazionali", "name": "codici", "widget": "select", "multiple": True,
+                 "options": codici_d, "hint": "Scegli i traguardi, gli obiettivi e le conoscenze che il testo sviluppa. Il testo completo è in edizionilibere.eu/indicazioni."},
+                {"label": "Immagini caricate da te", "name": "immagini", "widget": "list", "required": False, "label_singular": "immagine",
+                 "hint": f"Le immagini di Wikimedia Commons non vanno qui: usa il pulsante nell'editor. Qui carichi foto e disegni tuoi o presi altrove, con i crediti. Massimo {MAX_IMG_KB} KB; formati SVG, WebP, PNG, JPG.",
                  "summary": "{{fields.file}}",
                  "fields": [
                      {"label": "File", "name": "file", "widget": "image"},
-                     {"label": "Testo alternativo (per chi non vede l'immagine)", "name": "alt", "widget": "string"},
+                     {"label": "Descrizione per chi non vede l'immagine", "name": "alt", "widget": "string"},
                      {"label": "Autore", "name": "autore", "widget": "string"},
-                     {"label": "Licenza", "name": "licenza", "widget": "select", "options": licenze_img},
+                     {"label": "Licenza", "name": "licenza", "widget": "select", "options": licenze_img, "default": "propria-CC-BY-SA-4.0"},
                      {"label": "Fonte (link o descrizione)", "name": "fonte", "widget": "string"},
                  ]},
-                {"label": "Fonti", "name": "fonti", "widget": "list", "required": False, "summary": "{{fields.id}} — {{fields.titolo}}",
-                 "hint": "Ogni dato o affermazione non ovvia va richiamato nel testo con [^identificativo]. Le note vengono scritte come su Wikipedia.",
-                 "fields": campi_fonte},
-                {"label": "Testo", "name": "body", "widget": "markdown"},
+                campo_esterni,
+                {"label": "Autori", "name": "autori", "widget": "list", "field": {"label": "Autore", "name": "autore", "widget": "string"}},
+                {"label": "Nome breve della versione", "name": "variante", "widget": "string",
+                 "pattern": ["^[a-z0-9-]+$", "Solo minuscole, numeri e trattini (es. locale-vicenza)"],
+                 "hint": "Diventa il nome del file: per esempio semplificata, locale-vicenza, clil-en."},
+                {"label": "Descrizione breve", "name": "descrizione", "widget": "string", "required": False},
+                {"label": "Ordine di scuola", "name": "ordine", "widget": "select", "options": ordini, "default": "secondaria-1"},
+                {"label": "Durata (ore)", "name": "durata_ore", "widget": "number", "value_type": "float", "min": 0.5, "default": 4},
+                {"label": "Lingua", "name": "lingua", "widget": "select", "default": "it",
+                 "options": opzioni([("it", "Italiano"), ("en", "Inglese"), ("fr", "Francese"), ("de", "Tedesco"), ("es", "Spagnolo")])},
+                {"label": "Luogo (solo versioni locali)", "name": "luogo", "widget": "string", "required": False},
+                {"label": "Discipline", "name": "discipline", "widget": "select", "multiple": True, "options": discipline,
+                 "default": [d["id"]], "hint": f"La prima deve essere {d['nome']}; aggiungine altre se il testo è interdisciplinare."},
+                {"label": "Argomenti da conoscere prima", "name": "prerequisiti", "widget": "select", "multiple": True, "required": False, "options": tutti_moduli},
+                {"label": "Deriva dalla versione (disciplina/modulo/versione)", "name": "deriva_da", "widget": "string", "required": False},
             ],
         })
         collezioni += collezioni_extra(d, moduli_d, discipline, ordini, codici_d, campi_fonte, licenze_img, campo_esterni)
@@ -624,7 +671,7 @@ def collezioni_extra(d, moduli_d, discipline, ordini, codici_d, campi_fonte, lic
         {"label": "Classi", "name": "classe", "widget": "select", "multiple": True,
          "options": [{"label": f"{i}ª", "value": i} for i in range(1, 6)]},
         {"label": "Autori", "name": "autori", "widget": "list", "field": {"label": "Autore", "name": "autore", "widget": "string"}},
-        {"label": "Licenza", "name": "licenza", "widget": "select", "default": "CC-BY-SA-4.0", "options": [{"label": "CC BY-SA 4.0", "value": "CC-BY-SA-4.0"}]},
+        {"label": "Licenza", "name": "licenza", "widget": "hidden", "default": "CC-BY-SA-4.0"},
         campo_esterni,
         {"label": "Codici delle Indicazioni nazionali", "name": "codici", "widget": "select", "multiple": True,
          "required": False, "options": codici_d},
