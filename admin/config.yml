@@ -3,7 +3,7 @@ backend:
   name: github
   repo: edizioni-libere/edizioni-libere
   branch: main
-  base_url: https://sveltia-cms-auth.ESEMPIO.workers.dev
+  base_url: https://sveltia-cms-auth.fritz4.workers.dev
   open_authoring: true
   commit_messages:
     create: 'Nuova voce in {{collection}}: {{slug}}'

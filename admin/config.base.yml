@@ -6,7 +6,7 @@ backend:
   name: github
   repo: edizioni-libere/edizioni-libere          # DA CAMBIARE: organizzazione/repository su GitHub
   branch: main
-  base_url: https://sveltia-cms-auth.ESEMPIO.workers.dev   # DA CAMBIARE: indirizzo del Worker Cloudflare
+  base_url: https://sveltia-cms-auth.fritz4.workers.dev
   open_authoring: true                          # chi non ha accesso in scrittura lavora su un fork automatico
   commit_messages:
     create: "Nuova voce in {{collection}}: {{slug}}"
