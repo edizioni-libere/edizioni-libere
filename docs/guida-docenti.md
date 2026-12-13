@@ -73,6 +73,14 @@ I testi di manuali, giornali e siti protetti non si copiano, nemmeno a pezzi: si
 
 La sezione [Narrativa](https://edizionilibere.eu/narrativa/) usa lo stesso sistema per romanzi e racconti scritti da più autori, anche con la classe. Nell'area docenti, **Opere di narrativa** apre un'opera nuova; ogni opera ha poi una sua raccolta in cui scrivere le stesure dei capitoli. Più persone possono scrivere lo stesso capitolo: tutte le stesure restano leggibili e i curatori scelgono quella dell'edizione principale.
 
+## Altri libri liberi da cui attingere
+
+Tre progetti usano licenze compatibili con la nostra. I loro testi si possono adattare e inserire in un capitolo, citando autori e fonte nel campo «Testi di altri adattati».
+
+- [Matematica Libera](https://www.matematicalibera.it/): manuale di matematica per le superiori, scritto a più mani; prosegue [Matematica Dolce](https://www.matematicadolce.eu/), che era in CC BY-SA 3.0. Verifica la licenza dell'edizione che usi.
+- [Wikibooks](https://it.wikibooks.org/): libri di testo e manuali liberi.
+- [Wikiversità](https://it.wikiversity.org/): lezioni e materiali didattici liberi.
+
 ## Se qualcosa non funziona
 
 - **La pagina resta bianca o chiede di nuovo l'accesso**: esci, ricarica la pagina e accedi di nuovo.

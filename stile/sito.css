@@ -226,3 +226,9 @@ a:hover { text-decoration-thickness: 2px }
 .versione-testo .callout, .versione-testo .riquadro { border-left: 4px solid var(--prato); padding: 4px 0 4px 16px; margin: 20px 0 }
 .versione-testo .footnotes { font-size: 15px; color: var(--grafite); border-top: 1px solid var(--riga); margin-top: 40px }
 .versione-pag { padding-top: 0 }
+
+/* altri libri liberi */
+.amici { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 32px }
+.amici li { border-top: 2px solid var(--inchiostro); padding: 12px 0 16px }
+.amici li > a { font: 650 21px/1.2 var(--titoli); color: var(--inchiostro) }
+.amici span { display: block; margin-top: 6px; color: var(--grafite); font-size: 16px }

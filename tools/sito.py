@@ -180,6 +180,18 @@ def home(libri: list[dict], indice: dict, md: str) -> str:
 </div>
 </section>
 
+<section class="sezione" aria-labelledby="amici">
+<div class="wrap">
+<h2 id="amici">Altri libri liberi</h2>
+<p class="sotto">Progetti con la nostra stessa idea di scuola: testi scritti dai docenti, con licenza libera. I loro testi in CC BY-SA si possono riusare anche qui, citando gli autori.</p>
+<ul class="amici">
+  <li><a href="https://www.matematicalibera.it/">Matematica Libera</a><span>Manuale di matematica per le superiori, scritto a più mani. Prosegue <a href="https://www.matematicadolce.eu/">Matematica Dolce</a>.</span></li>
+  <li><a href="https://it.wikibooks.org/">Wikibooks</a><span>Libri di testo e manuali liberi, scritti in collaborazione.</span></li>
+  <li><a href="https://it.wikiversity.org/">Wikiversità</a><span>Lezioni e materiali didattici liberi, per ogni età.</span></li>
+</ul>
+</div>
+</section>
+
 <section class="sezione partecipa" aria-labelledby="part">
 <div class="wrap">
 <div>
