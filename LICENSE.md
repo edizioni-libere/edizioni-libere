@@ -15,7 +15,7 @@ CC BY 4.0 o CC BY-SA 4.0). Un'immagine in CC BY-SA resta in CC BY-SA anche dentr
 
 ## Caratteri
 
-I caratteri in `stile/font/` (Atkinson Hyperlegible e OpenDyslexic) sono distribuiti con licenza
+I caratteri in `stile/font/` (Atkinson Hyperlegible, OpenDyslexic e Bricolage Grotesque) sono distribuiti con licenza
 **SIL Open Font License 1.1**: vedi i file `OFL.txt` nelle rispettive cartelle.
 
 ## Codice

@@ -1,0 +1,16 @@
+/* Veste dei libri: stessi caratteri e colori del sito. Il pannello di lettura può sostituire il carattere del testo. */
+:root { --el-inchiostro: #16212b; --el-lavagna: #1f5f73; --el-riga: #cfd8e1; --bs-link-color: #1f5f73; --bs-link-color-rgb: 31, 95, 115; --bs-link-hover-color: #16212b; }
+h1, h2, h3, h4, .title, .quarto-title .title, .sidebar-title, .chapter-title { font-family: "Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, sans-serif; letter-spacing: -0.015em; }
+h1.title, .quarto-title .title { font-weight: 720; font-stretch: 88%; letter-spacing: -0.02em; }
+h2 { font-weight: 680; border-bottom: 0; }
+.sidebar-title { font-weight: 700; color: var(--el-inchiostro); }
+#quarto-sidebar .sidebar-item a.active { color: var(--el-inchiostro); font-weight: 700; box-shadow: inset 3px 0 0 #c8361f; padding-left: 8px; }
+.navbar { background: #fff !important; border-bottom: 1px solid var(--el-riga); }
+a { text-underline-offset: .18em; }
+.sidebar-logo { max-width: 52px; height: auto; }
+.sidebar-header .sidebar-title, #quarto-sidebar .sidebar-title { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 1.35rem; line-height: 1.1; }
+#TOC .nav-link, #TOC a, .nav-page a { color: var(--el-lavagna); }
+#TOC .nav-link.active { color: var(--el-inchiostro); border-left-color: #c8361f; }
+.el-scarica a, .el-scheda a, a.el-scheda { border-radius: 6px !important; }
+h1 { font-weight: 700; font-stretch: 90%; }
+#quarto-sidebar .sidebar-title, .sidebar-header .sidebar-title { font-weight: 700; font-stretch: 92%; }

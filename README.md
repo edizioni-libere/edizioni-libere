@@ -107,11 +107,12 @@ Il motore numera le note e le scrive come su Wikipedia. Una nota senza fonte o u
 ## Per chi gestisce il progetto
 
 ```bash
-pip install pyyaml jsonschema cairosvg quarto-cli
+pip install pyyaml jsonschema cairosvg markdown quarto-cli
 python tools/componi.py valida      # curricoli, moduli, varianti, fonti, immagini, libri
 python tools/componi.py cms         # rigenera admin/config.yml dopo nuove discipline, moduli o codici
 python tools/componi.py catalogo    # aggiorna il compositore web
 python tools/componi.py libro manifest/*.yaml
+python tools/sito.py                # sito pubblico in sito/: pagina iniziale, libri, compositore, manifesto
 ```
 
 I PDF si generano con Typst, incluso in Quarto: non serve installare LaTeX. La messa in linea (GitHub Pages + login dell'area docenti) è in [docs/messa-in-linea.md](docs/messa-in-linea.md).

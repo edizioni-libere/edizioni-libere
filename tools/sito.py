@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""Costruisce il sito pubblico di Edizioni Libere nella cartella sito/.
+
+    python tools/sito.py            dopo `python tools/componi.py libro manifest/*.yaml`
+
+Pagine: iniziale (scaffale dei libri, come funziona, manifesto in breve), manifesto completo,
+elenco dei libri, compositore, area docenti. I libri composti sono presi da build/<id>/_libro.
+"""
+from __future__ import annotations
+
+import html
+import re
+import shutil
+from pathlib import Path
+
+import markdown
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+SITO = ROOT / "sito"
+REPO = "https://github.com/edizioni-libere/edizioni-libere"
+
+# colore del dorso per disciplina (contrasto AA con testo bianco)
+COLORI = {
+    "geografia": "#1f5f73", "storia": "#8b3a2b", "scienze": "#4a7336", "educazione-civica": "#8a5a0b",
+    "italiano": "#2f3e8f", "latino": "#6b3f7a", "greco": "#24655f", "filosofia": "#3c4650",
+}
+
+MENU = [("", "Inizio"), ("libri/", "Libri"), ("componi/", "Componi"), ("manifesto/", "Manifesto"), ("admin/", "Area docenti")]
+
+e = html.escape
+
+
+def testata(attiva: str, radice: str) -> str:
+    voci = "".join(
+        f'<li><a href="{radice}{href or "./"}"{" aria-current=page" if href == attiva else ""}>{nome}</a></li>'
+        for href, nome in MENU[1:])
+    return (f'<a class="salta" href="#contenuto">Vai al contenuto</a>\n'
+            f'<header class="testata"><div class="wrap">'
+            f'<a class="marchio" href="{radice or "./"}"><img src="{radice}stile/logo-marchio.svg" alt="" width="40" height="40">Edizioni Libere</a>'
+            f'<nav aria-label="Sezioni del sito"><ul class="menu">{voci}</ul></nav></div></header>\n')
+
+
+def piede(radice: str) -> str:
+    return (f'<footer class="piede"><div class="wrap">'
+            f'<div><p>I testi sono in <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>, '
+            f'il codice in licenza MIT, i caratteri in SIL OFL.</p>'
+            f'<p>Ogni libro indica autori, fonti e licenze di ogni capitolo e immagine.</p></div>'
+            f'<div><p><a href="{radice}manifesto/">Manifesto</a></p><p><a href="{REPO}">Il progetto su GitHub</a></p>'
+            f'<p><a href="{REPO}/blob/main/CONTRIBUTING.md">Come contribuire</a></p></div>'
+            f'</div></footer>\n')
+
+
+def pagina(titolo: str, descrizione: str, corpo: str, attiva: str, radice: str) -> str:
+    return f"""<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(titolo)}</title>
+<meta name="description" content="{e(descrizione)}">
+<link rel="icon" href="{radice}stile/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{radice}stile/font.css">
+<link rel="stylesheet" href="{radice}stile/sito.css">
+</head>
+<body>
+{testata(attiva, radice)}<main id="contenuto">
+{corpo}
+</main>
+{piede(radice)}</body>
+</html>
+"""
+
+
+def leggi_libri(indice: dict) -> list[dict]:
+    nomi = {d["id"]: d["nome"] for d in indice["discipline"]}
+    libri = []
+    for f in sorted((ROOT / "manifest").glob("*.yaml")):
+        m = yaml.safe_load(f.read_text(encoding="utf-8"))
+        cartella = ROOT / "build" / m["id"] / "_libro"
+        if not cartella.is_dir():
+            continue
+        capitoli = sum(len(p.get("moduli", [])) for p in m.get("parti", []))
+        scarica = cartella / "scarica"
+        formati = [(n, f"scarica/{p}") for n, p in [("PDF", "libro.pdf"), ("PDF alta leggibilità", "libro-alta-leggibilita.pdf"),
+                                                    ("EPUB", "libro.epub"), ("Eserciziario", "eserciziario.pdf")]
+                   if (scarica / p).exists()]
+        libri.append({"id": m["id"], "libro": m["libro"], "disciplina": m["disciplina"],
+                      "nome_disciplina": nomi.get(m["disciplina"], m["disciplina"]),
+                      "capitoli": capitoli, "formati": formati, "cartella": cartella})
+    return libri
+
+
+def descrizione_libro(b: dict) -> str:
+    L = b["libro"]
+    return f'{L["titolo"]}, classe {L.get("classe", "")}, anno scolastico {L.get("anno_scolastico", "")}'
+
+
+def scaffale(libri: list[dict], indice: dict) -> str:
+    dorsi = []
+    for b in libri:
+        L = b["libro"]
+        n = b["capitoli"]
+        dorsi.append(
+            f'<a class="dorso" href="libri/{e(b["id"])}/" style="--colore:{COLORI.get(b["disciplina"], "#1f5f73")};'
+            f'--altezza:{min(250 + 18 * n, 340)}px;--spessore:{min(54 + 5 * n, 84)}px" aria-label="{e(descrizione_libro(b))}">'
+            f'<span class="titolo">{e(L["titolo"])}</span><span class="etichetta">{e(L.get("classe", ""))}</span></a>')
+    con_libri = {b["disciplina"] for b in libri}
+    altezze = [290, 262, 312, 276, 300, 254, 284, 268]
+    for i, d in enumerate(x for x in indice["discipline"] if x["id"] not in con_libri):
+        dorsi.append(f'<span class="dorso vuoto" style="--altezza:{altezze[i % len(altezze)]}px;--spessore:42px">'
+                     f'<span class="titolo">{e(d["nome"])}</span></span>')
+    return f'<div class="scaffale" role="list">{"".join(dorsi)}</div>'.replace('<a class="dorso"', '<a role="listitem" class="dorso"').replace(
+        '<span class="dorso vuoto"', '<span role="listitem" aria-label="in preparazione" class="dorso vuoto"')
+
+
+def principi(md: str) -> tuple[str, list[tuple[str, str]]]:
+    premessa = re.search(r"## Premessa\s+(.+?)\n\n", md, re.S).group(1).strip()
+    blocco = re.search(r"## Principi\s+(.+?)\n## ", md, re.S).group(1)
+    voci = re.findall(r"^\d+\.\s+\*\*(.+?)\*\*\s*(.*)$", blocco, re.M)
+    return premessa, voci
+
+
+def home(libri: list[dict], indice: dict, md: str) -> str:
+    premessa, voci = principi(md)
+    lista = "".join(f'<li><span class="n" aria-hidden="true">{i}</span><div><strong>{e(t)}</strong><br>{e(r)}</div></li>'
+                    for i, (t, r) in enumerate(voci, 1))
+    n = len(libri)
+    corpo = f"""<section class="apertura" aria-labelledby="titolo">
+<div class="wrap">
+<div class="testo">
+<h1 id="titolo">Libri di scuola liberi, scritti dai docenti.</h1>
+<p class="intro">Ogni classe ha la sua edizione: il docente sceglie gli argomenti e la versione più adatta ai suoi studenti, e il libro si genera per il web, in PDF e in EPUB. Si legge gratis, senza registrazione, e tutto è in CC BY 4.0.</p>
+<div class="pulsanti"><a class="pulsante pieno" href="componi/">Componi un libro</a><a class="pulsante" href="manifesto/">Leggi il manifesto</a></div>
+</div>
+<div>
+{scaffale(libri, indice)}
+<p class="didascalia">{"Un libro composto" if n == 1 else f"{n} libri composti"} finora. Le altre discipline sono in preparazione: <a href="{REPO}/blob/main/CONTRIBUTING.md">scrivile con noi</a>.</p>
+</div>
+</div>
+</section>
+
+<section class="sezione" aria-labelledby="come">
+<div class="wrap">
+<h2 id="come">Come nasce il libro di una classe</h2>
+<p class="sotto">Gli argomenti stanno in un catalogo comune, ognuno in più versioni. Il docente non riscrive nulla: sceglie e mette in ordine.</p>
+<ol class="passi">
+<li><h3>Scegli gli argomenti</h3><p>Dal catalogo della tua disciplina e della tua classe, con i traguardi delle Indicazioni nazionali che ciascuno sviluppa.</p></li>
+<li><h3>Scegli la versione</h3><p>Base, semplificata per BES e DSA, di approfondimento, legata al tuo territorio, in inglese CLIL o di laboratorio.</p></li>
+<li><h3>Aggiungi materiali</h3><p>Testi d'autore con traduzione a fronte, approfondimenti, esercizi con soluzioni e formule.</p></li>
+<li><h3>Scarica e usa</h3><p>Sito con strumenti di lettura, PDF del libro e di ogni capitolo, slide, eserciziari ed esercizi per Moodle.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="sezione" aria-labelledby="man">
+<div class="wrap manifesto-breve">
+<div>
+<h2 id="man">Il manifesto</h2>
+<p class="premessa">{e(premessa)}</p>
+<a class="pulsante" href="manifesto/">Leggi il manifesto completo</a>
+</div>
+<ol class="principi">{lista}</ol>
+</div>
+</section>
+
+<section class="sezione partecipa" aria-labelledby="part">
+<div class="wrap">
+<div>
+<h2 id="part">Insegni? Scrivi con noi.</h2>
+<p class="sotto">Entri nell'area docenti con un account GitHub e scrivi senza conoscere Git: una correzione, una nuova versione di un argomento, il libro della tua classe. Un revisore della disciplina rilegge ogni proposta prima che venga pubblicata.</p>
+</div>
+<div class="pulsanti"><a class="pulsante pieno" href="admin/">Entra nell'area docenti</a><a class="pulsante" href="{REPO}">Il progetto su GitHub</a></div>
+</div>
+</section>"""
+    return pagina("Edizioni Libere — libri di scuola liberi",
+                  "Libri di testo open access in CC BY 4.0, scritti e composti dai docenti: ogni classe ha la sua edizione.",
+                  corpo, "", "")
+
+
+def manifesto(md: str) -> str:
+    conv = markdown.Markdown(extensions=["tables", "toc", "sane_lists"],
+                             extension_configs={"toc": {"slugify": lambda t, s: re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")}})
+    corpo_md = re.sub(r"^# .+\n", "", md, count=1)
+    testo = conv.convert(corpo_md)
+    testo = testo.replace("<table>", '<div class="tabella"><table>').replace("</table>", "</table></div>")
+    voci = "".join(f'<li><a href="#{t["id"]}">{e(t["name"])}</a></li>' for t in conv.toc_tokens)
+    corpo = f"""<div class="pagina"><div class="wrap">
+<article class="articolo"><h1>Manifesto di Edizioni Libere</h1>
+{testo}
+</article>
+<nav class="indice" aria-labelledby="ind"><h2 id="ind">In questa pagina</h2><ol>{voci}</ol></nav>
+</div></div>"""
+    return pagina("Manifesto — Edizioni Libere", "Principi, licenze e regole sui contenuti di Edizioni Libere.", corpo, "manifesto/", "../")
+
+
+def elenco_libri(libri: list[dict]) -> str:
+    righe = []
+    for b in libri:
+        L = b["libro"]
+        formati = "".join(f'<a href="{e(b["id"])}/{p}">{n}</a>' for n, p in b["formati"])
+        righe.append(
+            f'<tr><td><a class="t" href="{e(b["id"])}/">{e(L["titolo"])}</a>'
+            f'<small><span class="disc" style="--colore:{COLORI.get(b["disciplina"], "#1f5f73")}" aria-hidden="true"></span>'
+            f'{e(b["nome_disciplina"])}, {b["capitoli"]} capitoli</small></td>'
+            f'<td>{e(L.get("classe", ""))}<small>{e(L.get("anno_scolastico", ""))}</small></td>'
+            f'<td>{e(L.get("scuola", ""))}<small>{e(L.get("docente", ""))}</small></td>'
+            f'<td class="formati">{formati}</td></tr>')
+    corpo = f"""<div class="pagina"><div class="wrap" style="display:block">
+<h1>I libri delle classi</h1>
+<p class="articolo" style="margin:-12px 0 0">Ogni libro è stato composto da un docente per la propria classe. Si leggono online o si scaricano, e si possono stampare e riusare citando autori e fonte.</p>
+<table class="libri"><thead><tr><th>Libro</th><th>Classe</th><th>Scuola e docente</th><th>Scarica</th></tr></thead>
+<tbody>{"".join(righe)}</tbody></table>
+</div></div>"""
+    return pagina("I libri delle classi — Edizioni Libere", "Elenco dei libri composti con Edizioni Libere.", corpo, "libri/", "../")
+
+
+def compositore() -> str:
+    src = (ROOT / "compositore" / "index.html").read_text(encoding="utf-8")
+    return src.replace("<!-- TESTATA -->", testata("componi/", "../"), 1).replace("<!-- PIEDE -->", piede("../"), 1)
+
+
+def main() -> None:
+    indice = yaml.safe_load((ROOT / "curricoli" / "indice.yaml").read_text(encoding="utf-8"))
+    md = (ROOT / "MANIFESTO.md").read_text(encoding="utf-8")
+    libri = leggi_libri(indice)
+    if not libri:
+        raise SystemExit("nessun libro composto in build/: lancia prima tools/componi.py libro")
+    if SITO.exists():
+        shutil.rmtree(SITO)
+    for sotto in ["libri", "manifesto", "componi", "admin"]:
+        (SITO / sotto).mkdir(parents=True)
+    shutil.copytree(ROOT / "stile", SITO / "stile", ignore=shutil.ignore_patterns("*.ttf", "*.otf", "lettura.*", "slide.css"))
+    (SITO / "index.html").write_text(home(libri, indice, md), encoding="utf-8")
+    (SITO / "manifesto" / "index.html").write_text(manifesto(md), encoding="utf-8")
+    (SITO / "libri" / "index.html").write_text(elenco_libri(libri), encoding="utf-8")
+    (SITO / "componi" / "index.html").write_text(compositore(), encoding="utf-8")
+    shutil.copy2(ROOT / "compositore" / "catalogo.json", SITO / "componi" / "catalogo.json")
+    for b in libri:
+        shutil.copytree(b["cartella"], SITO / "libri" / b["id"])
+    for f in ["index.html", "config.yml", "collezioni.js", "anteprima.css"]:
+        shutil.copy2(ROOT / "admin" / f, SITO / "admin" / f)
+    (SITO / "CNAME").write_text("edizionilibere.eu\n", encoding="utf-8")
+    print(f"Sito scritto in {SITO.relative_to(ROOT)}: {len(libri)} libri")
+
+
+if __name__ == "__main__":
+    main()

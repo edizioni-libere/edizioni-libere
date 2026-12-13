@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyyaml jsonschema cairosvg
+      - run: pip install pyyaml jsonschema cairosvg markdown
 
       - name: Valida curricoli, moduli, immagini e libri
         run: python tools/componi.py valida
@@ -38,24 +38,7 @@ jobs:
       - name: Prepara il sito
         run: |
           python tools/componi.py catalogo
-          mkdir -p sito/libri sito/admin
-          cp MANIFESTO.md sito/
-          echo "edizionilibere.eu" > sito/CNAME
-          cp admin/collezioni.js admin/anteprima.css sito/admin/
-          cp -r compositore/* sito/
-          cp admin/index.html admin/config.yml sito/admin/
-          for d in build/*/; do
-            [ -d "${d}_libro" ] && cp -r "${d}_libro" "sito/libri/$(basename "$d")"
-          done
-          test -n "$(ls sito/libri)"
-          python - <<'EOF'
-          import pathlib, html
-          libri = sorted(p.name for p in pathlib.Path("sito/libri").iterdir())
-          righe = "".join(f'<li><a href="{html.escape(n)}/">{html.escape(n)}</a></li>' for n in libri)
-          pathlib.Path("sito/libri/index.html").write_text(
-              f'<!doctype html><meta charset="utf-8"><title>Libri — Edizioni Libere</title><h1>Libri delle classi</h1><ul>{righe}</ul>',
-              encoding="utf-8")
-          EOF
+          python tools/sito.py
 
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'

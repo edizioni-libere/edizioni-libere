@@ -1097,7 +1097,7 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
     (out / "fonti-e-licenze.qmd").write_text("\n".join(col) + "\n", encoding="utf-8")
 
     formati_base = {
-        "html": {"theme": "cosmo", "toc": True, "css": ["stile/font.css", "stile/lettura.css"],
+        "html": {"theme": "cosmo", "toc": True, "css": ["stile/font.css", "stile/lettura.css", "stile/libro.css"],
                  "include-after-body": ["stile/lettura.html"]},
         "epub": {},
     }
