@@ -44,7 +44,10 @@ jobs:
           cp admin/collezioni.js admin/anteprima.css sito/admin/
           cp -r compositore/* sito/
           cp admin/index.html admin/config.yml sito/admin/
-          for d in build/*/; do cp -r "$d/_libro" "sito/libri/$(basename "$d")"; done
+          for d in build/*/; do
+            [ -d "${d}_libro" ] && cp -r "${d}_libro" "sito/libri/$(basename "$d")"
+          done
+          test -n "$(ls sito/libri)"
           python - <<'EOF'
           import pathlib, html
           libri = sorted(p.name for p in pathlib.Path("sito/libri").iterdir())
