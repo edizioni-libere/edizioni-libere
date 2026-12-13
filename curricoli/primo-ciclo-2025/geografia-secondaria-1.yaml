@@ -1,0 +1,43 @@
+# Mappa curricolare — Geografia, scuola secondaria di primo grado
+# Fonte: DM 9 dicembre 2025, n. 221 (GU Serie Generale n. 21 del 27/01/2026),
+#        Indicazioni nazionali per il curricolo della scuola dell'infanzia e del primo ciclo — sezione Geografia.
+# Le voci sono SINTESI PARAFRASATE con codici del progetto, non il testo ufficiale:
+# per i documenti di programmazione fa fede il testo in Gazzetta Ufficiale.
+#
+# Applicazione: dalla classe prima nell'a.s. 2026/27; le Indicazioni 2012 (DM 254/2012)
+# restano per le classi già avviate e cessano per la secondaria di I grado dall'a.s. 2028/29.
+
+id: primo-ciclo-2025/geografia-secondaria-1
+disciplina: geografia
+ordine: secondaria-1
+classi: [1, 2, 3]
+prefisso: GEO-S1
+riferimento:
+  norma: "DM 9 dicembre 2025, n. 221"
+  gazzetta: "GU Serie Generale n. 21 del 27 gennaio 2026"
+  in_vigore: "2026-02-11"
+  applicazione: "dalle classi prime, a.s. 2026/27"
+  concetti_chiave: [paesaggio, transcalarità, territorializzazione]
+
+codici:
+  # Traguardi: competenze attese al termine della classe terza
+  GEO-S1.T1: { tipo: traguardo, testo: "Collocarsi nello spazio come cittadini consapevoli, dalla scala locale a quella mondiale, padroneggiando i dati essenziali di geografia fisica e umana." }
+  GEO-S1.T2: { tipo: traguardo, testo: "Leggere e interpretare i paesaggi mediterranei ed europei e il rapporto tra società e ambiente." }
+  GEO-S1.T3: { tipo: traguardo, testo: "Analizzare le interazioni tra attività umane e sistema Terra, immaginando anche soluzioni per migliorare i luoghi." }
+  GEO-S1.T4: { tipo: traguardo, testo: "Comprendere il ruolo delle strutture politico-amministrative, economiche, sociali e ambientali nell'organizzazione dei territori." }
+
+  # Obiettivi di apprendimento, per nucleo
+  GEO-S1.ORI: { tipo: obiettivo, testo: "Orientamento — usare carte, bussola, coordinate e carte storiche; confrontare rappresentazioni a scale ed epoche diverse; applicare la transcalarità." }
+  GEO-S1.LIN: { tipo: obiettivo, testo: "Linguaggio della geograficità — usare il lessico geografico di base; interpretare simboli e legende." }
+  GEO-S1.PAE: { tipo: obiettivo, testo: "Paesaggio e territorio — conoscere gli elementi fisici di Italia, Europa e mondo; riconoscere il valore del paesaggio (art. 9 Cost.); analizzare l'impatto delle attività umane." }
+  GEO-S1.REL: { tipo: obiettivo, testo: "Relazioni e dinamiche — riflettere sulla tutela dei beni ambientali e culturali; conoscere cambiamento climatico, migrazioni, urbanizzazione, crescita della popolazione." }
+  GEO-S1.ORG: { tipo: obiettivo, testo: "Organizzazione territoriale — localizzare Stati e città; conoscere l'organizzazione amministrativa italiana, l'Unione europea e i continenti." }
+
+  # Conoscenze
+  GEO-S1.K1: { tipo: conoscenza, testo: "Dati di geografia fisica e umana (città, regioni, Stati, capitali, continenti, mari, monti, fiumi, laghi)." }
+  GEO-S1.K2: { tipo: conoscenza, testo: "Sistemi naturali e antropici e loro interazioni." }
+  GEO-S1.K3: { tipo: conoscenza, testo: "Caratteri dei paesaggi: montagna, collina, pianura, coste, isole, aree aride, polari e marine." }
+  GEO-S1.K4: { tipo: conoscenza, testo: "Linguaggio cartografico, carte tematiche e fonti statistiche." }
+  GEO-S1.K5: { tipo: conoscenza, testo: "Trasformazione dell'ambiente e uso sostenibile delle risorse." }
+  GEO-S1.K6: { tipo: conoscenza, testo: "Grandi sfide contemporanee: sostenibilità, migrazioni, urbanizzazione, globalizzazione." }
+  GEO-S1.K7: { tipo: conoscenza, testo: "Organizzazione dei territori dall'Italia al mondo, comprese le organizzazioni sovranazionali." }

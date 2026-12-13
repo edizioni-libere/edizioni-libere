@@ -1,0 +1,11 @@
+id: clima-che-cambia
+disciplina: geografia
+titolo: Il clima che cambia
+ordine_suggerito: 3
+descrizione: 'Tempo e clima, i climi d''Italia, il cambiamento climatico: cause, effetti, mitigazione e adattamento.'
+varianti:
+  - base
+  - semplificata
+  - laboratorio-dati
+prerequisiti:
+  - geografia/orientamento-carte

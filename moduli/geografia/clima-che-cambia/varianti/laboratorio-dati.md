@@ -1,19 +1,32 @@
 ---
 modulo: clima-che-cambia
 variante: laboratorio-dati
-titolo: "Il clima che cambia: laboratorio con i dati"
-descrizione: "Variante laboratoriale: gli studenti calcolano medie e anomalie di temperatura da dati aperti."
-classe: [2, 3]
+titolo: 'Il clima che cambia: laboratorio con i dati'
+descrizione: 'Variante laboratoriale: gli studenti calcolano medie e anomalie di temperatura da dati aperti.'
+discipline:
+  - geografia
+  - scienze
+ordine: secondaria-1
+classe:
+  - 2
+  - 3
 lingua: it
 durata_ore: 8
 profilo: laboratorio
-autori: ["Federico Gianoli"]
+autori:
+  - Federico Gianoli
 licenza: CC-BY-SA-4.0
-traguardi: [T1, T3]
-obiettivi: [REL, LIN]
-conoscenze: [K4, K5, K6]
-prerequisiti: [orientamento-carte]
-deriva_da: clima-che-cambia/base
+codici:
+  - GEO-S1.T1
+  - GEO-S1.T3
+  - GEO-S1.REL
+  - GEO-S1.LIN
+  - GEO-S1.K4
+  - GEO-S1.K5
+  - GEO-S1.K6
+prerequisiti:
+  - geografia/orientamento-carte
+deriva_da: geografia/clima-che-cambia/base
 ---
 
 ## La domanda di ricerca

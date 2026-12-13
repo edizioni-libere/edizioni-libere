@@ -1,0 +1,24 @@
+# Indice di discipline, ordini di scuola e mappe curricolari della piattaforma.
+# Per aggiungere una disciplina: una voce in "discipline", una cartella moduli/<id>/,
+# una o più mappe in curricoli/, i revisori in .github/CODEOWNERS.
+# Poi: python tools/componi.py cms   (rigenera la configurazione del CMS)
+
+ordini:
+  - { id: primaria,     nome: "Scuola primaria",                  classi: [1, 2, 3, 4, 5] }
+  - { id: secondaria-1, nome: "Scuola secondaria di primo grado", classi: [1, 2, 3] }
+  - { id: secondaria-2, nome: "Scuola secondaria di secondo grado", classi: [1, 2, 3, 4, 5] }
+
+discipline:
+  - { id: geografia,          nome: "Geografia",          sigla: GEO }
+  - { id: storia,             nome: "Storia",             sigla: STO }
+  - { id: scienze,            nome: "Scienze",            sigla: SCI }
+  - { id: educazione-civica,  nome: "Educazione civica",  sigla: CIV }
+
+# Le mappe esistenti sono lette da curricoli/**/*.yaml (escluso questo file).
+# Mappe da preparare (riferimenti da verificare sul testo ufficiale prima di codificarle):
+da_fare:
+  - "primo-ciclo-2025/geografia-primaria — DM 221/2025"
+  - "primo-ciclo-2025/storia-secondaria-1 — DM 221/2025"
+  - "primo-ciclo-2025/scienze-secondaria-1 — DM 221/2025"
+  - "trasversali/educazione-civica — Linee guida vigenti"
+  - "secondo ciclo — licei, istituti tecnici e professionali hanno riferimenti normativi distinti"

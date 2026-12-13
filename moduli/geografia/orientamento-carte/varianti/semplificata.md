@@ -1,18 +1,25 @@
 ---
 modulo: orientamento-carte
 variante: semplificata
-titolo: "Orientarsi e leggere le carte"
-descrizione: "Testo ad alta leggibilità per studenti con BES/DSA: frasi brevi, una idea per paragrafo, parole chiave evidenziate."
-classe: [1]
+titolo: Orientarsi e leggere le carte
+descrizione: 'Testo ad alta leggibilità per studenti con BES/DSA: frasi brevi, una idea per paragrafo, parole chiave evidenziate.'
+discipline:
+  - geografia
+ordine: secondaria-1
+classe:
+  - 1
 lingua: it
 durata_ore: 6
 profilo: semplificato
-autori: ["Federico Gianoli"]
+autori:
+  - Federico Gianoli
 licenza: CC-BY-SA-4.0
-traguardi: [T1]
-obiettivi: [ORI, LIN]
-conoscenze: [K4]
-deriva_da: orientamento-carte/base
+codici:
+  - GEO-S1.T1
+  - GEO-S1.ORI
+  - GEO-S1.LIN
+  - GEO-S1.K4
+deriva_da: geografia/orientamento-carte/base
 ---
 
 ## Obiettivi

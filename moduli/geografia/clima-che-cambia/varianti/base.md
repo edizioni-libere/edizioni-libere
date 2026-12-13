@@ -1,18 +1,30 @@
 ---
 modulo: clima-che-cambia
 variante: base
-titolo: "Il clima che cambia"
-descrizione: "Versione di riferimento del modulo."
-classe: [1, 3]
+titolo: Il clima che cambia
+descrizione: Versione di riferimento del modulo.
+discipline:
+  - geografia
+  - scienze
+ordine: secondaria-1
+classe:
+  - 1
+  - 3
 lingua: it
 durata_ore: 6
 profilo: base
-autori: ["Federico Gianoli"]
+autori:
+  - Federico Gianoli
 licenza: CC-BY-SA-4.0
-traguardi: [T3]
-obiettivi: [REL, PAE]
-conoscenze: [K2, K5, K6]
-prerequisiti: [orientamento-carte]
+codici:
+  - GEO-S1.T3
+  - GEO-S1.REL
+  - GEO-S1.PAE
+  - GEO-S1.K2
+  - GEO-S1.K5
+  - GEO-S1.K6
+prerequisiti:
+  - geografia/orientamento-carte
 ---
 
 ## Che cosa imparerai

@@ -1,0 +1,27 @@
+# Libro per una terza con CLIL e laboratorio dati.
+# Mostra anche una variante scritta dal docente (voce "file"), fuori dal catalogo.
+id: esempio-padova-2026-27-3a-geografia
+libro:
+  titolo: Geografia 3 — Dati, carte e clima
+  classe: 3ª A
+  anno_scolastico: 2026/27
+  docente: Prof. Esempio
+disciplina: geografia
+ordine: secondaria-1
+classe: 3
+curricolo: primo-ciclo-2025/geografia-secondaria-1
+formati:
+  - html
+parti:
+  - titolo: Ripasso degli strumenti (CLIL)
+    moduli:
+      - modulo: geografia/orientamento-carte
+        variante: clil-en
+  - titolo: Clima e territorio
+    moduli:
+      - modulo: geografia/clima-che-cambia
+        variante: laboratorio-dati
+      - modulo: geografia/paesaggio-pianura
+        variante: approfondimento
+      - file: locale/vicenza-alluvione-2010.md
+        titolo: 'Caso di studio: l''alluvione del 2010 a Vicenza'

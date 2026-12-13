@@ -1,0 +1,30 @@
+# Parte fissa della configurazione del CMS (Decap CMS).
+# Le collezioni (una per disciplina + libri) sono generate da: python tools/componi.py cms
+# Dopo ogni modifica a questo file, rigenera admin/config.yml con lo stesso comando.
+
+backend:
+  name: github
+  repo: innesti-libri/innesti          # DA CAMBIARE: organizzazione/repository su GitHub
+  branch: main
+  base_url: https://sveltia-cms-auth.ESEMPIO.workers.dev   # DA CAMBIARE: indirizzo del Worker Cloudflare
+  open_authoring: true                          # chi non ha accesso in scrittura lavora su un fork automatico
+  commit_messages:
+    create: "Nuova voce in {{collection}}: {{slug}}"
+    update: "Modifica in {{collection}}: {{slug}}"
+    delete: "Eliminazione in {{collection}}: {{slug}}"
+    uploadMedia: "Immagine caricata: {{path}}"
+    deleteMedia: "Immagine eliminata: {{path}}"
+    openAuthoring: "{{message}}"
+
+publish_mode: editorial_workflow                # ogni contributo diventa una pull request da approvare
+local_backend: true                             # solo per prove in locale con "npx decap-server"
+locale: it
+site_url: https://innesti-libri.github.io/innesti/       # DA CAMBIARE
+display_url: https://innesti-libri.github.io/innesti/    # DA CAMBIARE
+
+media_folder: admin/media                       # obbligatorio; le immagini vere stanno nelle cartelle dei moduli
+public_folder: /admin/media
+
+slug:
+  encoding: ascii
+  clean_accents: true

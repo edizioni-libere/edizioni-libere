@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-size="18">
+  <title>Sezione schematica della pianura veneta, dalle Alpi al mare Adriatico</title>
+  <rect width="960" height="360" fill="#f4f1e8"/>
+  <!-- cielo e montagne -->
+  <path d="M0 210 L40 90 L90 150 L140 60 L200 170 L230 175 L960 238 L960 360 L0 360 Z" fill="#8d7b68"/>
+  <!-- alta pianura: ghiaie -->
+  <path d="M200 170 L470 199 L470 360 L200 360 Z" fill="#c9b48a"/>
+  <g fill="#8a7550">
+    <circle cx="230" cy="220" r="5"/><circle cx="262" cy="250" r="6"/><circle cx="300" cy="215" r="4"/><circle cx="330" cy="270" r="6"/>
+    <circle cx="360" cy="235" r="5"/><circle cx="395" cy="290" r="6"/><circle cx="420" cy="240" r="4"/><circle cx="250" cy="310" r="6"/>
+    <circle cx="300" cy="330" r="5"/><circle cx="350" cy="320" r="4"/><circle cx="440" cy="320" r="6"/>
+  </g>
+  <!-- bassa pianura: argille -->
+  <path d="M470 199 L860 236 L860 360 L470 360 Z" fill="#a9a48f"/>
+  <g stroke="#7d786a" stroke-width="2">
+    <line x1="490" y1="250" x2="840" y2="262"/><line x1="490" y1="290" x2="840" y2="300"/><line x1="490" y1="330" x2="840" y2="338"/>
+  </g>
+  <!-- falda sotterranea -->
+  <path d="M200 205 C320 230 420 222 470 200" fill="none" stroke="#2f7fa3" stroke-width="5" stroke-dasharray="12 8"/>
+  <!-- risorgive -->
+  <g fill="#2f7fa3"><path d="M462 199 q8 -26 16 0 z"/><path d="M486 201 q8 -22 16 0 z"/></g>
+  <!-- mare -->
+  <path d="M860 236 L960 238 L960 360 L860 360 Z" fill="#2f7fa3"/>
+  <!-- etichette -->
+  <g fill="#1d2a25">
+    <text x="60" y="40">Alpi</text>
+    <text x="250" y="150">Alta pianura</text>
+    <text x="250" y="172" font-size="15">ghiaie, terreno permeabile</text>
+    <text x="420" y="130">Risorgive</text>
+    <line x1="470" y1="138" x2="476" y2="185" stroke="#1d2a25" stroke-width="2"/>
+    <text x="600" y="185">Bassa pianura</text>
+    <text x="600" y="207" font-size="15">argille, terreno poco permeabile</text>
+    <text x="870" y="225">Mare</text>
+    <text x="215" y="350" font-size="15" fill="#f4f1e8">falda acquifera</text>
+  </g>
+</svg>

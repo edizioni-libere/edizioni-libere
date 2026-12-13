@@ -1,19 +1,34 @@
 ---
 modulo: paesaggio-pianura
 variante: approfondimento
-titolo: "Il paesaggio di pianura: un problema di scala"
-descrizione: "Variante di approfondimento centrata sulla transcalarità e sulle fonti statistiche."
-classe: [1, 2]
+titolo: 'Il paesaggio di pianura: un problema di scala'
+descrizione: Variante di approfondimento centrata sulla transcalarità e sulle fonti statistiche.
+discipline:
+  - geografia
+ordine: secondaria-1
+classe:
+  - 1
+  - 2
 lingua: it
 durata_ore: 8
 profilo: approfondimento
-autori: ["Federico Gianoli"]
+autori:
+  - Federico Gianoli
 licenza: CC-BY-SA-4.0
-traguardi: [T1, T2, T3]
-obiettivi: [ORI, PAE, REL]
-conoscenze: [K2, K3, K4, K5]
-prerequisiti: [orientamento-carte]
-deriva_da: paesaggio-pianura/base
+codici:
+  - GEO-S1.T1
+  - GEO-S1.T2
+  - GEO-S1.T3
+  - GEO-S1.ORI
+  - GEO-S1.PAE
+  - GEO-S1.REL
+  - GEO-S1.K2
+  - GEO-S1.K3
+  - GEO-S1.K4
+  - GEO-S1.K5
+prerequisiti:
+  - geografia/orientamento-carte
+deriva_da: geografia/paesaggio-pianura/base
 ---
 
 ## Una domanda, quattro scale

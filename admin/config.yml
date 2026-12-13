@@ -1,0 +1,366 @@
+# GENERATO da tools/componi.py cms — non modificare a mano: modifica admin/config.base.yml
+backend:
+  name: github
+  repo: innesti-libri/innesti
+  branch: main
+  base_url: https://sveltia-cms-auth.ESEMPIO.workers.dev
+  open_authoring: true
+  commit_messages:
+    create: 'Nuova voce in {{collection}}: {{slug}}'
+    update: 'Modifica in {{collection}}: {{slug}}'
+    delete: 'Eliminazione in {{collection}}: {{slug}}'
+    uploadMedia: 'Immagine caricata: {{path}}'
+    deleteMedia: 'Immagine eliminata: {{path}}'
+    openAuthoring: '{{message}}'
+publish_mode: editorial_workflow
+local_backend: true
+locale: it
+site_url: https://innesti-libri.github.io/innesti/
+display_url: https://innesti-libri.github.io/innesti/
+media_folder: admin/media
+public_folder: /admin/media
+slug:
+  encoding: ascii
+  clean_accents: true
+collections:
+- name: geografia
+  label: Geografia
+  label_singular: variante di geografia
+  folder: moduli/geografia
+  path: '{{modulo}}/varianti/{{variante}}'
+  slug: '{{variante}}'
+  extension: md
+  format: frontmatter
+  create: true
+  media_folder: ../immagini
+  public_folder: ../immagini
+  summary: '{{modulo}} · {{variante}} — {{titolo}}'
+  sortable_fields:
+  - modulo
+  - variante
+  - titolo
+  view_groups:
+  - label: Modulo
+    field: modulo
+  fields:
+  - label: Modulo
+    name: modulo
+    widget: select
+    options:
+    - label: Il clima che cambia
+      value: clima-che-cambia
+    - label: Orientarsi e leggere le carte
+      value: orientamento-carte
+    - label: Il paesaggio di pianura
+      value: paesaggio-pianura
+    hint: 'Un nuovo modulo lo creano i curatori: chiedilo con una segnalazione.'
+  - label: Nome della variante
+    name: variante
+    widget: string
+    pattern:
+    - ^[a-z0-9-]+$
+    - Solo minuscole, numeri e trattini (es. locale-vicenza)
+  - label: Titolo
+    name: titolo
+    widget: string
+  - label: Descrizione breve
+    name: descrizione
+    widget: string
+    required: false
+  - label: Discipline
+    name: discipline
+    widget: select
+    multiple: true
+    options: &id001
+    - label: Geografia
+      value: geografia
+    - label: Storia
+      value: storia
+    - label: Scienze
+      value: scienze
+    - label: Educazione civica
+      value: educazione-civica
+    default:
+    - geografia
+    hint: La prima deve essere Geografia; aggiungine altre se il modulo è interdisciplinare.
+  - label: Ordine di scuola
+    name: ordine
+    widget: select
+    options: &id002
+    - label: Scuola primaria
+      value: primaria
+    - label: Scuola secondaria di primo grado
+      value: secondaria-1
+    - label: Scuola secondaria di secondo grado
+      value: secondaria-2
+  - label: Classi
+    name: classe
+    widget: select
+    multiple: true
+    options:
+    - label: 1ª
+      value: 1
+    - label: 2ª
+      value: 2
+    - label: 3ª
+      value: 3
+    - label: 4ª
+      value: 4
+    - label: 5ª
+      value: 5
+  - label: Lingua
+    name: lingua
+    widget: select
+    default: it
+    options:
+    - label: Italiano
+      value: it
+    - label: Inglese
+      value: en
+    - label: Francese
+      value: fr
+    - label: Tedesco
+      value: de
+    - label: Spagnolo
+      value: es
+  - label: Durata (ore)
+    name: durata_ore
+    widget: number
+    value_type: float
+    min: 0.5
+  - label: Profilo
+    name: profilo
+    widget: select
+    options:
+    - label: Base
+      value: base
+    - label: Semplificata (BES/DSA)
+      value: semplificato
+    - label: Approfondimento
+      value: approfondimento
+    - label: Locale
+      value: locale
+    - label: CLIL
+      value: clil
+    - label: Laboratorio
+      value: laboratorio
+  - label: Luogo (solo varianti locali)
+    name: luogo
+    widget: string
+    required: false
+  - label: Autori
+    name: autori
+    widget: list
+    field:
+      label: Autore
+      name: autore
+      widget: string
+  - label: Licenza del testo
+    name: licenza
+    widget: select
+    default: CC-BY-SA-4.0
+    options:
+    - label: CC BY-SA 4.0
+      value: CC-BY-SA-4.0
+    - label: CC BY 4.0
+      value: CC-BY-4.0
+  - label: Codici delle Indicazioni nazionali
+    name: codici
+    widget: select
+    multiple: true
+    options:
+    - label: GEO-S1.K1 — Dati di geografia fisica e umana (città, regioni, Stati, capitali, continenti, mari, monti
+      value: GEO-S1.K1
+    - label: GEO-S1.K2 — Sistemi naturali e antropici e loro interazioni.
+      value: GEO-S1.K2
+    - label: 'GEO-S1.K3 — Caratteri dei paesaggi: montagna, collina, pianura, coste, isole, aree aride, polari e mar'
+      value: GEO-S1.K3
+    - label: GEO-S1.K4 — Linguaggio cartografico, carte tematiche e fonti statistiche.
+      value: GEO-S1.K4
+    - label: GEO-S1.K5 — Trasformazione dell'ambiente e uso sostenibile delle risorse.
+      value: GEO-S1.K5
+    - label: 'GEO-S1.K6 — Grandi sfide contemporanee: sostenibilità, migrazioni, urbanizzazione, globalizzazione.'
+      value: GEO-S1.K6
+    - label: GEO-S1.K7 — Organizzazione dei territori dall'Italia al mondo, comprese le organizzazioni sovranaziona
+      value: GEO-S1.K7
+    - label: 'GEO-S1.LIN — Linguaggio della geograficità — usare il lessico geografico di base; interpretare simboli '
+      value: GEO-S1.LIN
+    - label: GEO-S1.ORG — Organizzazione territoriale — localizzare Stati e città; conoscere l'organizzazione ammini
+      value: GEO-S1.ORG
+    - label: GEO-S1.ORI — Orientamento — usare carte, bussola, coordinate e carte storiche; confrontare rappresentaz
+      value: GEO-S1.ORI
+    - label: GEO-S1.PAE — Paesaggio e territorio — conoscere gli elementi fisici di Italia, Europa e mondo; riconosc
+      value: GEO-S1.PAE
+    - label: GEO-S1.REL — Relazioni e dinamiche — riflettere sulla tutela dei beni ambientali e culturali; conoscere
+      value: GEO-S1.REL
+    - label: 'GEO-S1.T1 — Collocarsi nello spazio come cittadini consapevoli, dalla scala locale a quella mondiale, '
+      value: GEO-S1.T1
+    - label: GEO-S1.T2 — Leggere e interpretare i paesaggi mediterranei ed europei e il rapporto tra società e ambi
+      value: GEO-S1.T2
+    - label: 'GEO-S1.T3 — Analizzare le interazioni tra attività umane e sistema Terra, immaginando anche soluzioni '
+      value: GEO-S1.T3
+    - label: GEO-S1.T4 — Comprendere il ruolo delle strutture politico-amministrative, economiche, sociali e ambien
+      value: GEO-S1.T4
+    hint: Traguardi (T), obiettivi per nucleo e conoscenze (K) che la variante sviluppa.
+  - label: Prerequisiti
+    name: prerequisiti
+    widget: select
+    multiple: true
+    required: false
+    options: &id003
+    - label: geografia/clima-che-cambia — Il clima che cambia
+      value: geografia/clima-che-cambia
+    - label: geografia/orientamento-carte — Orientarsi e leggere le carte
+      value: geografia/orientamento-carte
+    - label: geografia/paesaggio-pianura — Il paesaggio di pianura
+      value: geografia/paesaggio-pianura
+  - label: Deriva da (disciplina/modulo/variante)
+    name: deriva_da
+    widget: string
+    required: false
+  - label: Immagini e crediti
+    name: immagini
+    widget: list
+    required: false
+    hint: Ogni immagine usata nel testo va caricata qui con i crediti. Massimo 500 KB; formati SVG, WebP, PNG, JPG.
+    summary: '{{fields.file}}'
+    fields:
+    - label: File
+      name: file
+      widget: image
+    - label: Testo alternativo (per chi non vede l'immagine)
+      name: alt
+      widget: string
+    - label: Autore
+      name: autore
+      widget: string
+    - label: Licenza
+      name: licenza
+      widget: select
+      options:
+      - label: Mia, rilasciata in CC BY-SA 4.0
+        value: propria-CC-BY-SA-4.0
+      - label: CC0
+        value: CC0-1.0
+      - label: Pubblico dominio
+        value: pubblico-dominio
+      - label: CC BY 4.0
+        value: CC-BY-4.0
+      - label: CC BY-SA 4.0
+        value: CC-BY-SA-4.0
+    - label: Fonte (link o descrizione)
+      name: fonte
+      widget: string
+  - label: Testo
+    name: body
+    widget: markdown
+- name: libri
+  label: Libri delle classi
+  label_singular: libro
+  folder: manifest
+  extension: yaml
+  format: yaml
+  create: true
+  slug: '{{fields.id}}'
+  identifier_field: id
+  summary: '{{libro.titolo}} — {{libro.classe}} {{libro.anno_scolastico}}'
+  fields:
+  - label: Identificativo (scuola-anno-classe-disciplina)
+    name: id
+    widget: string
+    pattern:
+    - ^[a-z0-9-]+$
+    - Solo minuscole, numeri e trattini
+  - label: Dati del libro
+    name: libro
+    widget: object
+    fields:
+    - label: Titolo
+      name: titolo
+      widget: string
+    - label: Sottotitolo
+      name: sottotitolo
+      widget: string
+      required: false
+    - label: Classe
+      name: classe
+      widget: string
+    - label: Scuola
+      name: scuola
+      widget: string
+      required: false
+    - label: Anno scolastico
+      name: anno_scolastico
+      widget: string
+    - label: Docente
+      name: docente
+      widget: string
+    - label: Presentazione
+      name: presentazione
+      widget: text
+      required: false
+  - label: Disciplina
+    name: disciplina
+    widget: select
+    options: *id001
+  - label: Ordine di scuola
+    name: ordine
+    widget: select
+    options: *id002
+  - label: Classe (numero)
+    name: classe
+    widget: number
+    value_type: int
+    min: 1
+    max: 5
+  - label: Mappa curricolare
+    name: curricolo
+    widget: select
+    options:
+    - label: primo-ciclo-2025/geografia-secondaria-1
+      value: primo-ciclo-2025/geografia-secondaria-1
+  - label: Formati
+    name: formati
+    widget: select
+    multiple: true
+    default:
+    - html
+    - pdf
+    - epub
+    options:
+    - label: Sito web
+      value: html
+    - label: PDF
+      value: pdf
+    - label: EPUB
+      value: epub
+  - label: Parti
+    name: parti
+    widget: list
+    summary: '{{fields.titolo}}'
+    fields:
+    - label: Titolo della parte
+      name: titolo
+      widget: string
+    - label: Capitoli
+      name: moduli
+      widget: list
+      summary: '{{fields.modulo}} · {{fields.variante}}'
+      fields:
+      - label: Modulo
+        name: modulo
+        widget: select
+        options: *id003
+      - label: Variante
+        name: variante
+        widget: string
+        default: base
+        hint: Il nome della variante, come compare nel catalogo (es. base, semplificata, locale-padova).
+      - label: Titolo del capitolo (se diverso)
+        name: titolo
+        widget: string
+        required: false
+      - label: Nota del docente
+        name: nota_docente
+        widget: text
+        required: false

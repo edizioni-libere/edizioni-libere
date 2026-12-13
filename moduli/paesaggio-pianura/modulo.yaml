@@ -1,7 +1,0 @@
-id: paesaggio-pianura
-titolo: "Il paesaggio di pianura"
-nucleo: PAE
-ordine_suggerito: 2
-descrizione: "Come nasce una pianura alluvionale, la Pianura Padana e le trasformazioni umane del paesaggio."
-varianti: [base, approfondimento, locale-padova]
-prerequisiti: [orientamento-carte]

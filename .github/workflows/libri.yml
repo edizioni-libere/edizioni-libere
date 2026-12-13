@@ -16,24 +16,43 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0          # serve per scrivere il commit nella pagina Fonti e licenze
+          fetch-depth: 0          # serve per scrivere il commit nella pagina "Fonti e licenze"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install pyyaml jsonschema
-      - name: Valida il catalogo
+
+      - name: Valida curricoli, moduli, immagini e libri
         run: python tools/componi.py valida
+
+      - name: Controlla che la configurazione del CMS sia aggiornata
+        run: |
+          python tools/componi.py cms
+          git diff --exit-code admin/config.yml || (echo "::error::admin/config.yml non è aggiornato: esegui 'python tools/componi.py cms' e fai commit" && exit 1)
+
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
           tinytex: true
+
       - name: Componi i libri
-        run: python tools/componi.py libro manifest/esempi/*.yaml
-      - name: Raccogli i libri e il compositore
+        run: python tools/componi.py libro manifest/*.yaml
+
+      - name: Prepara il sito
         run: |
           python tools/componi.py catalogo
-          mkdir -p sito/libri
+          mkdir -p sito/libri sito/admin
           cp -r compositore/* sito/
+          cp admin/index.html admin/config.yml sito/admin/
           for d in build/*/; do cp -r "$d/_libro" "sito/libri/$(basename "$d")"; done
+          python - <<'EOF'
+          import pathlib, html
+          libri = sorted(p.name for p in pathlib.Path("sito/libri").iterdir())
+          righe = "".join(f'<li><a href="{html.escape(n)}/">{html.escape(n)}</a></li>' for n in libri)
+          pathlib.Path("sito/libri/index.html").write_text(
+              f'<!doctype html><meta charset="utf-8"><title>Libri — Innesti</title><h1>Libri delle classi</h1><ul>{righe}</ul>',
+              encoding="utf-8")
+          EOF
+
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:

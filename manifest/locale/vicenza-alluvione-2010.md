@@ -1,17 +1,26 @@
 ---
 modulo: caso-vicenza-2010
 variante: locale
-titolo: "Caso di studio: l'alluvione del 2010 a Vicenza"
-classe: [3]
+titolo: 'Caso di studio: l''alluvione del 2010 a Vicenza'
+discipline:
+  - geografia
+ordine: secondaria-1
+classe:
+  - 3
 lingua: it
 durata_ore: 3
 profilo: locale
-luogo: "Vicenza"
-autori: ["Prof. Esempio"]
+luogo: Vicenza
+autori:
+  - Prof. Esempio
 licenza: CC-BY-SA-4.0
-traguardi: [T3, T4]
-obiettivi: [REL, ORG]
-conoscenze: [K5, K7]
+codici:
+  - GEO-S1.T3
+  - GEO-S1.T4
+  - GEO-S1.REL
+  - GEO-S1.ORG
+  - GEO-S1.K5
+  - GEO-S1.K7
 ---
 
 ::: {.callout-warning title="Esempio di variante del docente"}

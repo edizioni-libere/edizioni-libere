@@ -1,0 +1,20 @@
+# Chi deve approvare le modifiche, per cartella.
+# Sostituire i nomi dei team con quelli reali dell'organizzazione GitHub
+# (Settings → Teams), poi attivare in Settings → Rules la regola
+# "Require review from Code Owners" sul ramo main.
+
+# Motore, schema, CMS e automazioni: curatori tecnici
+/tools/        @innesti-libri/curatori
+/schema/       @innesti-libri/curatori
+/admin/        @innesti-libri/curatori
+/.github/      @innesti-libri/curatori
+/curricoli/    @innesti-libri/curatori
+
+# Contenuti: revisori per disciplina
+/moduli/geografia/          @innesti-libri/revisori-geografia
+/moduli/storia/             @innesti-libri/revisori-storia
+/moduli/scienze/            @innesti-libri/revisori-scienze
+/moduli/educazione-civica/  @innesti-libri/revisori-educazione-civica
+
+# Libri delle classi: basta un curatore
+/manifest/     @innesti-libri/curatori

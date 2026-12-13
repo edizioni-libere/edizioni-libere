@@ -1,20 +1,33 @@
 ---
 modulo: paesaggio-pianura
 variante: locale-padova
-titolo: "Il paesaggio di pianura intorno a Padova"
-descrizione: "Variante locale: la pianura padovana come caso di studio, con uscita sul territorio."
-classe: [1]
+titolo: Il paesaggio di pianura intorno a Padova
+descrizione: 'Variante locale: la pianura padovana come caso di studio, con uscita sul territorio.'
+discipline:
+  - geografia
+ordine: secondaria-1
+classe:
+  - 1
 lingua: it
 durata_ore: 8
 profilo: locale
-luogo: "Padova e provincia"
-autori: ["Federico Gianoli"]
+luogo: Padova e provincia
+autori:
+  - Federico Gianoli
 licenza: CC-BY-SA-4.0
-traguardi: [T1, T2, T3]
-obiettivi: [ORI, PAE, REL]
-conoscenze: [K2, K3, K5]
-prerequisiti: [orientamento-carte]
-deriva_da: paesaggio-pianura/base
+codici:
+  - GEO-S1.T1
+  - GEO-S1.T2
+  - GEO-S1.T3
+  - GEO-S1.ORI
+  - GEO-S1.PAE
+  - GEO-S1.REL
+  - GEO-S1.K2
+  - GEO-S1.K3
+  - GEO-S1.K5
+prerequisiti:
+  - geografia/orientamento-carte
+deriva_da: geografia/paesaggio-pianura/base
 ---
 
 ## La nostra pianura

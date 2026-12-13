@@ -1,18 +1,35 @@
 ---
 modulo: paesaggio-pianura
 variante: base
-titolo: "Il paesaggio di pianura"
-descrizione: "Versione di riferimento del modulo."
-classe: [1]
+titolo: Il paesaggio di pianura
+descrizione: Versione di riferimento del modulo.
+discipline:
+  - geografia
+ordine: secondaria-1
+classe:
+  - 1
 lingua: it
 durata_ore: 6
 profilo: base
-autori: ["Federico Gianoli"]
+autori:
+  - Federico Gianoli
 licenza: CC-BY-SA-4.0
-traguardi: [T2, T3]
-obiettivi: [PAE, REL]
-conoscenze: [K2, K3, K5]
-prerequisiti: [orientamento-carte]
+codici:
+  - GEO-S1.T2
+  - GEO-S1.T3
+  - GEO-S1.PAE
+  - GEO-S1.REL
+  - GEO-S1.K2
+  - GEO-S1.K3
+  - GEO-S1.K5
+prerequisiti:
+  - geografia/orientamento-carte
+immagini:
+  - file: ../immagini/fasce-pianura.svg
+    alt: 'Sezione schematica della pianura veneta dalle Alpi al mare: alta pianura ghiaiosa, risorgive, bassa pianura argillosa.'
+    autore: Federico Gianoli
+    licenza: propria-CC-BY-SA-4.0
+    fonte: Disegno originale del progetto Innesti
 ---
 
 ## Che cosa imparerai
@@ -32,6 +49,8 @@ Quasi tutte le pianure italiane sono **pianure alluvionali**: si sono formate in
 La **Pianura Padana** (o padano-veneta) è la più estesa d'Italia. Si trova tra le **Alpi**, gli **Appennini** e il **mare Adriatico** ed è stata costruita dai sedimenti del **Po** e dei suoi affluenti, e dei fiumi veneti come Adige, Brenta e Piave.
 
 Da monte a valle la pianura non è tutta uguale:
+
+![Le fasce della pianura veneta, dalle Alpi al mare](../immagini/fasce-pianura.svg)
 
 | Fascia | Terreno | Acqua | Uso tradizionale |
 |---|---|---|---|

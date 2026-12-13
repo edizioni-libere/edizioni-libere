@@ -3,3 +3,6 @@ _libro/
 .quarto/
 __pycache__/
 *.pyc
+# prove locali del CMS
+admin/test-locale.html
+admin/decap-local.js

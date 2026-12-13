@@ -1,8 +1,8 @@
-# Piano di progetto
+# Piano di progetto — Innesti
 
 ## Obiettivo
 
-Un libro di geografia per la secondaria di primo grado, open access, che ogni docente può comporre e adattare alla propria classe, allineato alle Indicazioni nazionali 2025.
+Una piattaforma di libri di testo open access per più discipline, ordini di scuola e classi, che ogni docente può comporre e adattare alla propria classe, allineati alle Indicazioni nazionali. Il primo catalogo è la geografia della secondaria di primo grado.
 
 ## Che cosa lo distingue
 
@@ -19,7 +19,8 @@ Un libro di geografia per la secondaria di primo grado, open access, che ogni do
 | 1. Indice del corso | 2–3 mesi | scaletta dei moduli per le tre classi, mappata su T1–T4 e K1–K7; revisione con docenti |
 | 2. Catalogo base | 6–9 mesi | variante `base` di tutti i moduli della classe prima + 2 varianti per modulo |
 | 3. Sperimentazione pilota | un anno scolastico | 3–5 classi in scuole diverse, raccolta di riscontri, prime varianti scritte dai docenti |
-| 4. Classi seconda e terza | anni successivi | estensione del catalogo, apertura ai contributi esterni |
+| 4. Classi seconda e terza | anni successivi | estensione del catalogo di geografia, apertura ai contributi esterni |
+| 5. Altre discipline | dopo la sperimentazione pilota | storia, scienze, educazione civica: una mappa curricolare e un gruppo di revisori per ciascuna |
 
 ## Organizzazione dei contenuti per classe (proposta)
 
@@ -40,8 +41,8 @@ Le Indicazioni 2025 fissano traguardi al termine della terza, senza ripartire i 
 
 ## Aspetti da verificare
 
-- Normativa sull'adozione dei libri di testo e sui materiali didattici prodotti dalle scuole: condizioni per usare il libro al posto del testo adottato o accanto ad esso.
-- Confronto puntuale della mappa `curricolo/indicazioni-2025.yaml` con il testo in Gazzetta Ufficiale.
+- Normativa sull'adozione dei libri di testo e sui materiali prodotti dalle scuole (legge 128/2013, art. 6; nota MIUR prot. 2581 del 9 aprile 2014): condizioni per usare il libro al posto del testo adottato o accanto ad esso.
+- Confronto puntuale delle mappe in `curricoli/` con il testo in Gazzetta Ufficiale.
 - Periodo di transizione: fino al 2027/28 seconde e terze seguono ancora le Indicazioni 2012. Valutare una seconda mappa curricolare per quelle classi.
 
 ## Possibili fonti di finanziamento

@@ -1,91 +1,79 @@
-# Libro aperto di geografia
+# Innesti — libri scolastici aperti e componibili
 
-Un libro di geografia per la scuola secondaria di primo grado, **open access** e **componibile**.
-Ogni argomento esiste in più **varianti** (base, semplificata, approfondimento, locale, CLIL, laboratorio).
-Ogni docente compone il **proprio libro** scegliendo moduli, varianti e ordine, e ne ottiene una versione web, PDF ed EPUB.
-Il progetto è gestito con Git: ogni modifica è tracciata, ogni contributo è attribuito, ogni libro è riproducibile.
+**Innesti** è una piattaforma per scrivere, condividere e comporre libri di testo open access per più discipline, ordini di scuola e classi.
 
-I contenuti sono allineati alle **Indicazioni nazionali 2025** (DM 9 dicembre 2025, n. 221), che si applicano dalle classi prime nell'a.s. 2026/27.
+Ogni argomento è un **modulo** che esiste in più **varianti**: base, semplificata, approfondimento, locale, CLIL, laboratorio. Ogni docente **innesta** sul percorso della propria classe le varianti che gli servono e ottiene il libro in versione web, PDF ed EPUB. Chi scrive una variante migliore la restituisce al catalogo comune.
+
+Il primo catalogo è la **geografia della secondaria di primo grado**, allineato alle Indicazioni nazionali 2025 (DM 9 dicembre 2025, n. 221).
 
 ---
 
-## L'idea in tre righe
+## Come funziona
 
-1. **Moduli atomici**: un argomento = una cartella. Dentro ci sono le varianti, ognuna in un file Markdown con metadati.
-2. **Il libro è una ricetta**: un file *manifest* elenca quali moduli, in quale variante e in quale ordine. Il docente non tocca i testi del catalogo.
-3. **Fork e pull request**: chi vuole scrivere una variante nuova la crea nel proprio fork. Se è buona, la propone al catalogo comune.
+| Pezzo | Dove | A che cosa serve |
+|---|---|---|
+| Catalogo dei moduli | `moduli/<disciplina>/<modulo>/varianti/*.md` | i testi, in Markdown con metadati |
+| Immagini | `moduli/<disciplina>/<modulo>/immagini/` | figure del modulo, con crediti obbligatori |
+| Mappe curricolari | `curricoli/<ciclo>/<disciplina>-<ordine>.yaml` | traguardi, obiettivi e conoscenze codificati (es. `GEO-S1.T3`) |
+| Indice | `curricoli/indice.yaml` | discipline e ordini di scuola gestiti |
+| Libri delle classi | `manifest/*.yaml` | la "ricetta": moduli, varianti, ordine, mappa curricolare |
+| Motore | `tools/componi.py` | valida tutto, genera i libri con Quarto, il catalogo e il CMS |
+| Area docenti | `admin/` | editor web (Decap CMS): si scrive senza usare Git |
+| Compositore | `compositore/` | pagina per comporre un libro e copiarne il manifest |
 
-```
-moduli/                      catalogo condiviso
-  paesaggio-pianura/
-    modulo.yaml              metadati comuni del modulo
-    varianti/
-      base.md                versione di riferimento
-      approfondimento.md     transcalarità e fonti statistiche
-      locale-padova.md       caso di studio sul territorio
-manifest/                    ricette dei libri
-  esempi/prima-padova.yaml
-curricolo/
-  indicazioni-2025.yaml      traguardi, obiettivi e conoscenze codificati (T1–T4, ORI…ORG, K1–K7)
-tools/componi.py             valida il catalogo e compone i libri
-compositore/                 interfaccia web per comporre il libro senza usare Git
-```
+### Varianti, branch e pull request
 
-## Perché le varianti sono file e non branch
+Le varianti sono **file**, non branch: devono convivere per sempre. I branch servono solo per i lavori in corso.
 
-I branch di Git servono per lavori **temporanei** che prima o poi rientrano nel ramo principale. Le varianti didattiche invece devono **convivere per sempre**. Se le tenessimo in branch paralleli, ogni correzione (un refuso, un dato aggiornato) andrebbe riportata a mano in ciascun branch, e nel giro di un anno divergerebbero.
-
-Per questo:
-
-| Concetto Git | Uso nel progetto |
+| Concetto Git | Uso in Innesti |
 |---|---|
-| **file** in `varianti/` | le varianti permanenti di un argomento |
-| **branch** | lavori in corso: una nuova variante, una revisione, un aggiornamento alle Indicazioni |
-| **fork** | lo spazio di un docente o di una scuola |
-| **pull request** | proporre una variante o una correzione al catalogo comune, con revisione |
-| **tag** (`v2026.1`) | versione stabile del catalogo per un anno scolastico |
-| `deriva_da` nei metadati | la "genealogia" della variante: da quale testo nasce |
-
-Un manifest può fissare la versione del catalogo (tag): il libro di una classe resta identico per tutto l'anno anche se il catalogo evolve.
+| file in `varianti/` | le varianti permanenti di un modulo |
+| branch / fork | lavoro in corso di un docente (il CMS li crea da solo) |
+| pull request | proposta di una variante o di un libro, con revisione |
+| `CODEOWNERS` | chi approva, per disciplina |
+| tag (`v2026.1`) | versione stabile del catalogo per un anno scolastico |
+| `deriva_da` | da quale variante nasce un testo |
 
 ## Per i docenti
 
-**Senza Git**: apri il compositore web, scegli moduli e varianti, scarica il file `.yaml`. Chi gestisce il repository genera il libro.
+1. Crea un account GitHub gratuito.
+2. Apri l'**area docenti** (`/admin` del sito) e accedi con GitHub.
+3. Scrivi una nuova variante o un nuovo libro con i moduli del CMS. Le immagini si caricano nella voce **Immagini e crediti**.
+4. Quando è pronta, segnala la voce come pronta per la revisione: diventa una pull request.
+5. Un revisore della disciplina approva, e il libro viene rigenerato e pubblicato.
 
-**Con Git** (o con l'editor web di GitHub/GitLab):
-
-1. Fai un fork del repository.
-2. Copia un esempio da `manifest/esempi/` e modificalo.
-3. Se vuoi un capitolo tuo, scrivilo in un file Markdown accanto al manifest e richiamalo con `file:` (vedi `terza-clil-laboratorio.yaml`).
-4. Al push, l'automazione genera il libro e lo pubblica.
-
-Il libro generato contiene sempre una pagina **Fonti e licenze** con l'attribuzione di ogni capitolo e la copertura dei traguardi delle Indicazioni nazionali.
-
-## Per chi sviluppa
+## Per chi gestisce il progetto
 
 ```bash
-pip install pyyaml jsonschema
-python tools/componi.py valida                          # controlla metadati, codici curricolari, prerequisiti
-python tools/componi.py catalogo                        # aggiorna compositore/catalogo.json
-python tools/componi.py libro manifest/esempi/prima-padova.yaml   # genera build/prima-padova/ e lo rende con Quarto
+pip install pyyaml jsonschema quarto-cli
+python tools/componi.py valida      # curricoli, moduli, varianti, immagini, libri
+python tools/componi.py cms         # rigenera admin/config.yml dopo nuove discipline, moduli o codici
+python tools/componi.py catalogo    # aggiorna il compositore web
+python tools/componi.py libro manifest/*.yaml
 ```
 
-Serve [Quarto](https://quarto.org) per generare HTML, PDF ed EPUB (`pip install quarto-cli` è il modo più rapido).
+La messa in linea (GitHub Pages + login dell'area docenti) è descritta in [docs/messa-in-linea.md](docs/messa-in-linea.md).
 
-## Il catalogo oggi (prototipo)
+### Aggiungere una disciplina
 
-| Modulo | Varianti | Traguardi |
-|---|---|---|
-| Orientarsi e leggere le carte | base · semplificata · clil-en | T1 |
-| Il paesaggio di pianura | base · approfondimento · locale-padova | T1, T2, T3 |
-| Il clima che cambia | base · semplificata · laboratorio-dati | T1, T3 |
+1. Una voce in `curricoli/indice.yaml`.
+2. Una mappa in `curricoli/` con un prefisso proprio (es. `STO-S1`), dopo averla confrontata con il testo ufficiale.
+3. Una cartella `moduli/<disciplina>/` con il primo modulo (`modulo.yaml` + `varianti/base.md`).
+4. I revisori in `.github/CODEOWNERS`.
+5. `python tools/componi.py cms`: l'area docenti mostra la nuova raccolta.
+
+### Regole sulle immagini
+
+- Formati SVG, WebP, PNG o JPG, massimo 500 KB.
+- Ogni file in `immagini/` deve avere nei metadati di almeno una variante: testo alternativo, autore, licenza (CC0, pubblico dominio, CC BY, CC BY-SA o opera propria in CC BY-SA) e fonte.
+- I controlli automatici bloccano la pull request se manca qualcosa. I crediti finiscono da soli nella pagina "Fonti e licenze" del libro.
 
 ## Riferimenti normativi
 
-- **DM 9 dicembre 2025, n. 221**, *Regolamento recante Indicazioni nazionali per il curricolo della scuola dell'infanzia e del primo ciclo d'istruzione*, GU Serie Generale n. 21 del 27/01/2026.
-- Applicazione graduale dalle classi prime nell'a.s. 2026/27. Le Indicazioni 2012 (DM 254/2012) valgono per le classi già avviate e cessano per la secondaria di primo grado dall'a.s. 2028/29.
-- `curricolo/indicazioni-2025.yaml` contiene **sintesi parafrasate** con codici del progetto: per i documenti ufficiali di programmazione fa fede il testo in Gazzetta.
+- **DM 9 dicembre 2025, n. 221**, Indicazioni nazionali per il curricolo della scuola dell'infanzia e del primo ciclo d'istruzione (GU Serie Generale n. 21 del 27/01/2026). Applicazione graduale dalle classi prime nell'a.s. 2026/27.
+- Le mappe in `curricoli/` contengono **sintesi parafrasate** con codici del progetto: per i documenti ufficiali fa fede il testo in Gazzetta.
+- Sull'uso di materiali prodotti dalle scuole al posto o accanto ai libri adottati: legge 128/2013, art. 6, e nota MIUR prot. 2581 del 9 aprile 2014. Da verificare con la scuola caso per caso.
 
 ## Licenze
 
-Contenuti: **CC BY-SA 4.0**. Codice: **MIT**. Dettagli in [LICENSE.md](LICENSE.md).
+Contenuti **CC BY-SA 4.0**, codice **MIT**. Dettagli in [LICENSE.md](LICENSE.md).

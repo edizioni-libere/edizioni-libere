@@ -1,18 +1,26 @@
 ---
 modulo: clima-che-cambia
 variante: semplificata
-titolo: "Il clima che cambia"
-descrizione: "Testo ad alta leggibilità per studenti con BES/DSA."
-classe: [1, 3]
+titolo: Il clima che cambia
+descrizione: Testo ad alta leggibilità per studenti con BES/DSA.
+discipline:
+  - geografia
+ordine: secondaria-1
+classe:
+  - 1
+  - 3
 lingua: it
 durata_ore: 5
 profilo: semplificato
-autori: ["Federico Gianoli"]
+autori:
+  - Federico Gianoli
 licenza: CC-BY-SA-4.0
-traguardi: [T3]
-obiettivi: [REL]
-conoscenze: [K5, K6]
-deriva_da: clima-che-cambia/base
+codici:
+  - GEO-S1.T3
+  - GEO-S1.REL
+  - GEO-S1.K5
+  - GEO-S1.K6
+deriva_da: geografia/clima-che-cambia/base
 ---
 
 ## Obiettivi

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Compositore del libro di geografia</title>
-<meta name="claude:search" content="Compositore web per un libro scolastico di geografia open access e modulare. Il docente sceglie moduli e varianti (base, semplificata, locale, CLIL, laboratorio), li ordina in parti e ottiene il file manifest YAML del proprio libro. Mostra in tempo reale ore totali e copertura dei traguardi delle Indicazioni nazionali.">
+<title>Innesti — compositore dei libri</title>
+<meta name="claude:search" content="Compositore web di Innesti, piattaforma di libri scolastici open access e modulari per più discipline, ordini di scuola e classi. Il docente sceglie moduli e varianti (base, semplificata, locale, CLIL, laboratorio), li ordina in parti e ottiene il file manifest YAML del proprio libro. Mostra in tempo reale ore totali e copertura dei traguardi delle Indicazioni nazionali.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -29,8 +29,8 @@ header h1{font-size:clamp(30px,5vw,48px);font-weight:650}
 header p{margin:8px 0 0;max-width:68ch;opacity:.92}
 </style>
 <header><div class="wrap">
-  <h1>Componi il tuo libro di geografia</h1>
-  <p>Scegli gli argomenti e la variante giusta per la tua classe, mettili in ordine e copia il manifest: da quel file nasce il libro in versione web, PDF ed EPUB.</p>
+  <h1>Componi il libro della tua classe</h1>
+  <p>Scegli disciplina e classe, poi gli argomenti e la variante giusta per i tuoi studenti, mettili in ordine e copia il manifest: da quel file nasce il libro in versione web, PDF ed EPUB.</p>
 </div></header>
 
 <style>
@@ -46,6 +46,7 @@ header p{margin:8px 0 0;max-width:68ch;opacity:.92}
 .var{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border-radius:12px;background:light-dark(#f1ede1,#22342e);margin-top:8px}
 .var b{flex:1 1 220px}
 .tag{font-size:13px;padding:3px 9px;border-radius:99px;background:var(--plain);color:#fff;white-space:nowrap}
+.tag.i{background:var(--acc)}
 .tag.x{background:transparent;color:var(--mute);border:1px solid var(--line)}
 .var button{background:var(--acc);color:#fff;border:0;font-weight:700}
 </style>
@@ -53,7 +54,8 @@ header p{margin:8px 0 0;max-width:68ch;opacity:.92}
 <section class="panel" aria-labelledby="cat-t">
   <h2 id="cat-t">Catalogo</h2>
   <div class="filters">
-    <label>Classe<select id="f-classe"><option value="">tutte</option><option>1</option><option>2</option><option>3</option></select></label>
+    <label>Disciplina<select id="f-disc"><option value="">tutte</option></select></label>
+    <label>Classe<select id="f-classe"><option value="">tutte</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
     <label>Profilo<select id="f-profilo"><option value="">tutti</option></select></label>
   </div>
   <div id="catalogo"></div>
@@ -89,7 +91,11 @@ pre{background:light-dark(#1d2a25,#0d1512);color:#e9efe9;border-radius:12px;padd
   <h2 id="lib-t">Il tuo libro</h2>
   <div class="meta">
     <label class="full">Titolo<input id="m-titolo" value="Geografia 1 — Il mondo vicino"></label>
-    <label>Classe<input id="m-classe" value="1ª B"></label>
+    <label>Disciplina<select id="m-disc"></select></label>
+    <label>Ordine di scuola<select id="m-ordine"></select></label>
+    <label>Classe (numero)<select id="m-num"></select></label>
+    <label>Mappa curricolare<select id="m-curr"></select></label>
+    <label>Classe e sezione<input id="m-classe" value="1ª B"></label>
     <label>Anno scolastico<input id="m-anno" value="2026/27"></label>
     <label class="full">Docente<input id="m-docente" placeholder="Nome e cognome"></label>
   </div>
@@ -102,7 +108,7 @@ pre{background:light-dark(#1d2a25,#0d1512);color:#e9efe9;border-radius:12px;padd
   <div class="actions"><button id="add-part">+ Nuova parte</button><button id="reset">Svuota</button></div>
   <div id="avvisi"></div>
   <div class="cov">
-    <h3>Traguardi delle Indicazioni nazionali 2025</h3>
+    <h3>Traguardi della mappa curricolare</h3>
     <div id="cov-t"></div>
     <p style="font-size:13px;color:var(--mute);margin:8px 0 0" id="rif"></p>
   </div>
@@ -113,7 +119,7 @@ pre{background:light-dark(#1d2a25,#0d1512);color:#e9efe9;border-radius:12px;padd
 </main>
 
 <!-- CATALOGO:INIZIO -->
-<script type="application/json" id="catalogo-dati">{"generato": "2026-12-13", "commit": "b9ca097", "curricolo": {"riferimento": {"norma": "DM 9 dicembre 2025, n. 221", "gazzetta": "GU Serie Generale n. 21 del 27 gennaio 2026", "in_vigore": "2026-02-11", "applicazione": "dalle classi prime, a.s. 2026/27", "concetti_chiave": ["paesaggio", "transcalarità", "territorializzazione"]}, "traguardi": {"T1": "Collocarsi nello spazio come cittadini consapevoli, dalla scala locale a quella mondiale, padroneggiando i dati essenziali di geografia fisica e umana.", "T2": "Leggere e interpretare i paesaggi mediterranei ed europei e il rapporto tra società e ambiente.", "T3": "Analizzare le interazioni tra attività umane e sistema Terra, immaginando anche soluzioni per migliorare i luoghi.", "T4": "Comprendere il ruolo delle strutture politico-amministrative, economiche, sociali e ambientali nell'organizzazione dei territori."}, "obiettivi": {"ORI": {"nucleo": "Orientamento", "sintesi": "Usare carte, bussola, coordinate e carte storiche; confrontare rappresentazioni a scale ed epoche diverse; applicare la transcalarità."}, "LIN": {"nucleo": "Linguaggio della geograficità", "sintesi": "Usare il lessico geografico di base; interpretare simboli e legende."}, "PAE": {"nucleo": "Paesaggio e territorio", "sintesi": "Conoscere gli elementi fisici di Italia, Europa e mondo; riconoscere il valore del paesaggio (art. 9 Cost.); analizzare l'impatto delle attività umane."}, "REL": {"nucleo": "Relazioni e dinamiche", "sintesi": "Riflettere sulla tutela dei beni ambientali e culturali; conoscere cambiamento climatico, migrazioni, urbanizzazione, crescita della popolazione."}, "ORG": {"nucleo": "Organizzazione territoriale", "sintesi": "Localizzare Stati e città; conoscere l'organizzazione amministrativa italiana, l'Unione europea e i continenti."}}, "conoscenze": {"K1": "Dati di geografia fisica e umana (città, regioni, Stati, capitali, continenti, mari, monti, fiumi, laghi).", "K2": "Sistemi naturali e antropici e loro interazioni.", "K3": "Caratteri dei paesaggi: montagna, collina, pianura, coste, isole, aree aride, polari e marine.", "K4": "Linguaggio cartografico, carte tematiche e fonti statistiche.", "K5": "Trasformazione dell'ambiente e uso sostenibile delle risorse.", "K6": "Grandi sfide contemporanee: sostenibilità, migrazioni, urbanizzazione, globalizzazione.", "K7": "Organizzazione dei territori dall'Italia al mondo, comprese le organizzazioni sovranazionali."}}, "moduli": [{"id": "orientamento-carte", "titolo": "Orientarsi e leggere le carte", "nucleo": "ORI", "descrizione": "Punti cardinali, scala, coordinate, legenda e tipi di carta, fino alle carte digitali.", "prerequisiti": [], "varianti": [{"modulo": "orientamento-carte", "variante": "base", "titolo": "Orientarsi e leggere le carte", "descrizione": "Versione di riferimento del modulo.", "classe": [1], "lingua": "it", "durata_ore": 6, "profilo": "base", "autori": ["Federico Gianoli"], "licenza": "CC-BY-SA-4.0", "traguardi": ["T1"], "obiettivi": ["ORI", "LIN"], "conoscenze": ["K4"]}, {"modulo": "orientamento-carte", "variante": "clil-en", "titolo": "Finding your way: reading maps", "descrizione": "Variante CLIL in inglese (livello A2-B1) con glossario bilingue.", "classe": [1], "lingua": "en", "durata_ore": 4, "profilo": "clil", "autori": ["Federico Gianoli"], "licenza": "CC-BY-SA-4.0", "traguardi": ["T1"], "obiettivi": ["ORI", "LIN"], "conoscenze": ["K4"], "deriva_da": "orientamento-carte/base"}, {"modulo": "orientamento-carte", "variante": "semplificata", "titolo": "Orientarsi e leggere le carte", "descrizione": "Testo ad alta leggibilità per studenti con BES/DSA: frasi brevi, una idea per paragrafo, parole chiave evidenziate.", "classe": [1], "lingua": "it", "durata_ore": 6, "profilo": "semplificato", "autori": ["Federico Gianoli"], "licenza": "CC-BY-SA-4.0", "traguardi": ["T1"], "obiettivi": ["ORI", "LIN"], "conoscenze": ["K4"], "deriva_da": "orientamento-carte/base"}]}, {"id": "paesaggio-pianura", "titolo": "Il paesaggio di pianura", "nucleo": "PAE", "descrizione": "Come nasce una pianura alluvionale, la Pianura Padana e le trasformazioni umane del paesaggio.", "prerequisiti": ["orientamento-carte"], "varianti": [{"modulo": "paesaggio-pianura", "variante": "approfondimento", "titolo": "Il paesaggio di pianura: un problema di scala", "descrizione": "Variante di approfondimento centrata sulla transcalarità e sulle fonti statistiche.", "classe": [1, 2], "lingua": "it", "durata_ore": 8, "profilo": "approfondimento", "autori": ["Federico Gianoli"], "licenza": "CC-BY-SA-4.0", "traguardi": ["T1", "T2", "T3"], "obiettivi": ["ORI", "PAE", "REL"], "conoscenze": ["K2", "K3", "K4", "K5"], "prerequisiti": ["orientamento-carte"], "deriva_da": "paesaggio-pianura/base"}, {"modulo": "paesaggio-pianura", "variante": "base", "titolo": "Il paesaggio di pianura", "descrizione": "Versione di riferimento del modulo.", "classe": [1], "lingua": "it", "durata_ore": 6, "profilo": "base", "autori": ["Federico Gianoli"], "licenza": "CC-BY-SA-4.0", "traguardi": ["T2", "T3"], "obiettivi": ["PAE", "REL"], "conoscenze": ["K2", "K3", "K5"], "prerequisiti": ["orientamento-carte"]}, {"modulo": "paesaggio-pianura", "variante": "locale-padova", "titolo": "Il paesaggio di pianura intorno a Padova", "descrizione": "Variante locale: la pianura padovana come caso di studio, con uscita sul territorio.", "classe": [1], "lingua": "it", "durata_ore": 8, "profilo": "locale", "luogo": "Padova e provincia", "autori": ["Federico Gianoli"], "licenza": "CC-BY-SA-4.0", "traguardi": ["T1", "T2", "T3"], "obiettivi": ["ORI", "PAE", "REL"], "conoscenze": ["K2", "K3", "K5"], "prerequisiti": ["orientamento-carte"], "deriva_da": "paesaggio-pianura/base"}]}, {"id": "clima-che-cambia", "titolo": "Il clima che cambia", "nucleo": "REL", "descrizione": "Tempo e clima, i climi d'Italia, il cambiamento climatico: cause, effetti, mitigazione e adattamento.", "prerequisiti": ["orientamento-carte"], "varianti": [{"modulo": "clima-che-cambia", "variante": "base", "titolo": "Il clima che cambia", "descrizione": "Versione di riferimento del modulo.", "classe": [1, 3], "lingua": "it", "durata_ore": 6, "profilo": "base", "autori": ["Federico Gianoli"], "licenza": "CC-BY-SA-4.0", "traguardi": ["T3"], "obiettivi": ["REL", "PAE"], "conoscenze": ["K2", "K5", "K6"], "prerequisiti": ["orientamento-carte"]}, {"modulo": "clima-che-cambia", "variante": "laboratorio-dati", "titolo": "Il clima che cambia: laboratorio con i dati", "descrizione": "Variante laboratoriale: gli studenti calcolano medie e anomalie di temperatura da dati aperti.", "classe": [2, 3], "lingua": "it", "durata_ore": 8, "profilo": "laboratorio", "autori": ["Federico Gianoli"], "licenza": "CC-BY-SA-4.0", "traguardi": ["T1", "T3"], "obiettivi": ["REL", "LIN"], "conoscenze": ["K4", "K5", "K6"], "prerequisiti": ["orientamento-carte"], "deriva_da": "clima-che-cambia/base"}, {"modulo": "clima-che-cambia", "variante": "semplificata", "titolo": "Il clima che cambia", "descrizione": "Testo ad alta leggibilità per studenti con BES/DSA.", "classe": [1, 3], "lingua": "it", "durata_ore": 5, "profilo": "semplificato", "autori": ["Federico Gianoli"], "licenza": "CC-BY-SA-4.0", "traguardi": ["T3"], "obiettivi": ["REL"], "conoscenze": ["K5", "K6"], "deriva_da": "clima-che-cambia/base"}]}]}</script>
+<script type="application/json" id="catalogo-dati">{"generato": "2026-12-13", "commit": "ae304d3", "ordini": [{"id": "primaria", "nome": "Scuola primaria", "classi": [1, 2, 3, 4, 5]}, {"id": "secondaria-1", "nome": "Scuola secondaria di primo grado", "classi": [1, 2, 3]}, {"id": "secondaria-2", "nome": "Scuola secondaria di secondo grado", "classi": [1, 2, 3, 4, 5]}], "discipline": [{"id": "geografia", "nome": "Geografia", "sigla": "GEO"}, {"id": "storia", "nome": "Storia", "sigla": "STO"}, {"id": "scienze", "nome": "Scienze", "sigla": "SCI"}, {"id": "educazione-civica", "nome": "Educazione civica", "sigla": "CIV"}], "curricoli": [{"id": "primo-ciclo-2025/geografia-secondaria-1", "disciplina": "geografia", "ordine": "secondaria-1", "classi": [1, 2, 3], "riferimento": {"norma": "DM 9 dicembre 2025, n. 221", "gazzetta": "GU Serie Generale n. 21 del 27 gennaio 2026", "in_vigore": "2026-02-11", "applicazione": "dalle classi prime, a.s. 2026/27", "concetti_chiave": ["paesaggio", "transcalarità", "territorializzazione"]}, "codici": {"GEO-S1.T1": {"tipo": "traguardo", "testo": "Collocarsi nello spazio come cittadini consapevoli, dalla scala locale a quella mondiale, padroneggiando i dati essenziali di geografia fisica e umana."}, "GEO-S1.T2": {"tipo": "traguardo", "testo": "Leggere e interpretare i paesaggi mediterranei ed europei e il rapporto tra società e ambiente."}, "GEO-S1.T3": {"tipo": "traguardo", "testo": "Analizzare le interazioni tra attività umane e sistema Terra, immaginando anche soluzioni per migliorare i luoghi."}, "GEO-S1.T4": {"tipo": "traguardo", "testo": "Comprendere il ruolo delle strutture politico-amministrative, economiche, sociali e ambientali nell'organizzazione dei territori."}, "GEO-S1.ORI": {"tipo": "obiettivo", "testo": "Orientamento — usare carte, bussola, coordinate e carte storiche; confrontare rappresentazioni a scale ed epoche diverse; applicare la transcalarità."}, "GEO-S1.LIN": {"tipo": "obiettivo", "testo": "Linguaggio della geograficità — usare il lessico geografico di base; interpretare simboli e legende."}, "GEO-S1.PAE": {"tipo": "obiettivo", "testo": "Paesaggio e territorio — conoscere gli elementi fisici di Italia, Europa e mondo; riconoscere il valore del paesaggio (art. 9 Cost.); analizzare l'impatto delle attività umane."}, "GEO-S1.REL": {"tipo": "obiettivo", "testo": "Relazioni e dinamiche — riflettere sulla tutela dei beni ambientali e culturali; conoscere cambiamento climatico, migrazioni, urbanizzazione, crescita della popolazione."}, "GEO-S1.ORG": {"tipo": "obiettivo", "testo": "Organizzazione territoriale — localizzare Stati e città; conoscere l'organizzazione amministrativa italiana, l'Unione europea e i continenti."}, "GEO-S1.K1": {"tipo": "conoscenza", "testo": "Dati di geografia fisica e umana (città, regioni, Stati, capitali, continenti, mari, monti, fiumi, laghi)."}, "GEO-S1.K2": {"tipo": "conoscenza", "testo": "Sistemi naturali e antropici e loro interazioni."}, "GEO-S1.K3": {"tipo": "conoscenza", "testo": "Caratteri dei paesaggi: montagna, collina, pianura, coste, isole, aree aride, polari e marine."}, "GEO-S1.K4": {"tipo": "conoscenza", "testo": "Linguaggio cartografico, carte tematiche e fonti statistiche."}, "GEO-S1.K5": {"tipo": "conoscenza", "testo": "Trasformazione dell'ambiente e uso sostenibile delle risorse."}, "GEO-S1.K6": {"tipo": "conoscenza", "testo": "Grandi sfide contemporanee: sostenibilità, migrazioni, urbanizzazione, globalizzazione."}, "GEO-S1.K7": {"tipo": "conoscenza", "testo": "Organizzazione dei territori dall'Italia al mondo, comprese le organizzazioni sovranazionali."}}}], "moduli": [{"id": "geografia/orientamento-carte", "disciplina": "geografia", "titolo": "Orientarsi e leggere le carte", "descrizione": "Punti cardinali, scala, coordinate, legenda e tipi di carta, fino alle carte digitali.", "prerequisiti": [], "varianti": [{"modulo": "orientamento-carte", "variante": "base", "titolo": "Orientarsi e leggere le carte", "descrizione": "Versione di riferimento del modulo.", "discipline": ["geografia"], "ordine": "secondaria-1", "classe": [1], "lingua": "it", "durata_ore": 6, "profilo": "base", "autori": ["Federico Gianoli"], "licenza": "CC-BY-SA-4.0", "codici": ["GEO-S1.T1", "GEO-S1.ORI", "GEO-S1.LIN", "GEO-S1.K4"]}, {"modulo": "orientamento-carte", "variante": "clil-en", "titolo": "Finding your way: reading maps", "descrizione": "Variante CLIL in inglese (livello A2-B1) con glossario bilingue.", "discipline": ["geografia"], "ordine": "secondaria-1", "classe": [1], "lingua": "en", "durata_ore": 4, "profilo": "clil", "autori": ["Federico Gianoli"], "licenza": "CC-BY-SA-4.0", "codici": ["GEO-S1.T1", "GEO-S1.ORI", "GEO-S1.LIN", "GEO-S1.K4"], "deriva_da": "geografia/orientamento-carte/base"}, {"modulo": "orientamento-carte", "variante": "semplificata", "titolo": "Orientarsi e leggere le carte", "descrizione": "Testo ad alta leggibilità per studenti con BES/DSA: frasi brevi, una idea per paragrafo, parole chiave evidenziate.", "discipline": ["geografia"], "ordine": "secondaria-1", "classe": [1], "lingua": "it", "durata_ore": 6, "profilo": "semplificato", "autori": ["Federico Gianoli"], "licenza": "CC-BY-SA-4.0", "codici": ["GEO-S1.T1", "GEO-S1.ORI", "GEO-S1.LIN", "GEO-S1.K4"], "deriva_da": "geografia/orientamento-carte/base"}]}, {"id": "geografia/paesaggio-pianura", "disciplina": "geografia", "titolo": "Il paesaggio di pianura", "descrizione": "Come nasce una pianura alluvionale, la Pianura Padana e le trasformazioni umane del paesaggio.", "prerequisiti": ["geografia/orientamento-carte"], "varianti": [{"modulo": "paesaggio-pianura", "variante": "approfondimento", "titolo": "Il paesaggio di pianura: un problema di scala", "descrizione": "Variante di approfondimento centrata sulla transcalarità e sulle fonti statistiche.", "discipline": ["geografia"], "ordine": "secondaria-1", "classe": [1, 2], "lingua": "it", "durata_ore": 8, "profilo": "approfondimento", "autori": ["Federico Gianoli"], "licenza": "CC-BY-SA-4.0", "codici": ["GEO-S1.T1", "GEO-S1.T2", "GEO-S1.T3", "GEO-S1.ORI", "GEO-S1.PAE", "GEO-S1.REL", "GEO-S1.K2", "GEO-S1.K3", "GEO-S1.K4", "GEO-S1.K5"], "prerequisiti": ["geografia/orientamento-carte"], "deriva_da": "geografia/paesaggio-pianura/base"}, {"modulo": "paesaggio-pianura", "variante": "base", "titolo": "Il paesaggio di pianura", "descrizione": "Versione di riferimento del modulo.", "discipline": ["geografia"], "ordine": "secondaria-1", "classe": [1], "lingua": "it", "durata_ore": 6, "profilo": "base", "autori": ["Federico Gianoli"], "licenza": "CC-BY-SA-4.0", "codici": ["GEO-S1.T2", "GEO-S1.T3", "GEO-S1.PAE", "GEO-S1.REL", "GEO-S1.K2", "GEO-S1.K3", "GEO-S1.K5"], "prerequisiti": ["geografia/orientamento-carte"]}, {"modulo": "paesaggio-pianura", "variante": "locale-padova", "titolo": "Il paesaggio di pianura intorno a Padova", "descrizione": "Variante locale: la pianura padovana come caso di studio, con uscita sul territorio.", "discipline": ["geografia"], "ordine": "secondaria-1", "classe": [1], "lingua": "it", "durata_ore": 8, "profilo": "locale", "luogo": "Padova e provincia", "autori": ["Federico Gianoli"], "licenza": "CC-BY-SA-4.0", "codici": ["GEO-S1.T1", "GEO-S1.T2", "GEO-S1.T3", "GEO-S1.ORI", "GEO-S1.PAE", "GEO-S1.REL", "GEO-S1.K2", "GEO-S1.K3", "GEO-S1.K5"], "prerequisiti": ["geografia/orientamento-carte"], "deriva_da": "geografia/paesaggio-pianura/base"}]}, {"id": "geografia/clima-che-cambia", "disciplina": "geografia", "titolo": "Il clima che cambia", "descrizione": "Tempo e clima, i climi d'Italia, il cambiamento climatico: cause, effetti, mitigazione e adattamento.", "prerequisiti": ["geografia/orientamento-carte"], "varianti": [{"modulo": "clima-che-cambia", "variante": "base", "titolo": "Il clima che cambia", "descrizione": "Versione di riferimento del modulo.", "discipline": ["geografia", "scienze"], "ordine": "secondaria-1", "classe": [1, 3], "lingua": "it", "durata_ore": 6, "profilo": "base", "autori": ["Federico Gianoli"], "licenza": "CC-BY-SA-4.0", "codici": ["GEO-S1.T3", "GEO-S1.REL", "GEO-S1.PAE", "GEO-S1.K2", "GEO-S1.K5", "GEO-S1.K6"], "prerequisiti": ["geografia/orientamento-carte"]}, {"modulo": "clima-che-cambia", "variante": "laboratorio-dati", "titolo": "Il clima che cambia: laboratorio con i dati", "descrizione": "Variante laboratoriale: gli studenti calcolano medie e anomalie di temperatura da dati aperti.", "discipline": ["geografia", "scienze"], "ordine": "secondaria-1", "classe": [2, 3], "lingua": "it", "durata_ore": 8, "profilo": "laboratorio", "autori": ["Federico Gianoli"], "licenza": "CC-BY-SA-4.0", "codici": ["GEO-S1.T1", "GEO-S1.T3", "GEO-S1.REL", "GEO-S1.LIN", "GEO-S1.K4", "GEO-S1.K5", "GEO-S1.K6"], "prerequisiti": ["geografia/orientamento-carte"], "deriva_da": "geografia/clima-che-cambia/base"}, {"modulo": "clima-che-cambia", "variante": "semplificata", "titolo": "Il clima che cambia", "descrizione": "Testo ad alta leggibilità per studenti con BES/DSA.", "discipline": ["geografia"], "ordine": "secondaria-1", "classe": [1, 3], "lingua": "it", "durata_ore": 5, "profilo": "semplificato", "autori": ["Federico Gianoli"], "licenza": "CC-BY-SA-4.0", "codici": ["GEO-S1.T3", "GEO-S1.REL", "GEO-S1.K5", "GEO-S1.K6"], "deriva_da": "geografia/clima-che-cambia/base"}]}]}</script>
 <!-- CATALOGO:FINE -->
 
 <script>
@@ -121,27 +127,46 @@ pre{background:light-dark(#1d2a25,#0d1512);color:#e9efe9;border-radius:12px;padd
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PROFILI = {base:'base',semplificato:'semplificata',approfondimento:'approfondimento',locale:'locale',clil:'CLIL',laboratorio:'laboratorio'};
+const CHIAVE = 'innesti-compositore-v2';
 let CAT = JSON.parse($('catalogo-dati').textContent || '{}');
-let stato = {parti:[{titolo:'Parte prima', voci:[]}]};
-try { const s = JSON.parse(localStorage.getItem('compositore-geo') || 'null'); if (s && s.parti) stato = s; } catch (e) {}
+let stato = null;
+try { stato = JSON.parse(localStorage.getItem(CHIAVE) || 'null'); } catch (e) {}
 
-const variante = (m, v) => CAT.moduli.find(x => x.id === m)?.varianti.find(x => x.variante === v);
-const salva = () => { try { localStorage.setItem('compositore-geo', JSON.stringify(stato)); } catch (e) {} };
+const modulo = id => CAT.moduli.find(x => x.id === id);
+const variante = (m, v) => modulo(m)?.varianti.find(x => x.variante === v);
+const nomeDisc = id => CAT.discipline.find(d => d.id === id)?.nome || id;
+const salva = () => { try { localStorage.setItem(CHIAVE, JSON.stringify(stato)); } catch (e) {} };
+const curricolo = () => CAT.curricoli.find(c => c.id === stato.curricolo);
+const interdisc = (m, v) => m.disciplina !== stato.disciplina || (v.discipline || []).length > 1;
+
+function opzioni(sel, coppie, valore) {
+  sel.innerHTML = coppie.map(([v, l]) => `<option value="${esc(v)}"${String(v) === String(valore) ? ' selected' : ''}>${esc(l)}</option>`).join('');
+}
+function disegnaMeta() {
+  opzioni($('m-disc'), CAT.discipline.map(d => [d.id, d.nome]), stato.disciplina);
+  opzioni($('m-ordine'), CAT.ordini.map(o => [o.id, o.nome]), stato.ordine);
+  const ord = CAT.ordini.find(o => o.id === stato.ordine);
+  opzioni($('m-num'), (ord?.classi || [1]).map(i => [i, i + 'ª']), stato.classe);
+  const cs = CAT.curricoli.filter(c => c.disciplina === stato.disciplina && c.ordine === stato.ordine);
+  if (!cs.some(c => c.id === stato.curricolo)) stato.curricolo = cs[0]?.id || '';
+  opzioni($('m-curr'), cs.length ? cs.map(c => [c.id, c.id]) : [['', 'nessuna mappa per questa scelta']], stato.curricolo);
+  ['titolo','classe','anno','docente'].forEach(k => { $('m-' + k).value = stato.libro[k] ?? ''; });
+}
 
 function disegnaCatalogo() {
-  const fc = $('f-classe').value, fp = $('f-profilo').value;
-  $('catalogo').innerHTML = CAT.moduli.map(m => {
-    const vs = m.varianti.filter(v => (!fc || v.classe.includes(+fc)) && (!fp || v.profilo === fp));
+  const fd = $('f-disc').value, fc = $('f-classe').value, fp = $('f-profilo').value;
+  $('catalogo').innerHTML = CAT.moduli.filter(m => !fd || m.disciplina === fd).map(m => {
+    const vs = m.varianti.filter(v => v.ordine === stato.ordine && (!fc || v.classe.includes(+fc)) && (!fp || v.profilo === fp));
     if (!vs.length) return '';
-    return `<div class="mod"><h3>${esc(m.titolo)}</h3><p class="d">${esc(m.descrizione)}</p>` +
+    return `<div class="mod"><h3>${esc(m.titolo)}</h3><p class="d">${esc(nomeDisc(m.disciplina))} · ${esc(m.descrizione)}</p>` +
       vs.map(v => `<div class="var"><b>${esc(v.titolo)}</b>
         <span class="tag">${esc(PROFILI[v.profilo] || v.profilo)}</span>
+        ${interdisc(m, v) ? `<span class="tag i">${esc((v.discipline || [m.disciplina]).map(nomeDisc).join(' + '))}</span>` : ''}
         <span class="tag x">${esc(v.lingua.toUpperCase())}</span>
         <span class="tag x">classe ${esc(v.classe.join('ª, '))}ª</span>
         <span class="tag x">${esc(v.durata_ore)} h</span>
-        <span class="tag x">${esc(v.traguardi.join(' '))}</span>
         <button data-m="${esc(m.id)}" data-v="${esc(v.variante)}" aria-label="Aggiungi ${esc(v.titolo)}, variante ${esc(v.variante)}">Aggiungi</button></div>`).join('') + '</div>';
-  }).join('') || '<p class="empty">Nessuna variante per questi filtri.</p>';
+  }).join('') || '<p class="empty">Nessuna variante per questi filtri e questo ordine di scuola.</p>';
 }
 
 function disegnaLibro() {
@@ -158,17 +183,23 @@ function disegnaLibro() {
 
   const voci = stato.parti.flatMap(p => p.voci);
   const vs = voci.map(x => variante(x.modulo, x.variante)).filter(Boolean);
-  const tr = new Set(vs.flatMap(v => v.traguardi));
+  const codici = new Set(vs.flatMap(v => v.codici || []));
+  const c = curricolo();
+  const trag = c ? Object.entries(c.codici).filter(([, v]) => v.tipo === 'traguardo') : [];
+  const coperti = trag.filter(([k]) => codici.has(k)).length;
   $('s-cap').textContent = voci.length;
   $('s-ore').textContent = vs.reduce((a, v) => a + v.durata_ore, 0);
-  $('s-tr').textContent = `${tr.size}/4`;
-  $('cov-t').innerHTML = Object.entries(CAT.curricolo.traguardi).map(([k, t]) =>
-    `<div class="row ${tr.has(k) ? 'on' : 'off'}"><b>${esc(k)}</b><span>${esc(t)}</span></div>`).join('');
+  $('s-tr').textContent = `${coperti}/${trag.length}`;
+  $('cov-t').innerHTML = trag.map(([k, v]) =>
+    `<div class="row ${codici.has(k) ? 'on' : 'off'}"><b>${esc(k.split('.')[1])}</b><span>${esc(v.testo)}</span></div>`).join('')
+    || '<p class="empty">Nessuna mappa curricolare per questa disciplina e questo ordine di scuola.</p>';
+  $('rif').textContent = c ? `${c.id} — ${c.riferimento.norma}, ${c.riferimento.gazzetta}. Sintesi del progetto, non testo ufficiale.` : '';
 
   const avvisi = [], visti = new Set();
   voci.forEach(x => {
-    const m = CAT.moduli.find(y => y.id === x.modulo);
-    (m?.prerequisiti || []).forEach(p => { if (!visti.has(p)) avvisi.push(`«${m.titolo}» presuppone «${CAT.moduli.find(y => y.id === p)?.titolo || p}», che non lo precede.`); });
+    const m = modulo(x.modulo), v = variante(x.modulo, x.variante);
+    (m?.prerequisiti || []).forEach(p => { if (!visti.has(p)) avvisi.push(`«${m.titolo}» presuppone «${modulo(p)?.titolo || p}», che non lo precede.`); });
+    if (m && v && interdisc(m, v)) avvisi.push(`«${v.titolo}» è interdisciplinare: concordalo con i colleghi di ${(v.discipline || [m.disciplina]).filter(d => d !== stato.disciplina).map(nomeDisc).join(', ') || nomeDisc(m.disciplina)}.`);
     visti.add(x.modulo);
   });
   $('avvisi').innerHTML = avvisi.map(a => `<p class="warn">⚠ ${esc(a)}</p>`).join('');
@@ -176,13 +207,17 @@ function disegnaLibro() {
   salva();
 }
 
-function q(s) { return '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"'; }
+const q = s => '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
+const slug = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 function yaml() {
-  const L = [`# Generato dal compositore — catalogo ${CAT.commit || CAT.generato || ''}`, 'libro:'];
-  [['titolo','m-titolo'],['classe','m-classe'],['anno_scolastico','m-anno'],['docente','m-docente']].forEach(([k, id]) => {
-    const v = $(id).value.trim(); if (v) L.push(`  ${k}: ${q(v)}`);
+  const l = stato.libro;
+  const L = [`# Generato dal compositore di Innesti — catalogo ${CAT.commit || CAT.generato || ''}`,
+    `id: ${slug([l.anno, l.classe, stato.disciplina].join('-')) || 'nuovo-libro'}`, 'libro:'];
+  [['titolo','titolo'],['classe','classe'],['anno_scolastico','anno'],['docente','docente']].forEach(([k, s]) => {
+    const v = (l[s] || '').trim(); if (v) L.push(`  ${k}: ${q(v)}`);
   });
-  L.push('formati: [html, pdf, epub]', 'parti:');
+  L.push(`disciplina: ${stato.disciplina}`, `ordine: ${stato.ordine}`, `classe: ${stato.classe}`,
+         `curricolo: ${stato.curricolo}`, 'formati:', '  - html', '  - pdf', '  - epub', 'parti:');
   stato.parti.forEach(p => {
     L.push(`  - titolo: ${q(p.titolo)}`, '    moduli:');
     if (!p.voci.length) L.push('      []');
@@ -208,29 +243,37 @@ $('parti').addEventListener('change', e => {
   if (e.target.dataset.pt !== undefined) { stato.parti[+e.target.dataset.pt].titolo = e.target.value; disegnaLibro(); }
 });
 $('add-part').addEventListener('click', () => { stato.parti.push({titolo: `Parte ${stato.parti.length + 1}`, voci: []}); disegnaLibro(); });
-$('reset').addEventListener('click', () => { stato = {parti: [{titolo: 'Parte prima', voci: []}]}; disegnaLibro(); });
-['m-titolo','m-classe','m-anno','m-docente'].forEach(id => $(id).addEventListener('input', () => $('yaml').textContent = yaml()));
-['f-classe','f-profilo'].forEach(id => $(id).addEventListener('change', disegnaCatalogo));
+$('reset').addEventListener('click', () => { stato.parti = [{titolo: 'Parte prima', voci: []}]; disegnaLibro(); });
+[['m-titolo','titolo'],['m-classe','classe'],['m-anno','anno'],['m-docente','docente']].forEach(([id, k]) =>
+  $(id).addEventListener('input', () => { stato.libro[k] = $(id).value; $('yaml').textContent = yaml(); salva(); }));
+$('m-disc').addEventListener('change', () => { stato.disciplina = $('m-disc').value; $('f-disc').value = stato.disciplina; tutto(); });
+$('m-ordine').addEventListener('change', () => { stato.ordine = $('m-ordine').value; stato.classe = 1; tutto(); });
+$('m-num').addEventListener('change', () => { stato.classe = +$('m-num').value; $('f-classe').value = stato.classe; tutto(); });
+$('m-curr').addEventListener('change', () => { stato.curricolo = $('m-curr').value; disegnaLibro(); });
+['f-disc','f-classe','f-profilo'].forEach(id => $(id).addEventListener('change', disegnaCatalogo));
 $('copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(yaml()); $('copied').textContent = 'Copiato.'; }
   catch (e) { $('copied').textContent = 'Copia non consentita: seleziona il testo qui sopra.'; }
 });
+function tutto() { disegnaMeta(); disegnaCatalogo(); disegnaLibro(); }
 
 async function avvia() {
   if (!CAT.moduli) {
     try { CAT = await (await fetch('catalogo.json')).json(); }
     catch (e) { $('catalogo').innerHTML = '<p class="empty">Catalogo non trovato: esegui «python tools/componi.py catalogo».</p>'; return; }
   }
+  $('f-disc').innerHTML += CAT.discipline.filter(d => CAT.moduli.some(m => m.disciplina === d.id)).map(d => `<option value="${esc(d.id)}">${esc(d.nome)}</option>`).join('');
   const profili = [...new Set(CAT.moduli.flatMap(m => m.varianti.map(v => v.profilo)))];
   $('f-profilo').innerHTML += profili.map(p => `<option value="${esc(p)}">${esc(PROFILI[p] || p)}</option>`).join('');
-  const r = CAT.curricolo.riferimento;
-  $('rif').textContent = `${r.norma}, ${r.gazzetta}. Sintesi del progetto, non testo ufficiale.`;
-  if (!stato.parti.some(p => p.voci.length)) {
-    stato = {parti: [
-      {titolo: 'Gli strumenti del geografo', voci: [{modulo: 'orientamento-carte', variante: 'base'}]},
-      {titolo: 'Paesaggi e territorio', voci: [{modulo: 'paesaggio-pianura', variante: 'locale-padova'}, {modulo: 'clima-che-cambia', variante: 'base'}]}]};
+  if (!stato || !stato.parti) {
+    stato = {disciplina: 'geografia', ordine: 'secondaria-1', classe: 1, curricolo: '',
+      libro: {titolo: 'Geografia 1 — Il mondo vicino', classe: '1ª B', anno: '2026/27', docente: ''},
+      parti: [
+        {titolo: 'Gli strumenti del geografo', voci: [{modulo: 'geografia/orientamento-carte', variante: 'base'}]},
+        {titolo: 'Paesaggi e territorio', voci: [{modulo: 'geografia/paesaggio-pianura', variante: 'locale-padova'}, {modulo: 'geografia/clima-che-cambia', variante: 'base'}]}]};
   }
-  disegnaCatalogo(); disegnaLibro();
+  $('f-disc').value = stato.disciplina; $('f-classe').value = stato.classe;
+  tutto();
 }
 avvia();
 }
