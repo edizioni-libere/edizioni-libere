@@ -15,8 +15,8 @@ Nei passaggi sostituisci `edizioni-libere` con il nome reale dell'organizzazione
    ```
 
 3. **Settings → Pages** → *Source*: **GitHub Actions**. Al primo push l'automazione genera e pubblica il sito (prima su `edizioni-libere.github.io/edizioni-libere/`).
-4. **Settings → Rules → New branch ruleset** su `main`: pull request obbligatoria, 1 approvazione, *Require review from Code Owners*, controllo `libri` superato.
-5. **Teams** dell'organizzazione: `curatori`, `revisori-geografia` (e gli altri in `.github/CODEOWNERS`).
+4. **Settings → Actions → General → Workflow permissions**: *Read and write permissions*, così il workflow `pubblica-proposte.yml` può pubblicare le proposte. Non impostare regole su `main` che chiedano approvazioni a mano: bloccherebbero la pubblicazione automatica.
+5. **Teams** dell'organizzazione: `curatori` (decidono sulle modifiche ai testi di altri e sui file tecnici).
 
 ## 2. Dominio edizionilibere.eu
 
@@ -70,7 +70,7 @@ L'area docenti è su `https://edizionilibere.eu/admin/`.
 
 1. Un docente salva nell'area docenti → si apre una pull request.
 2. L'automazione la controlla (metadati, fonti, licenze, immagini, testi d'autore) e prova a generare i libri.
-3. Un revisore approva e unisce → l'automazione rigenera tutti i libri e pubblica il sito in pochi minuti.
+3. Se i controlli passano e la proposta tocca solo testi propri o nuovi, `pubblica-proposte.yml` la unisce da solo → l'automazione rigenera i libri e pubblica il sito in pochi minuti.
 
 ## Prova in locale
 

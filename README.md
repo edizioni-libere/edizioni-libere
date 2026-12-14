@@ -45,7 +45,7 @@ Le varianti sono **file**, non branch: devono convivere per sempre. I branch ser
 | file in `varianti/` | le varianti permanenti di un modulo |
 | branch / fork | lavoro in corso di un docente (il CMS li crea da solo) |
 | pull request | proposta di una variante o di un libro, con revisione |
-| `CODEOWNERS` | chi approva, per disciplina |
+| `CODEOWNERS` | curatori, per disciplina (per le modifiche ai testi di altri) |
 | tag (`v2026.1`) | versione stabile del catalogo per un anno scolastico |
 | `deriva_da` | da quale variante nasce un testo |
 
@@ -101,8 +101,8 @@ Il motore numera le note e le scrive come su Wikipedia. Una nota senza fonte o u
 1. Crea un account GitHub gratuito.
 2. Apri l'**area docenti** (`/admin` del sito) e accedi con GitHub.
 3. Scrivi una nuova variante o un nuovo libro con i moduli del CMS. Immagini e fonti hanno le loro schede.
-4. Quando è pronta, segnala la voce come pronta per la revisione: diventa una pull request.
-5. Un revisore della disciplina approva, e il libro viene rigenerato e pubblicato.
+4. Quando è pronta, imposta lo stato su «In revisione»: diventa una pull request.
+5. Il workflow `pubblica-proposte.yml` la controlla e, se passa, la pubblica da solo. Chi propone ne è responsabile.
 
 ## Per chi gestisce il progetto
 

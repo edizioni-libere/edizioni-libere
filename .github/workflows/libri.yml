@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -36,7 +37,7 @@ jobs:
 
       # DOI su Zenodo: solo sul ramo principale e solo se il secret ZENODO_TOKEN è impostato
       - name: Prenota i DOI dei libri nuovi o cambiati
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request'
         env:
           ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
           ZENODO_URL: ${{ vars.ZENODO_URL || 'https://zenodo.org' }}
@@ -49,7 +50,7 @@ jobs:
           python tools/narrativa.py componi
 
       - name: Deposita su Zenodo i libri nuovi o cambiati
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request'
         env:
           ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
           ZENODO_URL: ${{ vars.ZENODO_URL || 'https://zenodo.org' }}

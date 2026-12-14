@@ -12,7 +12,7 @@ Un libro di testo non deve essere un prodotto chiuso da ricomprare ogni anno. È
 2. **Le libertà del software libero valgono per i testi.** Ognuno può usarli, studiarli, modificarli e ridistribuirli.
 3. **Strumenti e formati liberi.** Piattaforma, codice e formati (Markdown, HTML, PDF, EPUB) sono aperti. Nessun contenuto dipende da un programma proprietario.
 4. **Edizioni partecipate.** I docenti scrivono, rivedono e compongono i libri. Ogni contributo è tracciato e attribuito al suo autore.
-5. **Revisione tra pari.** Ogni modifica viene approvata da almeno un revisore della disciplina prima di essere pubblicata.
+5. **Responsabilità di chi scrive.** Ogni testo e ogni libro porta il nome di chi l'ha scritto o composto, che ne risponde. Non c'è un'approvazione dall'alto: controlli automatici verificano fonti, licenze e formato, chiunque può segnalare un problema, e i testi degli altri non si cambiano senza il loro consenso.
 6. **Fedeltà al curricolo.** Ogni variante dichiara quali traguardi delle Indicazioni nazionali sviluppa, e ogni libro mostra quali copre.
 7. **Trasparenza.** La storia di ogni testo è pubblica: chi l'ha scritto, quando, da quale testo deriva.
 
@@ -85,11 +85,11 @@ Un libro libero deve poter essere letto da tutti gli studenti della classe, non 
 
 ## Come si partecipa e come si decide
 
-Chiunque insegni può contribuire, e ogni contributo passa da una revisione pubblica.
+Chiunque insegni può contribuire. Chi propone un testo o un libro ne è responsabile, e tutto resta pubblico e tracciato.
 
 1. **Si entra** con un account GitHub gratuito e si scrive nell'area docenti, senza bisogno di conoscere Git.
-2. **Si propone**: una correzione, una nuova variante o il libro della propria classe. Ogni proposta diventa una richiesta di revisione pubblica.
-3. **Si revisiona**: almeno un revisore della disciplina approva il contenuto e il livello prima della pubblicazione.
+2. **Si propone**: una correzione, una nuova variante o il libro della propria classe. Ogni proposta è pubblica e firmata.
+3. **Si controlla in automatico**: metadati, fonti, licenze e immagini. Se tutto è in ordine la proposta si pubblica da sola. Le modifiche ai testi scritti da altri aspettano il consenso dell'autore.
 4. **Si pubblica**: il libro viene rigenerato in automatico, con autori, fonti e licenze aggiornati.
 5. **Si stabilizza**: a ogni anno scolastico il catalogo ha una versione fissa, così il libro di una classe resta identico per tutto l'anno.
 

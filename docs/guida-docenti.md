@@ -14,7 +14,7 @@ GitHub è il sito che conserva i testi di Edizioni Libere e la loro storia. L'ac
 
 1. Apri [edizionilibere.eu/admin](https://edizionilibere.eu/admin/) e premi **Accedi con GitHub**.
 2. Al primo accesso GitHub chiede di autorizzare l'app *Edizioni Libere — area docenti*: premi **Authorize**. L'app scrive solo nei testi di Edizioni Libere, a tuo nome.
-3. Se non fai ancora parte dei revisori, compare il messaggio *Open Authoring is enabled*: premi **Fork the repo**. Il sito crea nel tuo account una copia di lavoro dei testi: scrivi lì, e le tue proposte arrivano ai revisori. Succede solo la prima volta.
+3. Se non fai parte dei curatori, compare il messaggio *Open Authoring is enabled*: premi **Fork the repo**. Il sito crea nel tuo account una copia di lavoro dei testi: scrivi lì, e le tue proposte arrivano ai revisori. Succede solo la prima volta.
 
 ## Scrivere una nuova versione di un argomento
 
@@ -50,18 +50,20 @@ I testi di Edizioni Libere hanno la stessa licenza di Wikipedia (CC BY-SA 4.0), 
 
 I testi di manuali, giornali e siti protetti non si copiano, nemmeno a pezzi: si riformulano con parole proprie e si citano.
 
-## Mandare il testo in revisione
+## Pubblicare il testo
 
 1. Quando il testo è pronto, nella barra in alto imposta lo stato su **In revisione**.
-2. Un revisore della tua disciplina legge la proposta. Se servono modifiche ricevi un'email da GitHub con i suoi commenti: correggi nell'area docenti e premi **Salva**.
-3. Quando il revisore approva, il testo viene pubblicato e i libri si rigenerano da soli in pochi minuti.
+2. I controlli automatici verificano metadati, fonti, licenze e immagini. Se è tutto in ordine il testo si pubblica da solo e i libri si rigenerano in pochi minuti. Se qualcosa non va, GitHub ti manda un'email con l'elenco dei problemi. Correggi nell'area docenti e premi **Salva**, e il controllo riparte.
+3. Non c'è un revisore che approva. **Sei tu responsabile di ciò che pubblichi**, cioè della correttezza, delle fonti citate e del rispetto delle licenze. Il tuo nome compare come autore.
+
+Puoi sempre correggere i tuoi testi. I testi scritti da altri invece non si cambiano senza il loro consenso: una tua modifica resta in attesa finché l'autore o un curatore non la accetta. Se vuoi un'altra impostazione, scrivi una tua versione dello stesso argomento.
 
 ## Comporre il libro della tua classe
 
 1. Nel [catalogo](https://edizionilibere.eu/catalogo/) ogni argomento mostra le sue versioni (base, semplificata, locale, CLIL, laboratorio) con la data dell'ultimo aggiornamento. Clicca una versione per leggerla per intero e confrontarla con le altre.
 2. Dalla pagina della versione, **Aggiungi al mio libro** apre il [compositore](https://edizionilibere.eu/componi/) con quel capitolo già inserito. Nel compositore puoi aggiungerne altri, ordinarli, dividerli in parti, scegliere esercizi e approfondimenti, e vedere quali traguardi copri.
-3. Premi **Proponi il libro**. Si apre GitHub con il file del libro già scritto. Conferma con il pulsante verde (*Commit changes* o *Propose changes*) e la proposta arriva ai revisori, che la approvano. GitHub ti avvisa per email quando è accettata.
-4. Dopo l'approvazione il libro ha un indirizzo suo, `edizionilibere.eu/libri/<codice-del-libro>/`, mostrato anche nel compositore. Nella prima pagina del libro c'è un codice QR da proiettare o stampare per gli studenti.
+3. Premi **Proponi il libro**. Si apre GitHub con il file del libro già scritto. Conferma con il pulsante verde (*Commit changes* o *Propose changes*) e, se GitHub lo chiede, con *Create pull request*. I controlli automatici verificano il libro e, se è tutto in ordine, lo pubblicano da soli in pochi minuti. Il libro è sotto la tua responsabilità.
+4. Una volta pubblicato il libro ha un indirizzo suo, `edizionilibere.eu/libri/<codice-del-libro>/`, mostrato anche nel compositore. Nella prima pagina del libro c'è un codice QR da proiettare o stampare per gli studenti.
 
 **Il libro non cambia da solo.** Il file del libro contiene la versione del catalogo del giorno in cui l'hai composto (`versione_catalogo`). Se un autore modifica un capitolo, i tuoi studenti continuano a leggere e scaricare esattamente il testo che hai scelto. Per passare ai testi aggiornati, ricomponi il libro nel compositore e proponilo di nuovo.
 
@@ -85,4 +87,4 @@ Tre progetti usano licenze compatibili con la nostra. I loro testi si possono ad
 
 - **La pagina resta bianca o chiede di nuovo l'accesso**: esci, ricarica la pagina e accedi di nuovo.
 - **Il salvataggio fallisce**: controlla i campi segnati in rosso. Spesso manca il testo alternativo di un'immagine o una fonte richiamata nel testo.
-- **Il libro non si aggiorna**: dopo l'approvazione servono alcuni minuti. Se dopo un'ora non è cambiato, scrivi ai curatori aprendo una segnalazione su [GitHub](https://github.com/edizioni-libere/edizioni-libere/issues).
+- **Il libro non si aggiorna**: dopo la pubblicazione servono alcuni minuti. Se dopo un'ora non è cambiato, scrivi ai curatori aprendo una segnalazione su [GitHub](https://github.com/edizioni-libere/edizioni-libere/issues).

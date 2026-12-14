@@ -31,7 +31,7 @@ Le regole complete sono nel [manifesto](MANIFESTO.md). In sintesi:
 
 ## Revisione
 
-La pull request viene unita quando i controlli automatici passano e un revisore della disciplina (vedi `.github/CODEOWNERS`) ha controllato contenuto e livello.
+Non c'è un'approvazione a mano: chi propone è responsabile di ciò che scrive. La pull request si unisce da sola (workflow `pubblica-proposte.yml`) se passa i controlli automatici, tocca solo `manifest/`, `moduli/` o `narrativa/` e aggiunge file nuovi o modifica file di cui sei già autore. Le modifiche a testi di altri restano aperte finché l'autore o un curatore non le accetta. Per cambiare un testo che non è tuo, la strada più semplice è scriverne una nuova versione.
 
 ## Con Git
 

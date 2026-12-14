@@ -1,0 +1,42 @@
+name: Pubblica le proposte dei docenti
+
+# Ogni docente è responsabile di ciò che propone: non c'è un'approvazione a mano.
+# Una proposta si pubblica da sola se passa i controlli automatici e se:
+#   - tocca solo libri (manifest/), testi del catalogo (moduli/) e narrativa (narrativa/);
+#   - aggiunge file nuovi, oppure modifica file di cui chi propone è già autore.
+# Le modifiche a testi scritti da altri restano aperte: le accetta l'autore o un curatore.
+#
+# Sicurezza: si usa pull_request_target, quindi il codice eseguito è sempre quello del ramo
+# principale. Della proposta si prendono soltanto i file di dati, che vengono solo letti.
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review, labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: proposta-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pubblica:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml jsonschema
+      - name: Controlla e pubblica
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+        run: python tools/proposte.py "$PR"

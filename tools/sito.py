@@ -16,6 +16,7 @@ from pathlib import Path
 
 import markdown
 import yaml
+from urllib.parse import quote
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
 import connettori  # noqa: E402
@@ -201,7 +202,7 @@ def home(libri: list[dict], indice: dict, md: str) -> str:
 <div class="wrap">
 <div>
 <h2 id="part">Insegni? Scrivi con noi.</h2>
-<p class="sotto">Entri nell'area docenti con un account GitHub e scrivi senza conoscere Git. Puoi proporre una correzione, una nuova versione di un argomento o il libro della tua classe. Un revisore della disciplina rilegge ogni proposta prima che venga pubblicata.</p>
+<p class="sotto">Entri nell'area docenti con un account GitHub e scrivi senza conoscere Git. Puoi proporre una correzione, una nuova versione di un argomento o il libro della tua classe. Ogni proposta si pubblica dopo i controlli automatici e porta il nome di chi l'ha scritta, che ne è responsabile.</p>
 </div>
 <div class="pulsanti"><a class="pulsante pieno" href="admin/">Entra nell'area docenti</a><a class="pulsante" href="{REPO}">Il progetto su GitHub</a></div>
 </div>
@@ -494,7 +495,8 @@ def pagine_versioni(indice: dict) -> None:
     <dt>Date</dt><dd>{e(date)}</dd>
   </dl>
   <a class="bottone" href="../../../../componi/?aggiungi={e(mod["id"])}:{e(v["variante"])}">Aggiungi al mio libro</a>
-  <p class="piccolo"><a href="{repo}/commits/main/{e(v["file"])}">Storia delle modifiche</a> · <a href="{repo}/blob/main/{e(v["file"])}">Sorgente</a></p>
+  <p class="piccolo"><a href="{repo}/commits/main/{e(v["file"])}">Storia delle modifiche</a> · <a href="{repo}/blob/main/{e(v["file"])}">Sorgente</a> · <a href="{repo}/issues/new?title={quote("Segnalazione: " + mod["id"] + "/" + v["variante"])}">Segnala un problema</a></p>
+  <p class="piccolo">Pubblicata dopo i controlli automatici. Gli autori sono responsabili del testo.</p>
   <h2>Versioni di questo argomento</h2>
   <ul class="altre">{altre}</ul>
 </aside>
@@ -588,7 +590,7 @@ def pagine_narrativa() -> None:
 <ol><li>Entra nell'<a href="../admin/">area docenti</a> con un account GitHub.</li>
 <li>Per un'opera nuova scegli <b>Opere di narrativa</b> e compila titolo, descrizione e curatori.</li>
 <li>Per un capitolo scegli l'opera e scrivi una stesura: numero del capitolo, un nome per la stesura (di solito il tuo), titolo e testo.</li>
-<li>La proposta arriva ai curatori dell'opera, che la accettano o chiedono modifiche.</li></ol></div>
+<li>La stesura si pubblica da sola dopo i controlli automatici, con il tuo nome. I curatori dell'opera scelgono quale stesura entra nell'edizione principale.</li></ol></div>
 </div></div>"""
     (radice / "index.html").write_text(pagina("Narrativa a più mani — Edizioni Libere",
                                               "Romanzi e racconti scritti a più mani, con licenza libera.", corpo, "narrativa/", "../"), encoding="utf-8")

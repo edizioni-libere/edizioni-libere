@@ -34,7 +34,7 @@ input,select{font-size:16px;min-height:44px;border:1px solid var(--line);border-
   <ol class="passi-c">
     <li><b>Confronta le versioni.</b> Ogni argomento ha una o più versioni: base, semplificata, locale, CLIL, laboratorio. «Leggi» apre il testo intero in una nuova scheda.</li>
     <li><b>Componi.</b> «Aggiungi» mette la versione nel libro; poi ordini i capitoli, li dividi in parti e scegli esercizi e approfondimenti.</li>
-    <li><b>Pubblica.</b> «Proponi il libro» invia il libro ai revisori. Una volta accettato, ha un indirizzo suo e un codice QR da dare agli studenti.</li>
+    <li><b>Pubblica.</b> «Proponi il libro» lo pubblica dopo i controlli automatici, in pochi minuti. Il libro ha un indirizzo suo e un codice QR da dare agli studenti, ed è sotto la tua responsabilità.</li>
     <li><b>Resta com'è.</b> Il libro è fissato alla versione del catalogo di oggi: se un autore cambia un capitolo, i tuoi studenti continuano a leggere quello che hai scelto tu.</li>
   </ol>
 </div>
@@ -149,9 +149,9 @@ pre{background:#16212b;color:#e8edf1;border-radius:6px;padding:14px;font-size:13
   <section class="consegna" aria-labelledby="cons-t">
     <h3 id="cons-t">Dai il libro ai tuoi studenti</h3>
     <ol>
-      <li><b>Proponi il libro.</b> Si apre GitHub con il libro già scritto. Premi il pulsante verde in alto a destra («Commit changes» o «Propose changes»). Serve un account GitHub gratuito.
+      <li><b>Proponi il libro.</b> Si apre GitHub con il libro già scritto. Premi il pulsante verde («Commit changes» o «Propose changes») e, se GitHub lo chiede, «Create pull request». Serve un account GitHub gratuito.
         <div class="actions"><a class="primary propo" id="proponi" href="#">Proponi il libro</a></div></li>
-      <li><b>Aspetta l'approvazione.</b> Un revisore controlla il libro e lo pubblica. GitHub ti avvisa per email quando la proposta è accettata. Da qui in poi non cambiare anno, classe e disciplina, perché cambierebbero anche l'indirizzo.</li>
+      <li><b>Attendi i controlli automatici.</b> In pochi minuti il libro viene controllato e pubblicato. Non c'è un revisore. Il libro è sotto la tua responsabilità e porta il tuo nome. Se qualcosa non va, GitHub ti scrive cosa correggere. Dopo la pubblicazione non cambiare anno, classe e disciplina, perché cambierebbe l'indirizzo.</li>
       <li><b>Condividi l'indirizzo e il codice QR.</b> Gli studenti trovano il libro da leggere online e da scaricare in PDF, EPUB, PDF ad alta leggibilità e PDF per la dislessia.
         <p class="studenti-c"><code id="link-studenti"></code><br>
         <button id="verifica">Controlla se è pubblicato</button> <span id="stato-pub" aria-live="polite"></span></p>
@@ -341,7 +341,7 @@ $('copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(yaml()); $('copied').textContent = 'Copiato.'; }
   catch (e) { $('copied').textContent = 'Copia non consentita: seleziona il testo qui sopra.'; }
 });
-// Apre GitHub con il file del libro già scritto: chi non è revisore propone la modifica da una propria copia.
+// Apre GitHub con il file del libro già scritto: chi non è curatore propone il libro da una propria copia.
 function linkProposta() {
   const testo = yaml(), id = (testo.match(/^id: (.+)$/m) || [, 'nuovo-libro'])[1];
   return 'https://github.com/edizioni-libere/edizioni-libere/new/main/manifest?filename=' + encodeURIComponent(id + '.yaml')
@@ -361,7 +361,7 @@ $('verifica').addEventListener('click', async () => {
       $('qr-scarica').download = 'qr-' + id + '.svg';
       $('qr-box').hidden = false;
     } else {
-      $('stato-pub').textContent = 'Non ancora pubblicato. Se l\'hai già proposto, è in attesa di approvazione.';
+      $('stato-pub').textContent = 'Non ancora pubblicato. Se l\'hai appena proposto, riprova tra qualche minuto.';
       $('qr-box').hidden = true;
     }
   } catch (e) { $('stato-pub').textContent = 'Controllo non riuscito. Riprova tra poco.'; }

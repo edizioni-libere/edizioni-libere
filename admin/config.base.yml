@@ -16,7 +16,7 @@ backend:
     deleteMedia: "Immagine eliminata: {{path}}"
     openAuthoring: "{{message}}"
 
-publish_mode: editorial_workflow                # ogni contributo diventa una pull request da approvare
+publish_mode: editorial_workflow                # ogni contributo diventa una pull request, pubblicata in automatico se passa i controlli
 local_backend: true                             # solo per prove in locale con "npx decap-server"
 locale: it
 site_url: https://edizionilibere.eu/
