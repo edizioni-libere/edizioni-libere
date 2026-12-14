@@ -232,3 +232,66 @@ a:hover { text-decoration-thickness: 2px }
 .amici li { border-top: 2px solid var(--inchiostro); padding: 12px 0 16px }
 .amici li > a { font: 650 21px/1.2 var(--titoli); color: var(--inchiostro) }
 .amici span { display: block; margin-top: 6px; color: var(--grafite); font-size: 16px }
+
+/* ---------------------------------------------------------- colore e movimento della pagina iniziale */
+:root {
+  --c-rosso: light-dark(#9b2f2f, #e27b6f); --c-blu: light-dark(#2f4a8f, #8fa8e8); --c-verde: light-dark(#3d6b3a, #8fc287);
+  --c-ocra: light-dark(#a8700f, #e5b454); --c-viola: light-dark(#6b3f7a, #c39ad3);
+}
+/* lo scaffale si riempie: i libri salgono uno dopo l'altro, poi compaiono i posti ancora vuoti */
+@keyframes sale { from { transform: translateY(105%) } to { transform: none } }
+@keyframes compare { from { opacity: 0 } to { opacity: 1 } }
+.scaffale { overflow: hidden }
+.dorso:not(.vuoto) { animation: sale .7s cubic-bezier(.2, .8, .25, 1) both }
+.dorso.vuoto { animation: compare .6s ease-out both; animation-delay: 1s }
+.dorso:nth-child(2) { animation-delay: .08s } .dorso:nth-child(3) { animation-delay: .16s }
+.dorso:nth-child(4) { animation-delay: .24s } .dorso:nth-child(5) { animation-delay: .32s }
+.dorso:nth-child(6) { animation-delay: .4s } .dorso:nth-child(7) { animation-delay: .48s }
+.dorso.vuoto:nth-child(n) { animation-delay: .9s }
+.dorso:not(.vuoto):hover, .dorso:not(.vuoto):focus-visible { transform: translateY(-14px) rotate(-1.5deg); transition: transform .2s ease-out }
+/* i posti vuoti prendono i colori della collana */
+.dorso.vuoto:nth-child(5n+1) { border-color: color-mix(in srgb, var(--c-rosso) 45%, transparent) }
+.dorso.vuoto:nth-child(5n+2) { border-color: color-mix(in srgb, var(--c-blu) 45%, transparent) }
+.dorso.vuoto:nth-child(5n+3) { border-color: color-mix(in srgb, var(--c-verde) 45%, transparent) }
+.dorso.vuoto:nth-child(5n+4) { border-color: color-mix(in srgb, var(--c-ocra) 45%, transparent) }
+.dorso.vuoto:nth-child(5n+5) { border-color: color-mix(in srgb, var(--c-viola) 45%, transparent) }
+.dorso.vuoto:hover { color: var(--inchiostro) }
+
+/* i quattro passi: un colore per passo */
+.passi li:nth-child(1) { --tinta: var(--c-rosso) } .passi li:nth-child(2) { --tinta: var(--c-ocra) }
+.passi li:nth-child(3) { --tinta: var(--c-verde) } .passi li:nth-child(4) { --tinta: var(--c-blu) }
+.passi li { border-top: 6px solid var(--tinta) }
+.passi li::before { color: var(--tinta); font-weight: 650 }
+
+/* principi del manifesto: numeri a colori alterni */
+.principi li:nth-child(5n+1) .n { color: var(--c-rosso) } .principi li:nth-child(5n+2) .n { color: var(--c-blu) }
+.principi li:nth-child(5n+3) .n { color: var(--c-verde) } .principi li:nth-child(5n+4) .n { color: var(--c-ocra) }
+.principi li:nth-child(5n+5) .n { color: var(--c-viola) }
+.principi .n { font-size: 28px; font-weight: 760 }
+
+/* altri libri liberi */
+.amici li:nth-child(1) { border-top: 6px solid var(--c-ocra) } .amici li:nth-child(2) { border-top: 6px solid var(--c-verde) }
+.amici li:nth-child(3) { border-top: 6px solid var(--c-viola) }
+
+/* la fascia «partecipa» poggia su una fila di dorsi colorati */
+.partecipa { position: relative; padding-top: 104px }
+.partecipa::before { content: ""; position: absolute; inset: 0 0 auto; height: 24px;
+  background: repeating-linear-gradient(90deg, var(--c-rosso) 0 46px, var(--c-ocra) 46px 80px, var(--c-verde) 80px 138px,
+    var(--c-blu) 138px 170px, var(--c-viola) 170px 224px, var(--c-ocra) 224px 252px, var(--c-rosso) 252px 290px) }
+
+@media (prefers-reduced-motion: reduce) {
+  .dorso, .dorso.vuoto { animation: none !important }
+  .dorso:not(.vuoto):hover, .dorso:not(.vuoto):focus-visible { transform: translateY(-10px) }
+}
+
+/* licenza in apertura */
+.licenza { display: flex; gap: 14px; align-items: center; margin-top: 28px; max-width: 54ch; color: var(--inchiostro); text-decoration: none; font-size: 15px; line-height: 1.45 }
+.licenza .sigla { display: inline-flex; flex: 0 0 auto; border-radius: 6px; overflow: hidden; font: 760 17px/1 var(--titoli) }
+.licenza .sigla b { padding: 10px 9px; color: #fff }
+.licenza .sigla b:nth-child(1) { background: var(--inchiostro) } .licenza .sigla b:nth-child(2) { background: var(--c-blu) }
+.licenza .sigla b:nth-child(3) { background: var(--c-verde) } .licenza .sigla b:nth-child(4) { background: var(--c-ocra) }
+.licenza u { text-decoration-thickness: 1px; text-underline-offset: .18em; color: var(--lavagna); font-weight: 700 }
+.licenza:hover u { color: var(--matita) }
+.licenza:hover .sigla { transform: rotate(-2deg); transition: transform .2s ease-out }
+@media (prefers-reduced-motion: reduce) { .licenza:hover .sigla { transform: none } }
+@media (max-width: 560px) { .licenza { flex-direction: column; align-items: flex-start } }

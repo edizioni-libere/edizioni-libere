@@ -147,8 +147,12 @@ def home(libri: list[dict], indice: dict, md: str) -> str:
 <div class="wrap">
 <div class="testo">
 <h1 id="titolo">Se i libri di testo costano troppo, l'unica soluzione è l'open access.</h1>
-<p class="intro">Libri di scuola liberi, scritti dai docenti. Ogni docente compone il libro della sua classe scegliendo i capitoli e le versioni che preferisce, e lo condivide con gli studenti con un link e un codice QR. Si legge gratis, senza registrazione, con licenza CC BY-SA 4.0, la stessa di Wikipedia.</p>
+<p class="intro">Libri di scuola liberi, scritti dai docenti. Ogni docente compone il libro della sua classe scegliendo i capitoli e le versioni che preferisce, e lo condivide con gli studenti con un link e un codice QR. Si legge gratis, senza registrazione, con la stessa licenza di Wikipedia.</p>
 <div class="pulsanti"><a class="pulsante pieno" href="componi/">Componi un libro</a><a class="pulsante" href="manifesto/">Leggi il manifesto</a></div>
+<a class="licenza" href="https://creativecommons.org/licenses/by-sa/4.0/deed.it" rel="license">
+<span class="sigla" aria-hidden="true"><b>CC</b><b>BY</b><b>SA</b><b>4.0</b></span>
+<span class="spiega"><strong>Creative Commons BY-SA 4.0.</strong> Puoi copiare, stampare, adattare e ridistribuire i testi, citando gli autori e mantenendo la stessa licenza. <u>Leggi la licenza</u></span>
+</a>
 </div>
 <div>
 {scaffale(libri, indice)}
@@ -197,7 +201,7 @@ def home(libri: list[dict], indice: dict, md: str) -> str:
 <div class="wrap">
 <div>
 <h2 id="part">Insegni? Scrivi con noi.</h2>
-<p class="sotto">Entri nell'area docenti con un account GitHub e scrivi senza conoscere Git: una correzione, una nuova versione di un argomento, il libro della tua classe. Un revisore della disciplina rilegge ogni proposta prima che venga pubblicata.</p>
+<p class="sotto">Entri nell'area docenti con un account GitHub e scrivi senza conoscere Git. Puoi proporre una correzione, una nuova versione di un argomento o il libro della tua classe. Un revisore della disciplina rilegge ogni proposta prima che venga pubblicata.</p>
 </div>
 <div class="pulsanti"><a class="pulsante pieno" href="admin/">Entra nell'area docenti</a><a class="pulsante" href="{REPO}">Il progetto su GitHub</a></div>
 </div>
@@ -496,7 +500,7 @@ def pagine_versioni(indice: dict) -> None:
 </aside>
 <article class="versione-testo articolo">
 {(sorgente / "corpo.html").read_text(encoding="utf-8")}
-<p class="piccolo">Testo con licenza CC BY-SA 4.0. Anteprima del catalogo: nel libro composto il capitolo ha anche esercizi, approfondimenti, slide e PDF.</p>
+<p class="piccolo">Testo con licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it" rel="license">CC BY-SA 4.0</a>. Questa è un'anteprima del catalogo. Nel libro composto il capitolo ha anche esercizi, approfondimenti, slide e PDF.</p>
 </article>
 </div></div>"""
             (dest / "index.html").write_text(
@@ -548,7 +552,7 @@ def pagine_narrativa() -> None:
   <p class="piccolo"><a href="{repo}/commits/main/{e(pi["file"])}">Storia delle modifiche</a> · <a href="{repo}/blob/main/{e(pi["file"])}">Sorgente</a></p>
 </aside>
 <article class="versione-testo articolo">{(prev / "corpo.html").read_text(encoding="utf-8")}
-<p class="piccolo">Testo con licenza CC BY-SA 4.0.</p></article></div></div>"""
+<p class="piccolo">Testo con licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it" rel="license">CC BY-SA 4.0</a>.</p></article></div></div>"""
                 (dest / "index.html").write_text(pagina(f'{m["titolo"]} ({vid}) — {o["titolo"]}', o["descrizione"], corpo, "narrativa/", "../../../../"), encoding="utf-8")
                 st.append(f'<li><a href="{e(m["_file"].stem)}/">{e(vid)}{" ★" if m.get("principale") else ""}</a>'
                           f'<small>{e(", ".join(m["autori"]))} · agg. {e(data_it(pi["aggiornato"]))}</small></li>')
@@ -577,7 +581,7 @@ def pagine_narrativa() -> None:
 <h1>Narrativa a più mani</h1>
 <div class="articolo" style="margin-top:-12px">
 <p>Romanzi e racconti scritti insieme da più autori, con lo stesso sistema dei libri di scuola. Ogni capitolo può avere più stesure; i curatori scelgono quella dell'edizione principale, ma tutte restano leggibili. Ogni edizione si legge online, si scarica in PDF ed EPUB e ha un indirizzo fisso.</p>
-<p>Tutti i testi sono in CC BY-SA 4.0: si possono leggere in classe, stampare e adattare citando gli autori.</p>
+<p>Tutti i testi sono in <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it" rel="license">CC BY-SA 4.0</a>. Si possono leggere in classe, stampare e adattare citando gli autori.</p>
 </div>
 {elenco}
 <div class="articolo"><h2>Come proporre un'opera o un capitolo</h2>
