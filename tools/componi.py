@@ -717,6 +717,8 @@ def genera_cms(catalogo: dict, mappe: dict, codici: dict) -> Path:
         collezioni += collezioni_extra(d, moduli_d, discipline, ordini, codici_d, campi_fonte, licenze_img, campo_esterni)
     collezioni.append({
         "name": "libri", "label": "Libri delle classi", "label_singular": "libro",
+        "description": ("Per comporre il libro della tua classe usa il Compositore su edizionilibere.eu/componi/. "
+                        "Scegli capitoli e versioni e premi «Proponi il libro». Qui puoi correggere un libro già proposto."),
         "folder": "manifest", "extension": "yaml", "format": "yaml", "create": True,
         "slug": "{{fields.id}}", "identifier_field": "id",
         "summary": "{{libro.titolo}} — {{libro.classe}} {{libro.anno_scolastico}}",
@@ -875,7 +877,16 @@ TYPST_STANDARD = {"mainfont": "Atkinson Hyperlegible", "fontsize": "11pt", "font
                   "papersize": "a4", "lang": "it"}
 TYPST_ALTA = {"mainfont": "Atkinson Hyperlegible", "fontsize": "14pt", "font-paths": [FONT_PATH],
               "papersize": "a4", "lang": "it", "margin": {"x": "2.2cm", "y": "2.2cm"},
-              "include-in-header": {"text": "#set par(leading: 1.15em, justify: false, spacing: 1.8em)\n#set text(tracking: 0.02em)"}}
+              "include-before-body": {"text": "#set par(leading: 1.15em, justify: false, spacing: 1.8em)\n#set text(tracking: 0.02em)"}}
+
+# PDF per chi ha dislessia: OpenDyslexic, testo non giustificato, righe e parole più distanziate,
+# fondo color crema (indicazioni della British Dyslexia Association: evitare il bianco puro e la giustificazione)
+TYPST_DISLESSIA = {"mainfont": "OpenDyslexic", "fontsize": "13pt", "font-paths": ["stile/font/opendyslexic"],
+                   "papersize": "a4", "lang": "it", "margin": {"x": "2.2cm", "y": "2.2cm"},
+                   "include-in-header": {"text": "#set page(fill: rgb(\"#fbf6e9\"))\n#set text(hyphenate: false)"},
+                   "include-before-body": {"text": "#set par(leading: 1.25em, justify: false, spacing: 2em)\n"
+                                                   "#set text(tracking: 0.01em, spacing: 120%, hyphenate: false)\n"
+                                                   "#show heading: set block(above: 2em, below: 1em)"}}
 
 
 def prima_frase(par: str) -> str:
@@ -1173,6 +1184,7 @@ def esporta_singoli(out: Path, capitoli: list[dict], info: dict, extra: dict) ->
         base, titolo, corpo, coda = c["base"], c["titolo"], c["corpo"], c["coda"]
         pdf(base, titolo, corpo + coda)
         pdf(f"{base}-alta-leggibilita", titolo, corpo + coda, TYPST_ALTA)
+        pdf(f"{base}-dislessia", titolo, corpo + coda, TYPST_DISLESSIA)
         slide = scaletta(c["testo_slide"], titolo, c["meta"], c.get("extra_slide", ""))
         slide = re.sub(r"(immagini/[^)\s]+)\.svg", r"\1.png", slide) if any((singoli / "immagini").rglob("*.png")) else slide
         testa, resto = slide.split("---\n", 2)[1], slide.split("---\n", 2)[2]
@@ -1191,6 +1203,7 @@ def esporta_singoli(out: Path, capitoli: list[dict], info: dict, extra: dict) ->
         tutto.append(f"# {titolo}\n\n" + re.sub(r"^## ", "### ", re.sub(r"^# ", "## ", corpo, flags=re.M), flags=re.M))
     # libro intero ad alta leggibilità
     pdf("libro-alta-leggibilita", info.get("titolo", "Libro"), "\n\n".join(tutto), {**TYPST_ALTA, "toc": True})
+    pdf("libro-dislessia", info.get("titolo", "Libro"), "\n\n".join(tutto), {**TYPST_DISLESSIA, "toc": True})
     # eserciziari: per lo studente e per il docente (con le soluzioni)
     if extra.get("esercizi_studente"):
         pdf("eserciziario", f"Esercizi — {info.get('titolo', 'Libro')}", extra["esercizi_studente"])
@@ -1207,6 +1220,7 @@ def barra_scarica(base: str) -> str:
     return ("::: {.content-visible when-format=\"html\"}\n::: {.el-scarica}\n"
             f"[PDF del capitolo](../scarica/{base}.pdf) "
             f"[PDF alta leggibilità](../scarica/{base}-alta-leggibilita.pdf) "
+            f"[PDF per la dislessia](../scarica/{base}-dislessia.pdf) "
             f"[Slide](../scarica/{base}-slide.html) "
             f"[PowerPoint](../scarica/{base}.pptx)\n:::\n:::\n\n")
 
@@ -1370,12 +1384,13 @@ def componi_libro(manifest_path: Path, catalogo: dict, mappe: dict, rendi: bool)
         qr = ""
     idx.append(f"\n::: {{.el-studenti}}\n{qr}\n\n**Indirizzo del libro per gli studenti**  \n<{url_libro}>  \n"
                "Da qui si legge e si scarica esattamente questa edizione.\n:::\n")
-    link = "[PDF del libro](scarica/libro.pdf) [PDF alta leggibilità](scarica/libro-alta-leggibilita.pdf) [EPUB](scarica/libro.epub)"
+    link = ("[PDF del libro](scarica/libro.pdf) [PDF alta leggibilità](scarica/libro-alta-leggibilita.pdf) "
+            "[PDF per la dislessia](scarica/libro-dislessia.pdf) [EPUB](scarica/libro.epub)")
     if es_stud:
         link += (" [Eserciziario](scarica/eserciziario.pdf) [Eserciziario con soluzioni](scarica/eserciziario-soluzioni.pdf)"
                  " [Esercizi per Moodle (GIFT)](scarica/esercizi-moodle.gift)")
     idx.append("\n::: {.content-visible when-format=\"html\"}\n::: {.el-scarica}\n" + link + "\n:::\n:::\n")
-    idx.append("\nOgni capitolo si scarica anche da solo, in PDF, PDF ad alta leggibilità, slide web e PowerPoint. "
+    idx.append("\nOgni capitolo si scarica anche da solo, in PDF, PDF ad alta leggibilità, PDF per la dislessia, slide web e PowerPoint. "
                "Il pulsante **Aa Lettura** in basso a destra cambia carattere, dimensione, spaziatura e contrasto, "
                "e legge il testo ad alta voce.\n")
     (out / "index.qmd").write_text("\n".join(idx) + "\n", encoding="utf-8")

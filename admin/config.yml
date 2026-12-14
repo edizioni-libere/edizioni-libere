@@ -841,6 +841,7 @@ collections:
 - name: libri
   label: Libri delle classi
   label_singular: libro
+  description: Per comporre il libro della tua classe usa il Compositore su edizionilibere.eu/componi/. Scegli capitoli e versioni e premi «Proponi il libro». Qui puoi correggere un libro già proposto.
   folder: manifest
   extension: yaml
   format: yaml

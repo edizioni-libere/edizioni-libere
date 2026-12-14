@@ -182,7 +182,7 @@ def pubblica() -> None:
         cart = ROOT / "build" / libro["id"]
         info = json.loads((cart / "info.json").read_text()) if (cart / "info.json").exists() else {}
         scarica = cart / "_libro" / "scarica"
-        file = [p for p in (scarica / "libro.pdf", scarica / "libro-alta-leggibilita.pdf", scarica / "libro.epub") if p.exists()]
+        file = [p for p in (scarica / "libro.pdf", scarica / "libro-alta-leggibilita.pdf", scarica / "libro-dislessia.pdf", scarica / "libro.epub") if p.exists()]
         if libro.get("manifest"):
             file.append(libro["manifest"])
         if not any(p.suffix == ".pdf" for p in file):

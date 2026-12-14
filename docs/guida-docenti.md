@@ -60,7 +60,7 @@ I testi di manuali, giornali e siti protetti non si copiano, nemmeno a pezzi: si
 
 1. Nel [catalogo](https://edizionilibere.eu/catalogo/) ogni argomento mostra le sue versioni (base, semplificata, locale, CLIL, laboratorio) con la data dell'ultimo aggiornamento. Clicca una versione per leggerla per intero e confrontarla con le altre.
 2. Dalla pagina della versione, **Aggiungi al mio libro** apre il [compositore](https://edizionilibere.eu/componi/) con quel capitolo già inserito. Nel compositore puoi aggiungerne altri, ordinarli, dividerli in parti, scegliere esercizi e approfondimenti, e vedere quali traguardi copri.
-3. Premi **Proponi il libro su GitHub**. Si apre GitHub con il file del libro già scritto: conferma con il pulsante verde (*Commit changes* o *Propose changes*). La proposta arriva ai revisori.
+3. Premi **Proponi il libro**. Si apre GitHub con il file del libro già scritto. Conferma con il pulsante verde (*Commit changes* o *Propose changes*) e la proposta arriva ai revisori, che la approvano. GitHub ti avvisa per email quando è accettata.
 4. Dopo l'approvazione il libro ha un indirizzo suo, `edizionilibere.eu/libri/<codice-del-libro>/`, mostrato anche nel compositore. Nella prima pagina del libro c'è un codice QR da proiettare o stampare per gli studenti.
 
 **Il libro non cambia da solo.** Il file del libro contiene la versione del catalogo del giorno in cui l'hai composto (`versione_catalogo`). Se un autore modifica un capitolo, i tuoi studenti continuano a leggere e scaricare esattamente il testo che hai scelto. Per passare ai testi aggiornati, ricomponi il libro nel compositore e proponilo di nuovo.

@@ -87,6 +87,7 @@ def leggi_libri(indice: dict) -> list[dict]:
         capitoli = sum(len(p.get("moduli", [])) for p in m.get("parti", []))
         scarica = cartella / "scarica"
         formati = [(n, f"scarica/{p}") for n, p in [("PDF", "libro.pdf"), ("PDF alta leggibilità", "libro-alta-leggibilita.pdf"),
+                                                    ("PDF per la dislessia", "libro-dislessia.pdf"),
                                                     ("EPUB", "libro.epub"), ("Eserciziario", "eserciziario.pdf")]
                    if (scarica / p).exists()]
         info = json.loads((ROOT / "build" / m["id"] / "info.json").read_text()) if (ROOT / "build" / m["id"] / "info.json").exists() else {}
@@ -164,7 +165,7 @@ def home(libri: list[dict], indice: dict, md: str) -> str:
 <li><h3>Scegli i capitoli</h3><p>Dal catalogo della tua disciplina e della tua classe, leggendo le versioni di ogni argomento e i traguardi delle Indicazioni nazionali che sviluppano.</p></li>
 <li><h3>Scrivi la tua versione</h3><p>Se nessuna ti convince, parti da una esistente e modificala. La tua versione entra nel catalogo e la possono usare anche gli altri.</p></li>
 <li><h3>Componi il libro</h3><p>Metti in ordine i capitoli e aggiungi esercizi e approfondimenti. Il libro resta com'è anche se qualcuno cambia i testi dopo.</p></li>
-<li><h3>Dallo agli studenti</h3><p>Un link e un codice QR. Gli studenti lo leggono online o lo scaricano in PDF, in EPUB o in un PDF ad alta leggibilità per chi ha difficoltà di lettura.</p></li>
+<li><h3>Dallo agli studenti</h3><p>Un link e un codice QR. Gli studenti lo leggono online o lo scaricano in PDF, in EPUB, in un PDF ad alta leggibilità o in un PDF per la dislessia.</p></li>
 </ol>
 </div>
 </section>
