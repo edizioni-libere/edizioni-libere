@@ -145,13 +145,13 @@ def home(libri: list[dict], indice: dict, md: str) -> str:
     corpo = f"""<section class="apertura" aria-labelledby="titolo">
 <div class="wrap">
 <div class="testo">
-<h1 id="titolo">Libri di scuola liberi, scritti dai docenti.</h1>
-<p class="intro">Ogni classe ha la sua edizione: il docente sceglie gli argomenti e la versione più adatta ai suoi studenti, e il libro si genera per il web, in PDF e in EPUB. Si legge gratis, senza registrazione, e tutto è in CC BY-SA 4.0, la licenza di Wikipedia.</p>
+<h1 id="titolo">Se i libri di testo costano troppo, l'unica soluzione è l'open access.</h1>
+<p class="intro">Libri di scuola liberi, scritti dai docenti. Ogni docente compone il libro della sua classe scegliendo i capitoli e le versioni che preferisce, e lo condivide con gli studenti con un link e un codice QR. Si legge gratis, senza registrazione, con licenza CC BY-SA 4.0, la stessa di Wikipedia.</p>
 <div class="pulsanti"><a class="pulsante pieno" href="componi/">Componi un libro</a><a class="pulsante" href="manifesto/">Leggi il manifesto</a></div>
 </div>
 <div>
 {scaffale(libri, indice)}
-<p class="didascalia">{"Un libro composto" if n == 1 else f"{n} libri composti"} finora. Le altre discipline sono in preparazione: <a href="{REPO}/blob/main/CONTRIBUTING.md">scrivile con noi</a>.</p>
+<p class="didascalia">{"Un libro composto" if n == 1 else f"{n} libri composti"} finora. Le altre discipline sono in preparazione. <a href="{REPO}/blob/main/CONTRIBUTING.md">Scrivile con noi</a>.</p>
 </div>
 </div>
 </section>
@@ -159,12 +159,12 @@ def home(libri: list[dict], indice: dict, md: str) -> str:
 <section class="sezione" aria-labelledby="come">
 <div class="wrap">
 <h2 id="come">Come nasce il libro di una classe</h2>
-<p class="sotto">Gli argomenti stanno in un catalogo comune, ognuno in più versioni. Il docente non riscrive nulla: sceglie e mette in ordine.</p>
+<p class="sotto">Ogni argomento può avere più versioni, scritte da docenti diversi. Il docente sceglie quelle che gli servono e le mette in ordine.</p>
 <ol class="passi">
-<li><h3>Scegli gli argomenti</h3><p>Dal catalogo della tua disciplina e della tua classe, con i traguardi delle Indicazioni nazionali che ciascuno sviluppa.</p></li>
-<li><h3>Scegli la versione</h3><p>Base, semplificata per BES e DSA, di approfondimento, legata al tuo territorio, in inglese CLIL o di laboratorio.</p></li>
-<li><h3>Aggiungi materiali</h3><p>Testi d'autore con traduzione a fronte, approfondimenti, esercizi con soluzioni e formule.</p></li>
-<li><h3>Scarica e usa</h3><p>Sito con strumenti di lettura, PDF del libro e di ogni capitolo, slide, eserciziari ed esercizi per Moodle.</p></li>
+<li><h3>Scegli i capitoli</h3><p>Dal catalogo della tua disciplina e della tua classe, leggendo le versioni di ogni argomento e i traguardi delle Indicazioni nazionali che sviluppano.</p></li>
+<li><h3>Scrivi la tua versione</h3><p>Se nessuna ti convince, parti da una esistente e modificala. La tua versione entra nel catalogo e la possono usare anche gli altri.</p></li>
+<li><h3>Componi il libro</h3><p>Metti in ordine i capitoli e aggiungi esercizi e approfondimenti. Il libro resta com'è anche se qualcuno cambia i testi dopo.</p></li>
+<li><h3>Dallo agli studenti</h3><p>Un link e un codice QR. Gli studenti lo leggono online o lo scaricano in PDF, in EPUB o in un PDF ad alta leggibilità per chi ha difficoltà di lettura.</p></li>
 </ol>
 </div>
 </section>
